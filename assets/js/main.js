@@ -357,8 +357,9 @@ function renderHome() {
       }
     };
     blocks.querySelectorAll('.el-block').forEach(b => b.addEventListener('click', () => showEl(b.dataset.el)));
-    const firstEl = ELORDER.find(e => byEl[e] && byEl[e].length);
+  const firstEl = ELORDER.find(e => byEl[e] && byEl[e].length);
     if (firstEl) showEl(firstEl);
+  if (typeof startTeamPoll === 'function') startTeamPoll();
   }
   // 旅人速览：每日 3 点随机 8 位（不再固定最新 8 个）
   document.getElementById('hotChars').innerHTML = pickDailyChars(DATA.characters, 8).map(renderCharCard).join('');
@@ -1619,6 +1620,34 @@ function renderTeamStoreStatus() {
 }
 
 // 本机未发布的配队（卡片渲染和提示条都会用到）
+// 线上配队版本轮询：60 秒检查一次，有更新就刷新列表
+// 线上配队版本轮询：60 秒检查一次，有更新就自动刷新列表
+function startTeamPoll() {
+  if (typeof setInterval !== 'function') return;   // 预渲染等无定时器环境直接跳过
+  if (window.__teamPollTimer) { clearInterval(window.__teamPollTimer); window.__teamPollTimer = 0; }
+  let lastAt = (typeof DATA !== "undefined" && DATA.presetTeamsUpdatedAt) || "";
+  window.__teamPollTimer = setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const r = await fetch("assets/data/preset-teams.json?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json();
+      const at = (j && j.updatedAt) || "";
+      if (!at || at === lastAt) return;
+      lastAt = at;
+      DATA.presetTeams = (j.teams || []);
+      DATA.presetTeamsUpdatedAt = at;
+      if (typeof showToast === "function") showToast("检测到配队已更新，列表已刷新");
+      const pg = document.body && document.body.dataset ? document.body.dataset.page : "";
+      try {
+        if (pg === "teams" && typeof renderTeams === "function") renderTeams();
+        else if (pg === "home" && typeof renderHome === "function") renderHome();
+      } catch (e) {}
+    } catch (e) {}
+  }, 60000);
+}
+
+
 let __pending = {};
 
 function renderTeams() {
@@ -1632,6 +1661,7 @@ function renderTeams() {
   __pending = (function () {
     try { return (typeof readPending === 'function') ? readPending() : {}; } catch (e) { return {}; }
   })();
+  if (typeof startTeamPoll === 'function') startTeamPoll();
   (function showPendingTip() {
     if (!grid || !grid.parentNode) return;
     const n = Object.keys(__pending).length;

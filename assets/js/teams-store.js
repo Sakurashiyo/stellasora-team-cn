@@ -149,8 +149,25 @@ async function persistTeams(snapshot) {
     if (!r.ok) throw new Error('写入失败 HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
     clearAllTombstones();
     writeCache({ teams: teams, updatedAt: data.updatedAt, deleted: [] });
-    if (!pendingWrites) setStatus('已保存到 assets/data/preset-teams.json');
-    return { ok: true, where: 'file' };
+
+    // 本机服务器模式下，如果配了 GitHub 令牌，顺手提交到仓库：
+    // 这样其他设备约 1 分钟内就能看到，不用等手动发布。
+    var pushedToGithub = false;
+    if (typeof ghConfigured === 'function' && ghConfigured()) {
+      try {
+        await ghWriteFile(ghGetCfg(), DATA_FILE_PATH, json, '更新配队数据（站内编辑）');
+        pushedToGithub = true;
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('已写入本机，但提交到仓库失败：' + (e.message || '未知错误'), 'err');
+      }
+    }
+    if (!pendingWrites) {
+      setStatus(pushedToGithub
+        ? '已写入本机并提交到仓库（约 1 分钟后其他设备可见）'
+        : '已保存到 assets/data/preset-teams.json');
+    }
+    if (pushedToGithub && typeof showToast === 'function') showToast('已同步到线上仓库，其他设备约 1 分钟内更新');
+    return { ok: true, where: pushedToGithub ? 'file+github' : 'file' };
   }
   if (TEAM_STORE.mode === 'github') {
     const cfg = ghGetCfg();
@@ -272,7 +289,10 @@ async function calibrate(onDone) {
 
 
 function teamStoreLabel() {
-  if (TEAM_STORE.mode === 'file') return '本机文件（改完即写入 JSON）';
+  if (TEAM_STORE.mode === 'file') {
+    const hasToken = (typeof ghConfigured === 'function') && ghConfigured();
+    return hasToken ? '本机文件 + 线上仓库（改完同时提交，约 1 分钟后全网同步）' : '本机文件（改完即写入 JSON，其他设备需发布后才可见）';
+  }
   if (TEAM_STORE.mode === 'github') return '线上仓库（改完自动提交，Pages 稍后更新）';
   if (TEAM_STORE.mode === 'local') return '本地暂存（未接服务器/仓库，改动不会上传）';
   return '未就绪';

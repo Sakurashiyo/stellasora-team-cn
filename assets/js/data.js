@@ -105,9 +105,10 @@ async function loadData() {
   const keys = dataKeysForPage();
   const entries = await Promise.all(
     keys.filter(k => DATA_FILES[k]).map(async (key) => {
-      const url = DATA_FILES[key];
-      // no-cache：每次都向服务器确认（没变就回 304），避免更新后还看到旧数据
-  const resp = await fetch(url, { cache: 'no-cache' });
+      const baseUrl = DATA_FILES[key];
+      // 统一从线上读取：no-store + 时间戳，彻底绕开浏览器/CDN 缓存
+      const url = baseUrl + (baseUrl.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+      const resp = await fetch(url, { cache: 'no-store' });
       if (!resp.ok) {
         if (OPTIONAL_DATA.indexOf(key) >= 0) return [key, null];
         throw new Error('加载 ' + url + ' 失败: ' + resp.status);
