@@ -1618,12 +1618,36 @@ function renderTeamStoreStatus() {
   }
 }
 
+// 本机未发布的配队（卡片渲染和提示条都会用到）
+let __pending = {};
+
 function renderTeams() {
 
   const grid = document.getElementById('grid');
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
   const btn = document.getElementById('newTeamBtn');
+
+  // 本机改了但还没发布的配队（手机端看不到的就是这些）
+  __pending = (function () {
+    try { return (typeof readPending === 'function') ? readPending() : {}; } catch (e) { return {}; }
+  })();
+  (function showPendingTip() {
+    if (!grid || !grid.parentNode) return;
+    const n = Object.keys(__pending).length;
+    const admin = (typeof isAdmin === 'function') && isAdmin();
+    if (!n && !admin) return;   // 普通访客不显示
+    let tip = document.getElementById('teamPendingTip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'teamPendingTip';
+      tip.className = 'team-pending-tip';
+      grid.parentNode.insertBefore(tip, grid);
+    }
+    tip.innerHTML = n
+      ? '有 <b>' + n + '</b> 个配队只在本机改过（还没发布，手机端看不到）· 双击 <b>tools\\推送到线上.bat</b> 后两端就一致了'
+      : '管理员视图：你看到的是<b>本机版本</b>；手机端看到的是<b>线上已发布版本</b>。改完配队后双击 <b>tools\\推送到线上.bat</b>，两端即同步。';
+  })();
 
   // 按队伍标签筛选（元素 / 流派 / 强度 / 适用场合）
   const filterState = { element: 'all', style: 'all', power: 'all', scene: 'all' };
@@ -1874,7 +1898,7 @@ function renderUserTeamCard(t) {
     teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : ''
   ].filter(Boolean).join('');
   return `
-    <div class="team-card user-team">
+    <div class="team-card user-team${(__pending && __pending[t.id]) ? ' is-pending' : ''}">
       <a class="ut-link" href="team.html?id=${t.id}">
         <div class="team-card-head">
           <span class="team-card-name">${escapeHtml(t.name || '未命名配队')}</span>

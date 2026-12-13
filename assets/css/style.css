@@ -1729,3 +1729,26 @@ html[data-theme="dark"] .stats-pending { color: #ffb84d; }
 
 .stats-head .stats-export[disabled] { opacity: .6; cursor: progress; }
 
+
+/* 配队列表：本机未发布的改动提示 */
+.team-pending-tip {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.7;
+  border: 1px solid rgba(224, 138, 0, .35); background: rgba(224, 138, 0, .08); color: #a86400;
+}
+.team-pending-tip b { color: #e08a00; }
+html[data-theme="dark"] .team-pending-tip {
+  border-color: rgba(255, 184, 77, .35); background: rgba(255, 184, 77, .10); color: #ffcf8a;
+}
+html[data-theme="dark"] .team-pending-tip b { color: #ffb84d; }
+
+/* 未发布的配队在卡片右上角打个点 */
+.team-card.is-pending { position: relative; }
+.team-card.is-pending::after {
+  content: "未发布"; position: absolute; top: 8px; right: 8px;
+  font-size: 10.5px; line-height: 1; padding: 3px 6px; border-radius: 6px;
+  background: rgba(224, 138, 0, .16); color: #d97f00; border: 1px solid rgba(224, 138, 0, .35);
+}
+html[data-theme="dark"] .team-card.is-pending::after {
+  background: rgba(255, 184, 77, .14); color: #ffb84d; border-color: rgba(255, 184, 77, .35);
+}
+
