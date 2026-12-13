@@ -3973,6 +3973,80 @@
       "updatedAt": 1796486907248
     },
     {
+      "id": "t_mxa3y83tor1k",
+      "name": "猫眼二代技伤（刚需高暴击）",
+      "date": "2026/12/05",
+      "presetCode": "AAAAcgAAAHkAAAB+MAbDbADNsAMAAMwGGAGB",
+      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0\n最省石头还想玩猫眼的玩法，与一代猫眼相比伤害其实没高多少（20%左右）\n也可以看看站主自研的配队",
+      "tags": {
+        "element": "火",
+        "style": "技伤流",
+        "power": "环境优解，对策使用",
+        "scene": [
+          "单体环境"
+        ]
+      },
+      "chars": [
+        "maoyan",
+        "kaede",
+        "zijin"
+      ],
+      "mainPatterns": [
+        "p022",
+        "p078",
+        "p107"
+      ],
+      "mainBackup": [
+        "p108",
+        "p046",
+        "p093",
+        null,
+        null
+      ],
+      "subPatterns": [
+        "p060",
+        "p044",
+        "p040"
+      ],
+      "subBackup": [
+        "p071",
+        "p023",
+        "p033",
+        null,
+        null
+      ],
+      "pots": [
+        {
+          "喵神诅咒": 1,
+          "黑暗轮回": 1,
+          "幸运子弹": 6,
+          "猎杀标记": 6,
+          "优势火力": 6,
+          "黑暗烙印": 6,
+          "强敌断灭": 6
+        },
+        {
+          "轮转不息": 1,
+          "回旋激荡": 1,
+          "魔刃溢出": 6,
+          "转幅提升": 6,
+          "回旋共振": 6,
+          "姐姐的鼓励": 6
+        },
+        {
+          "明日·薪火": 1,
+          "薪火的再燃": 1,
+          "伏笔验证": 6,
+          "视觉冲击": 6,
+          "客串回": 6,
+          "绝息热焰": 6,
+          "渡火轮回": 1
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1796486907248
+    },
+    {
       "id": "t_mxa504s2w5u3",
       "name": "高配冬香技伤（刚需全员01）（站主自研）",
       "date": "2026/12/05",
@@ -4416,6 +4490,55 @@
       ],
       "isRecommended": false,
       "updatedAt": 1796633293429
+    },
+    {
+      "id": "t_mxlj327aao52",
+      "name": "新配队",
+      "date": "2026/12/13",
+      "presetCode": "",
+      "description": "",
+      "tags": {
+        "element": "",
+        "style": "",
+        "power": "",
+        "scene": []
+      },
+      "chars": [
+        null,
+        null,
+        null
+      ],
+      "mainPatterns": [
+        null,
+        null,
+        null
+      ],
+      "mainBackup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "subPatterns": [
+        null,
+        null,
+        null
+      ],
+      "subBackup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pots": [
+        {},
+        {},
+        {}
+      ],
+      "isRecommended": false,
+      "updatedAt": 1797147272422
     }
   ]
 }
