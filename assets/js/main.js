@@ -717,7 +717,7 @@ function charBuildHtml(char) {
     const v = (b && b.skills) || {};
     const rows = BUILD_SKILLS.map(s => {
       const n = clampBuild(v[s.key]);
-      return '<div class="build-row"><span class="build-k">' + s.label + '</span>' +
+      return '<div class="build-skill"><span class="build-k">' + s.label + '</span>' +
         '<span class="build-bar"><i style="width:' + (n * 10) + '%"></i></span>' +
         '<b class="build-v">' + n + '</b></div>';
     }).join('');
@@ -1548,9 +1548,12 @@ function renderCharacter() {
 
         '<div class="potential-head"><span class="potential-name">' + escapeHtml(p.name) + '</span><span class="potential-type ' + (p.type === '核心潜能' ? 'type-core' : p.type === '彩潜能' ? 'type-rare' : 'type-common') + '">' + escapeHtml(p.type || '') + '</span>' +
 
-        (pmax > 1 ? '<span class="pot-lv"><button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="-1">◀</button><b class="plv-v" data-pot="' + escapeHtml(String(p.potId)) + '">1</b><span class="plv-max">/' + pmax + '</span><button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="1">▶</button></span>' : '') +
-
         '</div>' +
+        (pmax > 1 ? '<div class="pot-lv">' +
+          '<button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="-1" aria-label="降低等级">−</button>' +
+          '<input type="range" class="plv-range" data-pot="' + escapeHtml(String(p.potId)) + '" min="1" max="' + pmax + '" value="1" aria-label="潜能等级">' +
+          '<button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="1" aria-label="提高等级">+</button>' +
+          '<span class="plv-num"><b class="plv-v" data-pot="' + escapeHtml(String(p.potId)) + '">1</b><span class="plv-max">/' + pmax + '</span></span></div>' : '') +
 
         '<div class="potential-desc" data-pot="' + escapeHtml(String(p.potId)) + '" data-desc="' + escapeHtml(p.desc || '') + '">' + potLevelHtml(char, p, 1) + '</div>' +
 
@@ -1708,6 +1711,8 @@ function renderCharacter() {
       lv = Math.max(1, Math.min(lv, cap));
       const v = scope.querySelector('.plv-v[data-pot="' + potId + '"]');
       if (v) v.textContent = lv;
+      const range = scope.querySelector('.plv-range[data-pot="' + potId + '"]');
+      if (range) range.value = lv;
       const dl = scope.querySelector('.potential-desc[data-pot="' + potId + '"]');
       if (dl) dl.innerHTML = potHighlightDesc(dl.getAttribute('data-desc'), pl.params, lv);
     };
@@ -1721,7 +1726,16 @@ function renderCharacter() {
         b.classList.toggle('on', (m === 'init' && allInit) || (m === 'max' && allMax));
       });
     };
-    // 左右箭头
+    // 拖动滑条直接到任意等级
+    scope.querySelectorAll('.plv-range').forEach(range => {
+      if (range.getAttribute('data-bound')) return;
+      range.setAttribute('data-bound', '1');
+      range.addEventListener('input', () => {
+        setLv(range.getAttribute('data-pot'), Number(range.value));
+        syncQuick();
+      });
+    });
+    // 加减按钮
     scope.querySelectorAll('.plv-btn').forEach(btn => {
       if (btn.getAttribute('data-bound')) return;
       btn.setAttribute('data-bound', '1');

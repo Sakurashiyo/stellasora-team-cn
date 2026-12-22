@@ -266,7 +266,8 @@ button { font-family: inherit; }
 
 /* ===== 详情页 ===== */
 .detail-head { display: flex; gap: 24px; margin-bottom: 32px; }
-.pattern-big { width: 220px; height: 180px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); flex-shrink: 0; }
+.pattern-big { width: 220px; height: 220px; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); flex-shrink: 0; }
+.pattern-big img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pattern-attrs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .attr-chip { font-size: 12px; padding: 3px 10px; border-radius: 16px; background: var(--bg-soft); color: var(--text-secondary); border: 1px solid var(--border); }
 .eff-card { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; }
@@ -442,7 +443,7 @@ button { font-family: inherit; }
 
 /* ===== 配队：旅人 + 潜能网格 ===== */
 .build-list { display: flex; flex-direction: column; gap: 14px; }
-.build-row { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.build-row { display: flex; gap: 16px; align-items: center; margin-bottom: 7px; font-size: 13px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
 .build-char { width: 118px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; border-radius: var(--radius-sm); padding: 8px; transition: background .15s; }
 .build-char:hover { background: var(--card-hover); }
 .bc-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
@@ -790,11 +791,6 @@ button { font-family: inherit; }
 
 /* ===== 潜能 / 秘纹：数值强调 + 等级标签 ===== */
 .pv { color: #ec6d21; font-weight: 600; }
-.pot-lv {
-  font-size: 11px; color: var(--text-muted); margin-left: 8px;
-  border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; white-space: nowrap;
-}
-.pot-lv b { color: var(--accent-strong); }
 
 /* ===== 秘纹数值：图标格子 + 元素底色层 ===== */
 .ds-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
@@ -966,17 +962,17 @@ img { max-width: 100%; height: auto; }
 .pot-quick:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .pot-tools-hint { font-size: 12px; color: var(--text-muted); }
 
-.pot-lv {
-  display: inline-flex; align-items: center; gap: 2px; margin-left: 8px;
-  border: 1px solid var(--border); border-radius: 7px; padding: 1px 4px;
-  font-size: 11px; color: var(--text-muted); white-space: nowrap;
-}
+.pot-lv { display: flex; align-items: center; gap: 10px; max-width: 420px; margin: 6px 0 8px; font-size: 12px; color: var(--text-muted); }
 .plv-btn {
-  border: 0; background: transparent; color: var(--text-muted); cursor: pointer;
-  font-size: 10px; line-height: 1; padding: 3px 5px; border-radius: 4px; font-family: inherit;
+  flex: 0 0 auto; width: 32px; height: 32px; padding: 0; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-family: inherit; font-size: 18px; line-height: 1; touch-action: manipulation;
 }
-.plv-btn:hover { background: var(--accent-strong); color: #fff; }
-.plv-v { color: var(--accent-strong); font-size: 12px; min-width: 14px; text-align: center; }
+.plv-btn:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+.plv-btn:active { background: var(--accent-strong); color: #fff; }
+.plv-range { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent-strong); cursor: pointer; }
+.plv-num { flex: 0 0 46px; text-align: right; white-space: nowrap; }
+.plv-v { color: var(--accent-strong); font-size: 15px; }
 .plv-max { opacity: .7; }
 
 .ds-cell-bonus { border-color: var(--accent-strong); }
@@ -1359,7 +1355,7 @@ html[data-theme="dark"] .kw { color: #5eead4; }
 .build-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .build-card { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); padding: 12px 14px; }
 .build-head { font-weight: 700; font-size: 14px; margin-bottom: 10px; color: var(--accent); }
-.build-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 13px; }
+.build-skill { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 13px; }
 .build-k { width: 52px; flex: 0 0 auto; color: var(--text-secondary); }
 .build-bar { flex: 1; height: 7px; border-radius: 5px; background: var(--bg-soft); overflow: hidden; }
 .build-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--accent), #39c5bb); }
