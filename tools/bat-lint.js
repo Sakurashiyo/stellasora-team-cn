@@ -10,7 +10,7 @@
  *   6. goto 的标签是否存在
  *   7. 是否设定了工作目录（cd /d）
  *
- * 用法：node tools/bat-lint.js      （由 检查数据.bat 自动调用）
+ * 用法：node tools/bat-lint.js      （由更新/发布脚本自动调用）
  */
 const fs = require('fs');
 const path = require('path');

@@ -143,12 +143,15 @@ stella_sora_network/
 │   └── fonts/             MiSans + MiSansLatin（已子集化，约 1.1 MB）
 │
 ├── tools/                 工具脚本（不参与运行）
-│   ├── 一键更新并发布.bat   出新旅人时一键更新+推送
-│   ├── UPDATE-DATA.bat         只更新数据与图片
-│   ├── PUSH-TO-GITHUB.bat     推送（自动合并云端配队）
+│   ├── 一键更新并发布.bat     出新旅人时一键更新+推送（安全合并）
+│   ├── 完全同步到线上.bat     本地完全覆盖线上（不做合并）
+│   ├── 推送到线上.bat         仅发布（合并云端改动后推送 + 校验）
+│   ├── 更新数据.bat           只更新数据与图片
 │   ├── 启动服务器.bat       本地预览 http://localhost:8080
-│   ├── 检查数据.bat         数据体检
-│   ├── 压缩图片.bat         图片压缩
+│   ├── 开启维护.bat / 关闭维护.bat   切换维护页
+│   ├── 同步线上到本地.bat   把线上改动拉回本地
+│   ├── 压缩更新图片.bat     拖入图片压缩（更新日志配图）
+│   ├── UPDATE-DATA.bat / PUSH-TO-GITHUB.bat / PUSH-TO-LIVE.bat / SYNC-LOCAL-TO-LIVE.bat  上面中文脚本的内部实现
 │   └── *.js                 各脚本的实现
 │
 ├── 文档/                  密码备忘（不上传）

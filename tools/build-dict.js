@@ -5,7 +5,7 @@
  * 2) 手工部分：属性与数值类标签（ATK、Skill DMG 等），数据里没有中英对照，需要人工维护
  *
  * 产出：assets/data/dict.json
- * 用法：node tools/build-dict.js   （或双击 tools/更新翻译字典.bat）
+ * 用法：node tools/build-dict.js（UPDATE-DATA.bat 的步骤之一）
  *
  * 要加新词：编辑下面的 MANUAL 表，再跑一次脚本即可。
  */

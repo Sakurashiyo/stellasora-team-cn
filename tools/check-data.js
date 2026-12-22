@@ -1,7 +1,7 @@
 /**
  * check-data.js —— 数据文件体检
  * 检查 assets/data/*.json 能否正常解析、有没有合并冲突标记残留。
- * 用法：双击 tools/检查数据.bat，或 node tools/check-data.js
+ * 用法：node tools/check-data.js（更新/发布脚本会自动调用）
  */
 const fs = require('fs');
 const path = require('path');
