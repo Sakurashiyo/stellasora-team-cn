@@ -90,7 +90,7 @@ function vtFly(img, from, dur) {
 }
 function vtFadeInParts(card) {
   if (!card) return;
-  const parts = card.querySelectorAll('.char-card-body, .pattern-card-body, .team-card-head, .ut-pats, .ut-pot-total, .ut-tags, .ut-code, .ut-actions');
+  const parts = card.querySelectorAll('.char-card-body, .pattern-card-body');
   for (let i = 0; i < parts.length; i++) {
     try {
       parts[i].animate([
@@ -100,14 +100,16 @@ function vtFadeInParts(card) {
     } catch (e) {}
   }
 }
-// 详情页 → 列表页：从详情图片的位置飞回卡片里的图片
+// 详情页 → 列表页：配队卡片直接显示，其它卡片从详情图片的位置飞回
 function vtEnterList(pending) {
   const kind = pending.kind;
-  const card = vtFindCard(kind, pending.id);
-  const img = card ? vtCardImage(card) : null;
-  if (img) {
-    vtFly(img, pending, 430);
-    vtFadeInParts(card);
+  if (kind !== 'team') {
+    const card = vtFindCard(kind, pending.id);
+    const img = card ? vtCardImage(card) : null;
+    if (img) {
+      vtFly(img, pending, 430);
+      vtFadeInParts(card);
+    }
   }
   vtRestoreScroll();
 }
@@ -200,12 +202,13 @@ function initVtLeave() {
       if (!img || !id) return;
       const r = img.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      ev.preventDefault();
       vtStore(VT_KEY, { dir: 'back', kind: page, id: id, x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      document.documentElement.classList.add('vt-going-back');
+      if (page === 'team') return;
+      ev.preventDefault();
       const info = vtDetailInfo(page);
       if (info) info.classList.add('vt-leave-text');
       img.classList.add('vt-leave-img');
-      document.documentElement.classList.add('vt-going-back');
       setTimeout(function () { window.location.href = href; }, 160);
       return;
     }
@@ -214,15 +217,18 @@ function initVtLeave() {
     if (m) {
       const card = a.closest('.char-card, .pattern-card, .team-card');
       if (!card) return;
+      vtSaveListState();
       const img = vtCardImage(card);
       if (!img) return;
       const r = img.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      ev.preventDefault();
-      vtSaveListState();
       vtStore(VT_KEY, { dir: 'forward', kind: m[1], id: decodeURIComponent(m[2]), x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      // 配队卡片保持完整，直接走链接导航；详情页仍可用记录的位置播放头像过渡。
+      if (m[1] === 'team') return;
+      ev.preventDefault();
       card.classList.add('vt-leave');
       setTimeout(function () { window.location.href = href; }, 170);
+      return;
     }
     // ---- 模块切换（首页 / 旅人 / 秘纹 / 配队 / 更新 / 统计）：旧页面向下淡出，新页面上滑淡入 ----
     if (!(a.closest && a.closest('.char-card, .pattern-card, .team-card'))) {
@@ -263,7 +269,7 @@ function vtEnter(page) {
       if (page === listPage) { vtEnterList(pending); return; }
       return;
     }
-    if (pending.kind === page) {
+    if (pending.kind === page && pending.id === getUrlParam('id')) {
       const target = vtDetailTarget(page);
       if (!target) return;
       const to = target.getBoundingClientRect();
