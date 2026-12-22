@@ -13,12 +13,18 @@ function getUrlParam(name) {
   return new URLSearchParams(window.location.search).get(name);
 }
 
+const uiText = source => typeof I18N === 'undefined' ? source : I18N.text(source);
+const uiHtml = source => escapeHtml(uiText(source));
+const uiTravelerName = char => uiText(char.name)
+// 描述模板的译文（占位符保持原样，数值仍由渲染函数填）
+const uiDesc = source => typeof I18N === 'undefined' ? source : I18N.tx(source);
+
 function copyToClipboard(text, btn) {
   if (!text) return;
   const done = () => {
     if (!btn) return;
     const old = btn.dataset.label || btn.textContent;
-    btn.textContent = '✓ 已复制';
+    btn.textContent = uiText('✓ 已复制');
     btn.classList.add('copied');
     setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1800);
   };
@@ -52,7 +58,7 @@ function renderStars(rarity, size) {
 
 // 属性图标 / 音符图标
 function elIcon(el) {
-  return '<img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-' + (el || 'none') + '.png" alt="' + elementName(el) + '">';
+  return '<img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-' + (el || 'none') + '.png" alt="' + escapeHtml(uiText(elementName(el))) + '">';
 }
 function noteIcon(id) {
   return '<img loading="lazy" decoding="async" class="note-icon" src="assets/img/ui/note-' + id + '.png" alt="' + noteName(id) + '">';
@@ -60,14 +66,15 @@ function noteIcon(id) {
 
 function renderPortrait(char, cls, opts) {
   const o = opts || {};
+  const name = uiTravelerName(char);
   if (char.portrait) {
     // 手机端与电脑端统一用原图（缩略图观感差，已弃用）
     const src = char.portrait;
     // 不加 width/height 属性：尺寸完全交给 CSS（容器有 aspect-ratio，不会抖动）
     const load = o.priority ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
-    return '<img class="' + (cls || '') + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(char.name) + '"' + load + '>';
+    return '<img class="' + (cls || '') + '" src="' + escapeHtml(src) + '" alt="' + escapeHtml(name) + '"' + load + '>';
   }
-  return '<div class="' + (cls || '') + ' portrait-fallback el-' + (char.element || 'none') + '">' + escapeHtml((char.name || '?').charAt(0)) + '</div>';
+  return '<div class="' + (cls || '') + ' portrait-fallback el-' + (char.element || 'none') + '">' + escapeHtml((name || '?').charAt(0)) + '</div>';
 }
 
 // ===== 导航 =====
@@ -80,25 +87,27 @@ const NAV_LINKS = [
 
 function initNavbar(active) {
   const links = NAV_LINKS.map(l =>
-    '<a class="nav-link' + (l.key === active ? ' active' : '') + '" href="' + l.href + '">' + l.label + '</a>'
+    '<a class="nav-link' + (l.key === active ? ' active' : '') + '" href="' + l.href + '">' + escapeHtml(uiText(l.label)) + '</a>'
   ).join('') +
   // 统计入口只对管理员显示
   ((typeof isAdmin === 'function' && isAdmin())
-    ? '<a class="nav-link' + (active === 'stats' ? ' active' : '') + '" href="stats.html">统计</a>'
+    ? '<a class="nav-link' + (active === 'stats' ? ' active' : '') + '" href="stats.html">' + escapeHtml(uiText('统计')) + '</a>'
     : '');
   const el = document.getElementById('navbar');
   if (el) el.innerHTML = `
     <header class="navbar">
       <div class="navbar-inner">
-        <a class="brand" href="index.html"><img loading="lazy" decoding="async" class="brand-logo" src="assets/img/logo.ico" alt="" width="26" height="26">星塔旅人配队一览</a>
+        <a class="brand" href="index.html"><img loading="lazy" decoding="async" class="brand-logo" src="assets/img/logo.ico" alt="" width="26" height="26">${escapeHtml(uiText('星塔旅人配队一览'))}</a>
         <nav class="nav-links">${links}</nav>
         <span class="nav-right">
+          ${typeof I18N === 'undefined' ? '' : '<select id="teamLanguage" class="team-language" aria-label="' + escapeHtml(uiText('语言')) + '"></select>'}
           <button type="button" id="themeToggle" class="theme-toggle${document.documentElement.getAttribute('data-theme') === 'dark' ? ' is-dark' : ''}" title="切换深色模式" aria-label="切换深色模式"><span class="ci ci-sun"></span><span class="ci ci-moon"></span></button>
           <span id="adminSlot" class="admin-slot"></span>
         </span>
       </div>
     </header>
   `;
+  if (typeof I18N !== 'undefined') I18N.init();
 }
 
 // ===== 角色卡片 =====
@@ -146,7 +155,7 @@ function renderPresetTeamCard(t) {
   const mains = [0,1,2].map(i => (t.mainPatterns && t.mainPatterns[i]) ? getPatternById(t.mainPatterns[i]) : null);
   const subs = [0,1,2].map(i => (t.subPatterns && t.subPatterns[i]) ? getPatternById(t.subPatterns[i]) : null);
   const charSlots = chars.map(x => x
-    ? '<span class="ut-char" title="' + escapeHtml(x.name) + '">' + renderPortrait(x, 'ut-char-img', { thumb: true, w: 160, h: 160 }) + '</span>'
+    ? '<span class="ut-char" title="' + escapeHtml(uiTravelerName(x)) + '">' + renderPortrait(x, 'ut-char-img', { thumb: true, w: 160, h: 160 }) + '</span>'
     : '<span class="ut-char ut-empty">+</span>').join('');
   const patSlots = (arr, cls) => arr.map(p => p
     ? '<span class="ut-pat ' + cls + '">' + (p.portrait ? '<img loading="lazy" decoding="async" src="' + escapeHtml(p.portrait) + '" alt="">' : '') + '</span>'
@@ -154,16 +163,16 @@ function renderPresetTeamCard(t) {
   const potTotal = (t.pots || []).reduce((s, p) => s + Object.values(p || {}).reduce((a, v) => a + (typeof v === 'number' ? v : 0), 0), 0);
   const tg = t.tags || {};
   const tagChips = [
-    tg.element ? '<span class="ut-tag ut-tag-el">元素 · ' + escapeHtml(tg.element) + '</span>' : '',
-    tg.style ? '<span class="ut-tag">流派 · ' + escapeHtml(tg.style) + '</span>' : '',
-    tg.power ? '<span class="ut-tag ut-tag-pow">强度 · ' + escapeHtml(tg.power) + '</span>' : '',
-    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : ''
+    tg.element ? '<span class="ut-tag ut-tag-el">' + uiHtml('元素') + ' · ' + uiHtml(tg.element) + '</span>' : '',
+    tg.style ? '<span class="ut-tag">' + uiHtml('流派') + ' · ' + uiHtml(tg.style) + '</span>' : '',
+    tg.power ? '<span class="ut-tag ut-tag-pow">' + uiHtml('强度') + ' · ' + uiHtml(tg.power) + '</span>' : '',
+    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">' + uiHtml('适用') + ' · ' + teamScenes(t).map(uiHtml).join(' / ') + '</span>' : ''
   ].filter(Boolean).join('');
   return `
     <div class="team-card user-team">
       <a class="ut-link" href="team.html?id=${t.id}&preset=1">
         <div class="team-card-head">
-          <span class="team-card-name">${escapeHtml(t.name || '推荐配队')}</span>
+          <span class="team-card-name">${escapeHtml(t.name || uiText('推荐配队'))}</span>
           <span class="tier-badge tier-none">${chars.filter(Boolean).length}/3</span>
         </div>
         <div class="ut-chars">${charSlots}</div>
@@ -171,14 +180,14 @@ function renderPresetTeamCard(t) {
           <div class="ut-pat-row">${patSlots(mains, 'main')}</div>
           <div class="ut-pat-row">${patSlots(subs, 'sub')}</div>
         </div>
-        <div class="ut-pot-total">潜能总等级 <b>${potTotal}</b></div>
+        <div class="ut-pot-total">${uiHtml('潜能总等级')} <b>${potTotal}</b></div>
         ${tagChips ? '<div class="ut-tags">' + tagChips + '</div>' : ''}
-        ${t.presetCode ? '<div class="ut-code">✓ 已设置预设码</div>' : '<div class="ut-code ut-code-empty">未设置预设码</div>'}
+        <div class="ut-code${t.presetCode ? '' : ' ut-code-empty'}">${uiHtml(t.presetCode ? '✓ 已设置预设码' : '未设置预设码')}</div>
       </a>
       <div class="ut-actions">${(typeof isAdmin === 'function' && isAdmin())
-        ? '<a class="team-edit-btn" href="team.html?id=' + t.id + '&edit=1">编辑</a>'
-          + '<button class="team-del" data-id="' + t.id + '" data-name="' + escapeHtml(t.name || '') + '" data-preset="1">删除</button>'
-        : '<a class="team-edit-btn" href="team.html?id=' + t.id + '&preset=1">查看</a>'}<button class="team-code-btn" data-id="${t.id}" data-label="复制预设码">复制预设码</button></div>
+        ? '<a class="team-edit-btn" href="team.html?id=' + t.id + '&edit=1">' + uiHtml('编辑') + '</a>'
+          + '<button class="team-del" data-id="' + t.id + '" data-name="' + escapeHtml(t.name || '') + '" data-preset="1">' + uiHtml('删除') + '</button>'
+        : '<a class="team-edit-btn" href="team.html?id=' + t.id + '&preset=1">' + uiHtml('查看') + '</a>'}<button class="team-code-btn" data-id="${t.id}" data-label="${uiHtml('复制预设码')}">${uiHtml('复制预设码')}</button></div>
     </div>
   `;
 }

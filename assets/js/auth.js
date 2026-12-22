@@ -45,8 +45,8 @@ function initAdminButton() {
   if (!host) return;
   const render = () => {
     host.innerHTML = AUTH.isAdmin
-      ? '<span class="admin-badge">管理员</span><button class="admin-btn" id="adminLogout">退出</button>'
-      : '<button class="admin-btn" id="adminLogin">管理员登录</button>';
+      ? '<span class="admin-badge">' + uiHtml('管理员') + '</span><button class="admin-btn" id="adminLogout">' + uiHtml('退出') + '</button>'
+      : '<button class="admin-btn" id="adminLogin">' + uiHtml('管理员登录') + '</button>';
     const login = document.getElementById('adminLogin');
     if (login) login.addEventListener('click', openAdminLogin);
     const logout = document.getElementById('adminLogout');
@@ -66,10 +66,10 @@ function openAdminLogin() {
   modal.id = 'adminModal';
   modal.className = 'picker-modal';
   modal.innerHTML = '<div class="admin-panel">' +
-    '<div class="admin-title">管理员登录</div>' +
-    '<input type="password" id="adminPw" class="admin-input" placeholder="请输入管理员密码" autocomplete="off">' +
+    '<div class="admin-title">' + uiHtml('管理员登录') + '</div>' +
+    '<input type="password" id="adminPw" class="admin-input" placeholder="' + uiHtml('请输入管理员密码') + '" autocomplete="off">' +
     '<div class="admin-err" id="adminErr"></div>' +
-    '<div class="admin-actions"><button class="btn-secondary" id="adminCancel">取消</button><button class="btn" id="adminOk">登录</button></div>' +
+    '<div class="admin-actions"><button class="btn-secondary" id="adminCancel">' + uiHtml('取消') + '</button><button class="btn" id="adminOk">' + uiHtml('登录') + '</button></div>' +
     '</div>';
   document.body.appendChild(modal);
   const pwEl = document.getElementById('adminPw');
@@ -80,7 +80,7 @@ function openAdminLogin() {
   const submit = async () => {
     const ok = await verifyPassword(pwEl.value);
     if (ok) { setAdmin(true); close(); location.reload(); }
-    else { document.getElementById('adminErr').textContent = '密码错误'; pwEl.value = ''; pwEl.focus(); }
+    else { document.getElementById('adminErr').textContent = uiText('密码错误'); pwEl.value = ''; pwEl.focus(); }
   };
   document.getElementById('adminOk').addEventListener('click', submit);
   pwEl.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });

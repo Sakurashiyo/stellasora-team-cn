@@ -1295,15 +1295,15 @@
   </div><script>(function(){var e=document.getElementById("prerender");if(e)e.style.display="none";})();</script><!--prerender-end--><main class="container">
     <div class="page-head">
       <div class="page-head-row">
-        <h1 class="page-title">配队方案</h1>
+        <h1 class="page-title" data-team-text="配队方案">配队方案</h1>
         <div class="team-search">
-          <input type="search" id="teamSearch" class="team-search-input" placeholder="搜索旅人" autocomplete="off" spellcheck="false" aria-label="搜索旅人">
-          <span class="team-search-hint">输入旅人名字，会自动切到对应元素</span>
+          <input type="search" id="teamSearch" class="team-search-input" placeholder="搜索旅人" autocomplete="off" spellcheck="false" aria-label="搜索旅人" data-team-placeholder="搜索旅人">
+          <span class="team-search-hint" data-team-text="输入旅人名字，会自动切到对应元素">输入旅人名字，会自动切到对应元素</span>
           <div class="team-suggest" id="teamSuggest" hidden></div>
         </div>
-        <button class="btn" id="newTeamBtn">+ 新建配队</button>
+        <button class="btn" id="newTeamBtn" data-team-text="+ 新建配队">+ 新建配队</button>
       </div>
-      <p class="page-sub">共 <span id="count">0</span> 个配队 · 3 名上场旅人 + 3 主位秘纹 + 3 辅位秘纹</p>
+      <p class="page-sub"><span data-team-text="共">共</span> <span id="count">0</span> <span data-team-text="个配队 · 3 名上场旅人 + 3 主位秘纹 + 3 辅位秘纹">个配队 · 3 名上场旅人 + 3 主位秘纹 + 3 辅位秘纹</span></p>
     </div>
     <div class="filter-bar" id="teamFilters" data-analytics="teams-filters"><div class="sk-filters"></div></div>
     <div class="grid teams" id="grid" data-analytics="teams-grid"><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div><div class="sk-line w75"></div></div></div>
@@ -1313,6 +1313,7 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/github-store.js"></script>
   <script src="assets/js/teams-store.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/components.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/analytics.js"></script>

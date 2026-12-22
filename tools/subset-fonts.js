@@ -58,7 +58,7 @@ function collectChars() {
   const text = [...chars].join('');
   console.log('收集到 ' + chars.size + ' 个字符（含中文、标点、字母数字）');
 
-  const files = fs.readdirSync(FONT_DIR).filter(f => f.endsWith('.woff2'));
+  const files = fs.readdirSync(FONT_DIR).filter(f => /^MiSans.*\.woff2$/.test(f));   // 日文字体由 build-ja-font.js 单独生成
   let before = 0, after = 0;
   const backupDir = path.join(FONT_DIR, '_original');
   if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });

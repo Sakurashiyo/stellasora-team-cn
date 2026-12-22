@@ -18,6 +18,7 @@ const routes = {
 async function init() {
   try {
     await loadData();
+    if (typeof I18N !== 'undefined') await I18N.load();
     await loadAuth();
   } catch (err) {
     showLoadError(err);
@@ -319,7 +320,7 @@ function initTheme() {
   const sync = () => {
     if (!btn) return;
     btn.classList.toggle('is-dark', isDark());   // 深色=月亮，浅色=太阳（纯 CSS 画）
-    const label = isDark() ? '切换到浅色模式' : '切换到深色模式';
+    const label = uiText(isDark() ? '切换到浅色模式' : '切换到深色模式');
     btn.title = label;
     btn.setAttribute('aria-label', label);
   };
@@ -342,7 +343,7 @@ function initFooter() {
   d.textContent = '本站为玩家自制的非官方资料整理工具，与游戏官方无任何关联。站内游戏素材（立绘、头像、图标等）版权归原发行商所有，仅用于资料展示，本站不以任何形式盈利，不提供素材下载。如有侵权或不当之处，请联系 3910443008@qq.com，我会立即删除或调整。';
   const n = document.createElement('p');
   n.className = 'site-note';
-  n.textContent = '使用字体：MiSans，MiSansLatin';
+  n.textContent = uiText('使用字体：MiSans，MiSansLatin');
   f.appendChild(d);
   f.appendChild(n);
   document.body.appendChild(f);
@@ -472,7 +473,7 @@ function powerIcoCls(v) {
   return i < 0 ? 'power-none' : ('power-r' + (i + 1));
 }
 function styleIcon(v) { return '<i class="tag-ico style ' + styleIcoCls(v) + '"></i>'; }
-function powerIcon(v) { return '<i class="tag-ico power ' + powerIcoCls(v) + '">' + escapeHtml(v) + '</i>'; }
+function powerIcon(v) { return '<i class="tag-ico power ' + powerIcoCls(v) + '">' + uiHtml(v) + '</i>'; }
 const TEAM_SCENES = SCENE_OPTIONS;
 // ===== 原攻略外链（sourceUrl，可选）=====
 function normSourceUrl(raw) {
@@ -494,8 +495,8 @@ function sourceUrlOf(t) {
 function sourceBtnHtml(t, cls) {
   const url = sourceUrlOf(t);
   if (!url) return '';
-  return '<a class="' + (cls || 'source-link-btn') + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" title="前往原攻略（在新标签页打开）">' +
-    '<span class="source-ico" aria-hidden="true"></span>前往原攻略<span class="source-arrow" aria-hidden="true">↗</span></a>';
+  return '<a class="' + (cls || 'source-link-btn') + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" title="' + uiHtml('前往原攻略（在新标签页打开）') + '">' +
+    '<span class="source-ico" aria-hidden="true"></span>' + uiHtml('前往原攻略') + '<span class="source-arrow" aria-hidden="true">↗</span></a>';
 }
 // 简介里的网址自动变成可点击链接（其余照常转义）
 function linkifyEscaped(text) {
@@ -1269,7 +1270,7 @@ function renderCharacters() {
 // ===== 技能 / 数值 展示的公共辅助 =====
 // 描述文本：@@术语@@ 渲染成青色高亮（印记、光耀这类特定效果），其余部分正常转义
 function descText(raw) {
-  return String(raw == null ? '' : raw).split(/(@@[^@]+@@)/).map(seg => {
+  return String(raw == null ? '' : uiDesc(raw)).split(/(@@[^@]+@@)/).map(seg => {
     if (seg.length > 4 && seg.slice(0, 2) === '@@' && seg.slice(-2) === '@@') {
       return '<span class="kw">' + escapeHtml(seg.slice(2, -2)) + '</span>';
     }
@@ -1279,7 +1280,7 @@ function descText(raw) {
 
 // 描述文本：&ParamN& 换成数值，@@术语@@ 换成青色高亮，其余按普通文本转义
 function fillParams(desc, params, lv) {
-  const src = String(desc == null ? '' : desc);
+  const src = String(desc == null ? '' : uiDesc(desc));
   return src.split(/(&Param\d+&|@@[^@]+@@)/).map(seg => {
     let m = /^&Param(\d+)&$/.exec(seg);
     if (m) {
@@ -1308,7 +1309,7 @@ function potData(char, p) {
 }
 // 潜能描述高亮：把「39%/44%/.../131%」这样的各级数值，按当前等级取一个并标橙
 function potHighlightDesc(desc, params, lv) {
-  const text = String(desc || '');
+  const text = String(uiDesc(desc) || '');
   // 数值数组：长度 > 1 且首项是数字/百分比，用来替换「1%/2%/3%」这种序列
   const lists = (params || []).filter(a => Array.isArray(a) && a.length > 1 && /^[0-9.]+%?$/.test(String(a[0])));
   const pick = (arr) => {
@@ -1380,6 +1381,8 @@ let _dictKeys = null;
 function tr(s) {
   const text = String(s == null ? '' : s).trim();
   if (!text) return text;
+  const local = typeof I18N === 'undefined' ? null : I18N.param(text);
+  if (local != null) return local;
   const d = DATA.dict || {};
   if (d[text]) return d[text];
   if (!/[A-Za-z]/.test(text)) return text;
@@ -2029,7 +2032,7 @@ function startTeamPoll() {
 let __pending = {};
 
 function renderTeams() {
-
+  document.title = uiText('配队方案') + ' - ' + uiText('星塔旅人配队一览');
   const grid = document.getElementById('grid');
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
@@ -2130,7 +2133,7 @@ function renderTeams() {
   // 队伍里 3 名旅人的名字
   function charNamesOf(t) {
     return [0, 1, 2].map(i => (t.chars && t.chars[i]) ? getCharById(t.chars[i]) : null)
-      .filter(Boolean).map(c => c.name);
+      .filter(Boolean).flatMap(c => [c.name, uiTravelerName(c)]);
   }
   // 取预设码：优先用已存的，没有就现算一个
   function presetCodeOf(t) {
@@ -2185,9 +2188,9 @@ function renderTeams() {
     const rows = FILTER_DEFS.map(d => {
       const opts = d.opts.map(v => (typeof v === 'string') ? { value: v, label: v } : v);
       const chips = [{ value: 'all', label: '全部' }].concat(opts).map(o =>
-        '<button type="button" class="chip' + (filterState[d.key] === o.value ? ' active' : '') + (o.cls ? ' ' + o.cls : '') + '" data-key="' + d.key + '" data-v="' + escapeHtml(o.value) + '"' + (o.title ? ' title="' + escapeHtml(o.title) + '"' : '') + '>' + (o.html || escapeHtml(o.label)) + '</button>'
+        '<button type="button" class="chip' + (filterState[d.key] === o.value ? ' active' : '') + (o.cls ? ' ' + o.cls : '') + '" data-key="' + d.key + '" data-v="' + escapeHtml(o.value) + '"' + (o.title ? ' title="' + uiHtml(o.title) + '"' : '') + '>' + (o.html || uiHtml(o.label)) + '</button>'
       ).join('');
-      return '<div class="filter-row"><span class="filter-label">' + d.label + '</span><div class="filter-chips">' + chips + '</div></div>';
+      return '<div class="filter-row"><span class="filter-label">' + uiHtml(d.label) + '</span><div class="filter-chips">' + chips + '</div></div>';
     }).join('');
     bar.innerHTML = rows;
     bar.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
@@ -2205,8 +2208,8 @@ function renderTeams() {
     const list = all.filter(t => matchFilter(t) && (!q || matchSearch(t, q)));
     if (count) count.textContent = list.length;
     if (!list.length) {
-      showEmpty(q ? ('没有找到包含「' + q + '」的配队')
-        : (filtering ? '没有符合筛选条件的配队' : '还没有配队方案，点「新建配队」开始'));
+      showEmpty(q ? uiText('没有找到包含「{query}」的配队').replace('{query}', () => q)
+        : uiText(filtering ? '没有符合筛选条件的配队' : '还没有配队方案，点「新建配队」开始'));
       return;
     }
     grid.style.display = '';
@@ -2218,7 +2221,7 @@ function renderTeams() {
       const t = all.find(x => String(x.id) === String(b.dataset.id));
       if (!t) return;
       const code = presetCodeOf(t);
-      if (!code) { b.textContent = '暂无预设码'; setTimeout(() => { b.textContent = '复制预设码'; }, 1600); return; }
+      if (!code) { b.textContent = uiText('暂无预设码'); setTimeout(() => { b.textContent = uiText('复制预设码'); }, 1600); return; }
       copyToClipboard(presetCharOnly(code), b);
     }));
     if (!(typeof isAdmin === 'function' && isAdmin())) return;
@@ -2234,9 +2237,9 @@ function renderTeams() {
   // ===== 搜索：旅人名联想 + 自动切元素 =====
   const suggestBox = document.getElementById('teamSuggest');
   function charByExactName(name) {
-    const s = String(name || '').trim();
+    const s = String(name || '').trim().toLowerCase();
     if (!s) return null;
-    return (DATA.characters || []).find(c => c.name === s) || null;
+    return (DATA.characters || []).find(c => c.name.toLowerCase() === s || uiTravelerName(c).toLowerCase() === s) || null;
   }
   // 搜索某位旅人时，元素筛选自动跳到该旅人的元素（用户之后还能自己改）
   function jumpElementFor(name) {
@@ -2247,14 +2250,14 @@ function renderTeams() {
   }
   function renderSuggest() {
     if (!suggestBox) return;
-    const q = (searchInput.value || '').trim();
+    const q = (searchInput.value || '').trim().toLowerCase();
     if (!q) { suggestBox.hidden = true; suggestBox.innerHTML = ''; return; }
-    const hits = (DATA.characters || []).filter(c => String(c.name).indexOf(q) >= 0).slice(0, 8);
+    const hits = (DATA.characters || []).filter(c => [c.name, uiTravelerName(c)].some(name => name.toLowerCase().includes(q))).slice(0, 8);
     if (!hits.length) { suggestBox.hidden = true; suggestBox.innerHTML = ''; return; }
     suggestBox.innerHTML = hits.map(c =>
-      '<button type="button" class="ts-item" data-name="' + escapeHtml(c.name) + '">' +
-        '<span class="ts-name">' + escapeHtml(c.name) + '</span>' +
-        '<span class="ts-el" title="' + escapeHtml((ELEMENTS[c.element] || {}).name || '') + '元素">' + elIcon(c.element) + '</span>' +
+      '<button type="button" class="ts-item" data-name="' + escapeHtml(uiTravelerName(c)) + '">' +
+        '<span class="ts-name">' + escapeHtml(uiTravelerName(c)) + '</span>' +
+        '<span class="ts-el" title="' + uiHtml(elementName(c.element)) + '">' + elIcon(c.element) + '</span>' +
       '</button>'
     ).join('');
     suggestBox.hidden = false;
@@ -2302,7 +2305,7 @@ function renderUserTeamCard(t) {
   const mains = [0,1,2].map(i => (t.mainPatterns && t.mainPatterns[i]) ? getPatternById(t.mainPatterns[i]) : null);
   const subs = [0,1,2].map(i => (t.subPatterns && t.subPatterns[i]) ? getPatternById(t.subPatterns[i]) : null);
   const charSlots = chars.map(c => c
-    ? '<span class="ut-char" title="' + escapeHtml(c.name) + '">' + renderPortrait(c, 'ut-char-img') + '</span>'
+    ? '<span class="ut-char" title="' + escapeHtml(uiTravelerName(c)) + '">' + renderPortrait(c, 'ut-char-img') + '</span>'
     : '<span class="ut-char ut-empty">+</span>').join('');
   const patSlots = (arr, cls) => arr.map(p => p
     ? '<span class="ut-pat ' + cls + '">' + (p.portrait ? '<img loading="lazy" decoding="async" src="' + escapeHtml(p.portrait) + '" alt="">' : '') + '</span>'
@@ -2314,16 +2317,16 @@ function renderUserTeamCard(t) {
   }, 0);
   const tg = t.tags || {};
   const tagChips = [
-    tg.element ? '<span class="ut-tag ut-tag-el" title="' + escapeHtml(tg.element) + '元素">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
-    tg.style ? '<span class="ut-tag">流派 · ' + escapeHtml(tg.style) + '</span>' : '',
-    normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">强度 · ' + escapeHtml(normPower(tg.power)) + '</span>' : '',
-    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : '',
+    tg.element ? '<span class="ut-tag ut-tag-el" title="' + uiHtml(tg.element + '元素') + '">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
+    tg.style ? '<span class="ut-tag">' + uiHtml('流派') + ' · ' + uiHtml(tg.style) + '</span>' : '',
+    normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">' + uiHtml('强度') + ' · ' + uiHtml(normPower(tg.power)) + '</span>' : '',
+    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">' + uiHtml('适用') + ' · ' + teamScenes(t).map(uiHtml).join(' / ') + '</span>' : '',
   ].filter(Boolean).join('');
   return `
     <div class="team-card user-team${(__pending && __pending[t.id]) ? ' is-pending' : ''}">
       <a class="ut-link" href="team.html?id=${t.id}">
         <div class="team-card-head">
-          <span class="team-card-name">${escapeHtml(t.name || '未命名配队')}</span>
+          <span class="team-card-name">${escapeHtml(t.name || uiText('未命名配队'))}</span>
           <span class="tier-badge tier-none">${filled}/3</span>
         </div>
         <div class="ut-chars">${charSlots}</div>
@@ -2331,14 +2334,14 @@ function renderUserTeamCard(t) {
           <div class="ut-pat-row">${patSlots(mains, 'main')}</div>
           <div class="ut-pat-row">${patSlots(subs, 'sub')}</div>
         </div>
-        <div class="ut-pot-total">潜能总等级 <b>${potTotal}</b></div>
+        <div class="ut-pot-total">${uiHtml('潜能总等级')} <b>${potTotal}</b></div>
         ${tagChips ? '<div class="ut-tags">' + tagChips + '</div>' : ''}
-        ${t.presetCode ? '<div class="ut-code">✓ 已设置预设码</div>' : '<div class="ut-code ut-code-empty">未设置预设码</div>'}
+        <div class="ut-code${t.presetCode ? '' : ' ut-code-empty'}">${uiHtml(t.presetCode ? '✓ 已设置预设码' : '未设置预设码')}</div>
       </a>
       <div class="ut-actions">${(typeof isAdmin === 'function' && isAdmin())
-        ? '<a class="team-edit-btn" href="team.html?id=' + t.id + '&edit=1">编辑</a>'
-          + '<button class="team-del" data-id="' + t.id + '" data-name="' + escapeHtml(t.name || '') + '"' + (t.isRecommended ? ' data-preset="1"' : '') + '>删除</button>'
-        : '<a class="team-edit-btn" href="team.html?id=' + t.id + '">查看</a>'}<button class="team-code-btn" data-id="${t.id}" data-label="复制预设码">复制预设码</button></div>
+        ? '<a class="team-edit-btn" href="team.html?id=' + t.id + '&edit=1">' + uiHtml('编辑') + '</a>'
+          + '<button class="team-del" data-id="' + t.id + '" data-name="' + escapeHtml(t.name || '') + '"' + (t.isRecommended ? ' data-preset="1"' : '') + '>' + uiHtml('删除') + '</button>'
+        : '<a class="team-edit-btn" href="team.html?id=' + t.id + '">' + uiHtml('查看') + '</a>'}<button class="team-code-btn" data-id="${t.id}" data-label="${uiHtml('复制预设码')}">${uiHtml('复制预设码')}</button></div>
     </div>
   `;
 }
@@ -2407,7 +2410,7 @@ function bindTagDropdown(root, ddId, onPick) {
 function renderTeam() {
   const id = getUrlParam('id');
   const root = document.getElementById('content');
-  if (!getTeamAny(id)) { root.innerHTML = notFound('未找到该配队', 'teams.html', '返回配队方案'); return; }
+  if (!getTeamAny(id)) { root.innerHTML = notFound(uiText('未找到该配队'), 'teams.html', uiText('返回配队方案')); return; }
 
   function render() {
     const __sy = (typeof window !== 'undefined' && window.scrollY) || 0;   // 重绘前记下滚动位置
@@ -2415,7 +2418,7 @@ function renderTeam() {
     const t = getTeamAny(id);
     const isPreset = !isOwnTeam(id);
     const isEditedPreset = false;   // 现在改动直接写进 json，不再有本地覆盖层
-    document.title = (t.name || '配队') + ' - 星塔旅人配队一览';
+    document.title = (t.name || uiText('配队')) + ' - ' + uiText('星塔旅人配队一览');
     const chars = [0,1,2].map(i => (t.chars && t.chars[i]) ? getCharById(t.chars[i]) : null);
     const mains = [0,1,2].map(i => (t.mainPatterns && t.mainPatterns[i]) ? getPatternById(t.mainPatterns[i]) : null);
     const subs = [0,1,2].map(i => (t.subPatterns && t.subPatterns[i]) ? getPatternById(t.subPatterns[i]) : null);
@@ -2441,8 +2444,8 @@ function renderTeam() {
       return `
         <div class="build-row">
           <div class="build-char${isEdit ? ' editable' : ''}" data-idx="${i}"${isEdit ? ' title="点击更换旅人"' : ''}>
-            ${c ? '<span class="bc-avatar">' + renderPortrait(c, 'bc-img') + '<i class="bc-pot-count">' + keys.length + '</i></span>' + '<div class="bc-name">' + escapeHtml(c.name) + '</div><div class="bc-sub">' + escapeHtml(roleName(c.role || 'balanced')) + '</div>'
-                : '<div class="es-empty">＋<br>选择旅人</div>'}
+            ${c ? '<span class="bc-avatar">' + renderPortrait(c, 'bc-img') + '<i class="bc-pot-count">' + keys.length + '</i></span>' + '<div class="bc-name">' + escapeHtml(uiTravelerName(c)) + '</div><div class="bc-sub">' + uiHtml(roleName(c.role || 'balanced')) + '</div>'
+                : '<div class="es-empty">＋<br>' + uiHtml('选择旅人') + '</div>'}
           </div>
           <div class="build-pots">
             ${c ? potIcons : ''}
@@ -2455,7 +2458,7 @@ function renderTeam() {
     const patSlot = (p, i, kind) => `
       <div class="edit-slot${isEdit ? ' editable' : ''}" data-kind="${kind}" data-idx="${i}">
         ${p ? (p.portrait ? '<img loading="lazy" decoding="async" class="es-img es-img-pat" src="' + escapeHtml(p.portrait) + '" alt="">' : '') + '<div class="es-name">' + escapeHtml(p.name) + '</div>'
-            : '<div class="es-empty">＋ 选择秘纹</div>'}
+            : '<div class="es-empty">＋ ' + uiHtml('选择秘纹') + '</div>'}
       </div>`;
 
     const backupRow = (arr, kind) => `
@@ -2463,27 +2466,27 @@ function renderTeam() {
         ${arr.map((p, i) => `
           <div class="edit-slot backup-slot${isEdit ? ' editable' : ''}${p ? ' filled' : ' backup-empty'}" data-kind="${kind}" data-idx="${i}">
             ${p ? (isEdit ? '<i class="es-del" title="删除这个备选">✕</i>' : '') + (p.portrait ? '<img loading="lazy" decoding="async" class="es-img es-img-pat" src="' + escapeHtml(p.portrait) + '" alt="">' : '') + '<div class="es-name">' + escapeHtml(p.name) + '</div>'
-                : '<div class="es-empty">备选</div>'}
+                : '<div class="es-empty">' + uiHtml('备选') + '</div>'}
           </div>`).join('')}
       </div>`;
 
     const tagText = [
-      tg.element ? '<span class="ut-tag ut-tag-el" title="' + escapeHtml(tg.element) + '元素">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
-      tg.style ? '<span class="ut-tag">流派 · ' + escapeHtml(tg.style) + '</span>' : '',
-      normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">强度 · ' + escapeHtml(normPower(tg.power)) + '</span>' : '',
-      teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : '',
+      tg.element ? '<span class="ut-tag ut-tag-el" title="' + uiHtml(tg.element + '元素') + '">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
+      tg.style ? '<span class="ut-tag">' + uiHtml('流派') + ' · ' + uiHtml(tg.style) + '</span>' : '',
+      normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">' + uiHtml('强度') + ' · ' + uiHtml(normPower(tg.power)) + '</span>' : '',
+      scenes.length ? '<span class="ut-tag ut-tag-scene">' + uiHtml('适用') + ' · ' + scenes.map(uiHtml).join(' / ') + '</span>' : '',
     ].filter(Boolean).join('');
 
     const tagEditor = (function () {
-      var elBtns = '<button type="button" class="tag-pick' + (tg.element ? '' : ' on') + '" data-v="">未设置</button>' + Object.entries(ELEMENTS).map(function (en) { var k = en[0], o = en[1]; return '<button type="button" class="tag-pick el-' + k + (tg.element === o.name ? ' on' : '') + '" data-v="' + escapeHtml(o.name) + '">' + elIcon(k) + '<span>' + escapeHtml(o.name) + '</span></button>'; }).join('');
-      var styleBtns = '<button type="button" class="tag-pick' + (tg.style ? '' : ' on') + '" data-v="">未设置</button>' + STYLE_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (tg.style === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + styleIcon(o) + '<span>' + escapeHtml(o) + '</span></button>'; }).join('');
-      var powerBtns = '<button type="button" class="tag-pick' + (normPower(tg.power) ? '' : ' on') + '" data-v="">未设置</button>' + POWER_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (normPower(tg.power) === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + powerIcon(o) + '<span>' + escapeHtml(o) + '</span></button>'; }).join('');
-      var sceneBtns = TEAM_SCENES.map(function (o) { return '<button type="button" class="tag-pick' + (scenes.indexOf(o) >= 0 ? ' on' : '') + '" data-v="' + escapeHtml(o) + '"><span>' + escapeHtml(o) + '</span></button>'; }).join('');
+      var elBtns = '<button type="button" class="tag-pick' + (tg.element ? '' : ' on') + '" data-v="">' + uiHtml('未设置') + '</button>' + Object.entries(ELEMENTS).map(function (en) { var k = en[0], o = en[1]; return '<button type="button" class="tag-pick el-' + k + (tg.element === o.name ? ' on' : '') + '" data-v="' + escapeHtml(o.name) + '">' + elIcon(k) + '<span>' + uiHtml(o.name) + '</span></button>'; }).join('');
+      var styleBtns = '<button type="button" class="tag-pick' + (tg.style ? '' : ' on') + '" data-v="">' + uiHtml('未设置') + '</button>' + STYLE_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (tg.style === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + styleIcon(o) + '<span>' + uiHtml(o) + '</span></button>'; }).join('');
+      var powerBtns = '<button type="button" class="tag-pick' + (normPower(tg.power) ? '' : ' on') + '" data-v="">' + uiHtml('未设置') + '</button>' + POWER_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (normPower(tg.power) === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + powerIcon(o) + '<span>' + uiHtml(o) + '</span></button>'; }).join('');
+      var sceneBtns = TEAM_SCENES.map(function (o) { return '<button type="button" class="tag-pick' + (scenes.indexOf(o) >= 0 ? ' on' : '') + '" data-v="' + escapeHtml(o) + '"><span>' + uiHtml(o) + '</span></button>'; }).join('');
       return '<div class="tag-edit">' +
-        '<div class="tag-item"><label>元素</label><div class="tag-picks" id="tagElChips">' + elBtns + '</div></div>' +
-        '<div class="tag-item"><label>流派</label><div class="tag-picks" id="tagStyleChips">' + styleBtns + '</div></div>' +
-        '<div class="tag-item"><label>强度</label><div class="tag-picks" id="tagPowerChips">' + powerBtns + '</div></div>' +
-        '<div class="tag-item"><label>适用场合</label><div class="tag-picks" id="tagSceneChips">' + sceneBtns + '</div></div>' +
+        '<div class="tag-item"><label>' + uiHtml('元素') + '</label><div class="tag-picks" id="tagElChips">' + elBtns + '</div></div>' +
+        '<div class="tag-item"><label>' + uiHtml('流派') + '</label><div class="tag-picks" id="tagStyleChips">' + styleBtns + '</div></div>' +
+        '<div class="tag-item"><label>' + uiHtml('强度') + '</label><div class="tag-picks" id="tagPowerChips">' + powerBtns + '</div></div>' +
+        '<div class="tag-item"><label>' + uiHtml('适用场合') + '</label><div class="tag-picks" id="tagSceneChips">' + sceneBtns + '</div></div>' +
       '</div>';
     })();
 
@@ -2499,55 +2502,55 @@ function renderTeam() {
     );
 
     root.innerHTML = `
-      <a href="teams.html" class="back-link">← 返回配队方案</a>
+      <a href="teams.html" class="back-link">← ${uiHtml('返回配队方案')}</a>
       <div class="team-edit-head">
         ${isEdit
-          ? '<input class="team-name-input" id="teamName" value="' + escapeHtml(t.name || '') + '" placeholder="配队名称">'
-          : '<h1 class="team-title">' + escapeHtml(t.name || '未命名配队') + '</h1>'}
+          ? '<input class="team-name-input" id="teamName" value="' + escapeHtml(t.name || '') + '" placeholder="' + uiHtml('配队名称') + '">'
+          : '<h1 class="team-title">' + escapeHtml(t.name || uiText('未命名配队')) + '</h1>'}
         ${isEdit
-          ? '<button class="btn" id="saveBtn">保存</button><button class="btn-secondary" id="cancelEditBtn">取消编辑</button>'
-          : ((typeof isAdmin === 'function' && isAdmin()) ? '<a class="btn" href="team.html?id=' + id + '&edit=1">编辑</a>' : '')}
-        ${(typeof isAdmin === 'function' && isAdmin()) ? '<button class="btn-secondary" id="dupBtn" title="复制一份这个配队（方便做变种/派生配队）">复制配队</button><button class="btn-secondary" id="delBtn">删除配队</button>' : ''}
+          ? '<button class="btn" id="saveBtn">' + uiHtml('保存') + '</button><button class="btn-secondary" id="cancelEditBtn">' + uiHtml('取消编辑') + '</button>'
+          : ((typeof isAdmin === 'function' && isAdmin()) ? '<a class="btn" href="team.html?id=' + id + '&edit=1">' + uiHtml('编辑') + '</a>' : '')}
+        ${(typeof isAdmin === 'function' && isAdmin()) ? '<button class="btn-secondary" id="dupBtn" title="' + uiHtml('复制一份这个配队（方便做变种/派生配队）') + '">' + uiHtml('复制配队') + '</button><button class="btn-secondary" id="delBtn">' + uiHtml('删除配队') + '</button>' : ''}
 
       </div>
       <div class="team-date-line">${isEdit
-        ? '<label class="team-date-edit">更新日期 <input id="teamDate" class="team-date-input" value="' + normTeamDate(t.date) + '" placeholder="2026/09/20" maxlength="10"></label>'
+        ? '<label class="team-date-edit">' + uiHtml('更新日期') + ' <input id="teamDate" class="team-date-input" value="' + normTeamDate(t.date) + '" placeholder="2026/09/20" maxlength="10"></label>'
         : '<span class="team-date">' + normTeamDate(t.date) + '</span>'}</div>
       ${isEdit ? '<p class="local-edit-hint">改动会直接保存到 <b>assets/data/preset-teams.json</b>（' + teamStoreLabel() + '）</p>' : ''}
       <section class="section">
-        <h2 class="section-title">预设码</h2>
+        <h2 class="section-title">${uiHtml('预设码')}</h2>
         ${isEdit
-          ? '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" placeholder="粘贴游戏内预设码，或点右侧一键生成"><button class="copy-btn" id="presetImport">一键导入</button><button class="copy-btn" id="presetGen">一键生成</button></div>'
-          : '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" readonly placeholder="未设置预设码"><button class="copy-btn" id="presetCopy">复制</button></div>'}
+          ? '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" placeholder="' + uiHtml('粘贴游戏内预设码，或点右侧一键生成') + '"><button class="copy-btn" id="presetImport">' + uiHtml('一键导入') + '</button><button class="copy-btn" id="presetGen">' + uiHtml('一键生成') + '</button></div>'
+          : '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" readonly placeholder="' + uiHtml('未设置预设码') + '"><button class="copy-btn" id="presetCopy">' + uiHtml('复制') + '</button></div>'}
       </section>
       <section class="section">
-        <h2 class="section-title">队伍简介</h2>
+        <h2 class="section-title">${uiHtml('队伍简介')}</h2>
         ${isEdit
           ? '<textarea class="team-desc-input" id="teamDesc" maxlength="1000" placeholder="介绍这个队伍的玩法、适用场景、操作要点等（最多 1000 字）">' + escapeHtml(t.description || '') + '</textarea><div class="desc-count"><span id="descCount">' + (t.description || '').length + '</span> / 1000</div>'
-          : (t.description ? '<div class="team-desc-view">' + linkifyEscaped(t.description).replace(/\n/g, '<br>') + '</div>' : '<div class="team-desc-view empty">暂无简介</div>')}
+          : (t.description ? '<div class="team-desc-view">' + linkifyEscaped(t.description).replace(/\n/g, '<br>') + '</div>' : '<div class="team-desc-view empty">' + uiHtml('暂无简介') + '</div>')}
         ${(!isEdit && sourceUrlOf(t)) ? '<div class="team-source-row">' + sourceBtnHtml(t) + '</div>' : ''}
       </section>
       ${!isEdit ? '<section class="section" id="teamDps"></section>' : ''}
       ${sourceEditor}
       <section class="section">
-        <h2 class="section-title">上场旅人 &amp; 潜能</h2>
+        <h2 class="section-title">${uiHtml('上场旅人 & 潜能')}</h2>
         <div class="build-list">${chars.map((c, i) => charRow(c, i)).join('')}</div>
       </section>
       <section class="section">
-        <h2 class="section-title">主位秘纹</h2>
+        <h2 class="section-title">${uiHtml('主位秘纹')}</h2>
         <div class="slot-row">${mains.map((p, i) => patSlot(p, i, 'main')).join('')}</div>
-        <div class="backup-title">主位备选秘纹 <em>（上限 5 个）</em></div>
+        <div class="backup-title">${uiHtml('主位备选秘纹')} <em>${uiHtml('（上限 5 个）')}</em></div>
         ${backupRow(mainBk, 'mainBk')}
       </section>
       <section class="section">
-        <h2 class="section-title">辅位秘纹</h2>
+        <h2 class="section-title">${uiHtml('辅位秘纹')}</h2>
         <div class="slot-row">${subs.map((p, i) => patSlot(p, i, 'sub')).join('')}</div>
-        <div class="backup-title">辅位备选秘纹 <em>（上限 5 个）</em></div>
+        <div class="backup-title">${uiHtml('辅位备选秘纹')} <em>${uiHtml('（上限 5 个）')}</em></div>
         ${backupRow(subBk, 'subBk')}
       </section>
       <section class="section">
-        <h2 class="section-title">队伍标签</h2>
-        ${isEdit ? tagEditor : (tagText ? '<div class="ut-tags">' + tagText + '</div>' : '<div class="team-desc-view empty">暂无标签</div>')}
+        <h2 class="section-title">${uiHtml('队伍标签')}</h2>
+        ${isEdit ? tagEditor : (tagText ? '<div class="ut-tags">' + tagText + '</div>' : '<div class="team-desc-view empty">' + uiHtml('暂无标签') + '</div>')}
       </section>
     `;
 
@@ -2642,8 +2645,8 @@ function renderTeam() {
       root.querySelectorAll('.build-char.editable').forEach(el => el.addEventListener('click', () => {
         const i = parseInt(el.dataset.idx, 10);
         const used = (cur().chars || []).filter((x, idx) => x && idx !== i);
-        openPicker('选择旅人', DATA.characters,
-          c => renderPortrait(c, 'pk-img') + '<span>' + escapeHtml(c.name) + '</span><em>' + elementName(c.element) + ' ' + roleName(c.role || 'balanced') + '</em>',
+        openPicker(uiText('选择旅人'), DATA.characters,
+          c => renderPortrait(c, 'pk-img') + '<span>' + escapeHtml(uiTravelerName(c)) + '</span><em>' + uiHtml(elementName(c.element)) + ' ' + uiHtml(roleName(c.role || 'balanced')) + '</em>',
           c => {
             const arr = (cur().chars || [null, null, null]).slice(); arr[i] = c.id;
             const pots = (cur().pots || [{},{},{}]).slice(); pots[i] = {};
@@ -2764,7 +2767,7 @@ function renderTeam() {
       const copyBtn = document.getElementById('presetCopy');
       if (copyBtn) copyBtn.addEventListener('click', () => {
         const v = document.getElementById('presetInput').value;
-        if (!v) { alert('未设置预设码'); return; }
+        if (!v) { alert(uiText('未设置预设码')); return; }
         copyToClipboard(presetCharOnly(v));
       });
     }
@@ -3107,16 +3110,8 @@ function applyPreset(code, teamId) {
     pots[i] = sel;
   });
   if (!found) return { ok: false, msg: '未识别到旅人（可能是外服预设码）' };
-  // 一键导入后只保留「旅人 + 潜能」那一段（前 27 字节），去掉游戏码后面的秘纹段
-  let charCode = code;
-  try {
-    let b64 = String(code).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
-    while (b64.length % 4 !== 0) b64 += '=';
-    const raw = atob(b64);
-    if (raw.length > 27) { let out = ''; for (let i = 0; i < 27; i++) out += raw.charAt(i); charCode = btoa(out); }
-  } catch (e) {}
   // 用 saveTeamEdit：我的配队走 localStorage，推荐配队走本地覆盖层（直接调 updateTeam 会静默失败）
-  saveTeamEdit(teamId, { chars: chars, pots: pots, presetCode: charCode });
+  saveTeamEdit(teamId, { chars: chars, pots: pots, presetCode: presetCharOnly(code) });
   return { ok: true, msg: '已导入 ' + found + ' 名旅人及其潜能（预设码已精简为旅人+潜能部分）' };
 }
 

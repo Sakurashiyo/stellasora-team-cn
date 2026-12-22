@@ -42,7 +42,14 @@ const FILES = [
   'EN/bin/Word.json',
   'CN/language/zh_CN/SubNoteSkill.json',
   'CN/language/zh_CN/MainSkill.json',
-  'CN/language/zh_CN/Word.json'
+  'CN/language/zh_CN/Word.json',
+  // 以下供 build-i18n.js 生成日语 / 英语对照表
+  'CN/language/zh_CN/Force.json', 'CN/language/zh_CN/CharacterTag.json', 'CN/language/zh_CN/DiscTag.json',
+  'JP/language/ja_JP/Character.json', 'JP/language/ja_JP/Word.json', 'JP/language/ja_JP/Force.json',
+  'JP/language/ja_JP/CharacterTag.json', 'JP/language/ja_JP/DiscTag.json', 'JP/language/ja_JP/SubNoteSkill.json',
+  'JP/language/ja_JP/Item.json',
+  'EN/language/en_US/Character.json', 'EN/language/en_US/Word.json', 'EN/language/en_US/Force.json',
+  'EN/language/en_US/CharacterTag.json', 'EN/language/en_US/DiscTag.json', 'EN/language/en_US/SubNoteSkill.json'
 ];
 
 function get(url, dest, strict, redirects) {

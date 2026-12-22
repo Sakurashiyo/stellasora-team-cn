@@ -17,6 +17,10 @@
   Cache-Control: no-store, no-cache, must-revalidate
   CDN-Cache-Control: no-store
 
+# ===== 日语 / 英语对照表：较大，缓存但每次校验 =====
+/assets/i18n/*
+  Cache-Control: no-cache
+
 # ===== 更新日志配图：随时会新增，不缓存（避免坏图被 immutable 缓存 7 天）=====
 /assets/img/updates/*
   Cache-Control: public, max-age=0, must-revalidate

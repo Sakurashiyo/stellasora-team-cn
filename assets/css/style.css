@@ -543,6 +543,17 @@ button { font-family: inherit; }
 .team-search-input:focus { outline: none; border-color: var(--accent); }
 .team-search-input::placeholder { color: var(--text-muted); }
 .team-search-hint { font-size: 12px; color: var(--text-muted); }
+/* 日文：子集化的 MiSans 不含假名，汉字也要用日文字形 */
+@font-face { font-family: 'NotoSansJPSite'; src: url('../fonts/NotoSansJP-subset.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root:lang(ja) { --font: 'NotoSansJPSite', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; }
+/* 站长手写的内容仍是中文，保留中文字体 */
+:lang(ja) :is(.team-desc-view:not(.empty), .team-title, .team-card-name, .update-title, .update-body, .lu-title, .emb-config-desc) { font-family: 'MiSans', 'MiSansLatin', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.team-language { min-height: 34px; padding: 3px 5px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: 12px; }
+@media (max-width: 560px) {
+  :root:is(:lang(en), :lang(ja), :lang(zh-CN)) .navbar-inner { column-gap: 6px; }
+  :root:is(:lang(en), :lang(ja), :lang(zh-CN)) .brand { min-width: 0; }
+  :root:is(:lang(en), :lang(ja), :lang(zh-CN)) .nav-right { flex-wrap: wrap; }
+}
 .backup-title { font-size: 13px; color: var(--text-secondary); margin: 16px 0 8px; }
 .backup-title em { font-size: 11px; color: var(--text-muted); font-style: normal; }
 .backup-list { display: flex; gap: 12px; flex-wrap: wrap; }
