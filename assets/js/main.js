@@ -2141,20 +2141,6 @@ function renderTeams() {
     } catch (e) { return ''; }
   }
   const normCode = s => String(s || '').replace(/\s+/g, '');
-  // 游戏预设码 = 旅人+潜能部分（前 27 字节 = 3 个旅人 id + 潜能选择位）+ 后续秘纹段（0xb7 + 6 个 4 字节秘纹 id + 0）。
-  // 复制时只保留「旅人」那一部分（前 27 字节），把后面的秘纹段去掉；原本就不超过 27 字节的码原样返回。
-  function charOnlyPresetCode(code) {
-    try {
-      const s = String(code || '').replace(/\s+/g, '');
-      let b64 = s.replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
-      while (b64.length % 4 !== 0) b64 += '=';
-      const raw = atob(b64);
-      if (raw.length <= 27) return s;
-      let out = '';
-      for (let i = 0; i < 27; i++) out += raw.charAt(i);
-      return btoa(out);
-    } catch (e) { return code; }
-  }
   // 先确认它真是一串能解开的预设码，避免把英文队名误当成码
   function looksLikeCode(q) {
     if (!CODE_RE.test(q)) return false;
@@ -2233,7 +2219,7 @@ function renderTeams() {
       if (!t) return;
       const code = presetCodeOf(t);
       if (!code) { b.textContent = '暂无预设码'; setTimeout(() => { b.textContent = '复制预设码'; }, 1600); return; }
-      copyToClipboard(charOnlyPresetCode(code), b);
+      copyToClipboard(presetCharOnly(code), b);
     }));
     if (!(typeof isAdmin === 'function' && isAdmin())) return;
     grid.querySelectorAll('.team-del').forEach(b => b.addEventListener('click', ev => {
@@ -2639,7 +2625,7 @@ function renderTeam() {
           alert('还生成不了：' + (r.missing.length ? r.missing.join('；') : '请先选好 3 名旅人'));
           return;
         }
-        const outCode = charOnlyPresetCode(r.code);
+        const outCode = presetCharOnly(r.code);
         presetEl.value = outCode;
         save({ presetCode: outCode });
         if (presetEl.select) { try { presetEl.select(); } catch (e) {} }
@@ -2779,7 +2765,7 @@ function renderTeam() {
       if (copyBtn) copyBtn.addEventListener('click', () => {
         const v = document.getElementById('presetInput').value;
         if (!v) { alert('未设置预设码'); return; }
-        copyToClipboard(charOnlyPresetCode(v));
+        copyToClipboard(presetCharOnly(v));
       });
     }
 
