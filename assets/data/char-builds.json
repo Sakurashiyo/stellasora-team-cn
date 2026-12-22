@@ -765,7 +765,29 @@
           "ult": 1
         }
       }
+    ],
+    "snowish-nazuna": [
+      {
+        "name": "技伤流",
+        "desc": "",
+        "skills": {
+          "main": 10,
+          "normal": 1,
+          "support": 1,
+          "ult": 7
+        }
+      },
+      {
+        "name": "绝招流",
+        "desc": "",
+        "skills": {
+          "normal": 1,
+          "main": 7,
+          "support": 1,
+          "ult": 10
+        }
+      }
     ]
   },
-  "updatedAt": "2026-12-07T08:49:22.472Z"
+  "updatedAt": "2026-12-22T18:53:52.647Z"
 }

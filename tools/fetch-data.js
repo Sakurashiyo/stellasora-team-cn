@@ -21,7 +21,28 @@ const FILES = [
   'CN/bin/CharPotential.json',
   'CN/bin/Potential.json',
   'CN/language/zh_CN/Character.json',
-  'CN/language/zh_CN/Potential.json'
+  'CN/language/zh_CN/Potential.json',
+  'EN/bin/Buff.json',
+  'EN/bin/BuffValue.json',
+  'EN/bin/BuffEffect.json',
+  'EN/bin/Talent.json',
+  'EN/bin/TalentGroup.json',
+  'EN/bin/SubNoteSkill.json',
+  'EN/bin/SubNoteSkillPromoteGroup.json',
+  'EN/bin/OnceAdditionalAttribute.json',
+  'EN/bin/OnceAdditionalAttributeValue.json',
+  'EN/bin/HitDamage.json',
+  'EN/bin/MainSkill.json',
+  'EN/bin/SecondarySkill.json',
+  'EN/bin/Skill.json',
+  'EN/bin/CharacterSkillUpgrade.json',
+  'EN/bin/CharacterUpgrade.json',
+  'EN/bin/DiscExtraAttribute.json',
+  'EN/bin/DiscCompositeAttribute.json',
+  'EN/bin/Word.json',
+  'CN/language/zh_CN/SubNoteSkill.json',
+  'CN/language/zh_CN/MainSkill.json',
+  'CN/language/zh_CN/Word.json'
 ];
 
 function get(url, dest, strict, redirects) {

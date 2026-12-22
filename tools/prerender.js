@@ -85,10 +85,16 @@ function inject(html, block) {
   }
   out = out.replace(/[ 	]+$/gm, "");
   const wrapped = PRE_START + block + HIDE_SCRIPT + PRE_END;
+  // 优先插在 navbar 之后；现在 navbar 里是静态 HTML（不是空 div），所以退而插到 <main 之前
+  let at = -1;
   const anchor = '<div id="navbar"></div>';
   const i = out.indexOf(anchor);
-  if (i < 0) return null;
-  const at = i + anchor.length;
+  if (i >= 0) at = i + anchor.length;
+  else {
+    const j = out.search(/<main[\s>]/);
+    if (j >= 0) at = j;
+  }
+  if (at < 0) return null;
   return out.slice(0, at) + String.fromCharCode(10) + "    " + wrapped + out.slice(at);
 }
 

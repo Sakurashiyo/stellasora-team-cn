@@ -10436,6 +10436,960 @@
       "maxLevel": 6,
       "gkId": null,
       "sid": 214071
+    },
+    {
+      "id": "p109",
+      "name": "就在你身后",
+      "portrait": "assets/img/hd/outfit/outfit_4025.webp",
+      "rarity": 5,
+      "element": "light",
+      "funcs": [
+        "元素",
+        "护盾",
+        "普攻"
+      ],
+      "melody": {
+        "name": "就在你身后",
+        "tpl": "全队光系伤害提升{1}。 任意光系角色造成伤害时，光系主控角色获得「骄阳」：光系伤害提升{2}，持续{3}秒。 战斗开始后，光系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,5%,5,8%",
+          "12%,5%,5,8%",
+          "14%,5%,5,8%",
+          "16%,5%,5,8%",
+          "18%,5%,5,8%",
+          "20%,5%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214025.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214025_Buff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "万里天晴",
+          "tpl": "如果主控角色附带「骄阳」，队伍中光系角色对精英及以上目标造成普攻伤害提升{1}。",
+          "params": [
+            "6%",
+            "12%",
+            "18%",
+            "24%",
+            "30%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Focus": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Focus": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Focus": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Focus": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Focus": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "熠熠生辉",
+          "tpl": "光系援护角色每次施放技能或绝招时，全队光系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_14.webp",
+          "levels": [
+            {
+              "Melody of Burst": 15,
+              "Melody of Skill": 15,
+              "Melody of Lux": 15
+            },
+            {
+              "Melody of Burst": 30,
+              "Melody of Skill": 30,
+              "Melody of Lux": 30
+            },
+            {
+              "Melody of Burst": 45,
+              "Melody of Skill": 45,
+              "Melody of Lux": 45
+            },
+            {
+              "Melody of Burst": 60,
+              "Melody of Skill": 60,
+              "Melody of Lux": 60
+            },
+            {
+              "Melody of Burst": 75,
+              "Melody of Skill": 75,
+              "Melody of Lux": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "light"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214025
+    },
+    {
+      "id": "p110",
+      "name": "观众",
+      "portrait": "assets/img/hd/outfit/outfit_4034.webp",
+      "rarity": 5,
+      "element": "dark",
+      "funcs": [
+        "元素",
+        "攻击",
+        "护盾"
+      ],
+      "melody": {
+        "name": "观众",
+        "tpl": "全队暗系伤害提升{1}。 任意暗系角色造成伤害时，暗系主控角色获得「靡音」：攻击力提升{2}，持续{3}秒。 战斗开始后，暗系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,5%,5,8%",
+          "12%,5%,5,8%",
+          "14%,5%,5,8%",
+          "16%,5%,5,8%",
+          "18%,5%,5,8%",
+          "20%,5%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214034.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214034_Buff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "幽夜迷音",
+          "tpl": "如果主控角色附带「靡音」，队伍中暗系角色对精英及以上目标造成绝招伤害提升{1}。",
+          "params": [
+            "15%",
+            "30%",
+            "45%",
+            "60%",
+            "75%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_1.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Ultimate": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Ultimate": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Ultimate": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Ultimate": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Ultimate": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "余音绕梁",
+          "tpl": "暗系援护角色每次施放技能或绝招时，全队暗系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_10.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Burst": 15,
+              "Melody of Umbra": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Burst": 30,
+              "Melody of Umbra": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Burst": 45,
+              "Melody of Umbra": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Burst": 60,
+              "Melody of Umbra": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Burst": 75,
+              "Melody of Umbra": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "dark"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214034
+    },
+    {
+      "id": "p111",
+      "name": "海猎时刻",
+      "portrait": "assets/img/hd/outfit/outfit_4035.webp",
+      "rarity": 5,
+      "element": "water",
+      "funcs": [
+        "元素",
+        "易伤",
+        "护盾"
+      ],
+      "melody": {
+        "name": "海猎时刻",
+        "tpl": "全队水系伤害提升{1}。 任意水系角色造成伤害时，{2}概率对目标附加「渔汛」：受到水系伤害提升{3}，持续{4}秒。 战斗开始后，水系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,35%,10%,5,8%",
+          "12%,35%,10%,5,8%",
+          "14%,35%,10%,5,8%",
+          "16%,35%,10%,5,8%",
+          "18%,35%,10%,5,8%",
+          "20%,35%,10%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214035.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_CommonBuff_DefenseDown.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "巨兽破水",
+          "tpl": "队伍中水系角色对附带「渔汛」的目标造成技能伤害提升{1}。",
+          "params": [
+            "6%",
+            "12%",
+            "18%",
+            "24%",
+            "30%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_1.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 10,
+              "Melody of Skill": 10
+            },
+            {
+              "Melody of Pummel": 25,
+              "Melody of Skill": 25
+            },
+            {
+              "Melody of Pummel": 40,
+              "Melody of Skill": 40
+            },
+            {
+              "Melody of Pummel": 55,
+              "Melody of Skill": 55
+            },
+            {
+              "Melody of Pummel": 70,
+              "Melody of Skill": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "逐浪而行",
+          "tpl": "水系援护角色每次施放技能或绝招时，全队水系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_12.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Burst": 15,
+              "Melody of Aqua": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Burst": 30,
+              "Melody of Aqua": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Burst": 45,
+              "Melody of Aqua": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Burst": 60,
+              "Melody of Aqua": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Burst": 75,
+              "Melody of Aqua": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "water"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214035
+    },
+    {
+      "id": "p112",
+      "name": "回到夏日的出口",
+      "portrait": "assets/img/hd/outfit/outfit_4063.webp",
+      "rarity": 5,
+      "element": "wind",
+      "funcs": [
+        "元素",
+        "攻击",
+        "护盾"
+      ],
+      "melody": {
+        "name": "回到夏日的出口",
+        "tpl": "全队风系伤害提升{1}。 任意风系角色造成伤害时，风系主控角色获得「过隙之风」：攻击力提升{2}，持续{3}秒。 战斗开始后，风系主控角色获得基础最大生命{4}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,5%,5,8%",
+          "12%,5%,5,8%",
+          "14%,5%,5,8%",
+          "16%,5%,5,8%",
+          "18%,5%,5,8%",
+          "20%,5%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214063.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214063_Buff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "清风过隙",
+          "tpl": "如果主控角色附带「过隙之风」，队伍中风系角色对精英及以上目标造成技能伤害提升{1}。",
+          "params": [
+            "6%",
+            "12%",
+            "18%",
+            "24%",
+            "30%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_9.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Skill": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Skill": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Skill": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Skill": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Skill": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "蝶翼乘风",
+          "tpl": "风系援护角色每次施放技能或绝招时，全队风系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Burst": 15,
+              "Melody of Ventus": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Burst": 30,
+              "Melody of Ventus": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Burst": 45,
+              "Melody of Ventus": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Burst": 60,
+              "Melody of Ventus": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Burst": 75,
+              "Melody of Ventus": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "wind"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214063
+    },
+    {
+      "id": "p113",
+      "name": "决战暗黑之巅",
+      "portrait": "assets/img/hd/outfit/outfit_4064.webp",
+      "rarity": 5,
+      "element": "fire",
+      "funcs": [
+        "元素",
+        "易伤",
+        "护盾"
+      ],
+      "melody": {
+        "name": "决战暗黑之巅",
+        "tpl": "全队火系伤害提升{1}。 任意火系角色造成伤害时，{2}概率对目标附加「黑炎」：受到火系伤害提升{3}，持续{4}秒。 战斗开始后，火系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,35%,10%,5,8%",
+          "12%,35%,10%,5,8%",
+          "14%,35%,10%,5,8%",
+          "16%,35%,10%,5,8%",
+          "18%,35%,10%,5,8%",
+          "20%,35%,10%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214064.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_CommonBuff_DefenseDown.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "漆黑烈炎",
+          "tpl": "队伍中火系角色对附带「黑炎」的目标造成技能伤害提升{1}。",
+          "params": [
+            "6%",
+            "12%",
+            "18%",
+            "24%",
+            "30%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_1.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Skill": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Skill": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Skill": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Skill": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Skill": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "黑炎焚身",
+          "tpl": "火系援护角色每次施放技能或绝招时，全队火系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_13.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Burst": 15,
+              "Melody of Ignis": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Burst": 30,
+              "Melody of Ignis": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Burst": 45,
+              "Melody of Ignis": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Burst": 60,
+              "Melody of Ignis": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Burst": 75,
+              "Melody of Ignis": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "fire"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214064
+    },
+    {
+      "id": "p114",
+      "name": "终将抵达",
+      "portrait": "assets/img/hd/outfit/outfit_4065.webp",
+      "rarity": 5,
+      "element": "earth",
+      "funcs": [
+        "元素",
+        "易伤",
+        "护盾"
+      ],
+      "melody": {
+        "name": "终将抵达",
+        "tpl": "全队地系伤害提升{1}。 任意地系角色造成伤害时，{2}概率对目标附加「信之途径」：受到地系伤害提升{3}，持续{4}秒。 战斗开始后，地系主控角色获得基础最大生命{5}的护盾，持续10秒，该效果每20秒最多触发1次。",
+        "params": [
+          "10%,35%,10%,5,8%",
+          "12%,35%,10%,5,8%",
+          "14%,35%,10%,5,8%",
+          "16%,35%,10%,5,8%",
+          "18%,35%,10%,5,8%",
+          "20%,35%,10%,5,8%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214065.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_CommonBuff_DefenseDown.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "翻山越海",
+          "tpl": "队伍中地系角色对附带「信之途径」的目标造成普攻伤害提升{1}。",
+          "params": [
+            "6%",
+            "12%",
+            "18%",
+            "24%",
+            "30%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Focus": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Focus": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Focus": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Focus": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Focus": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "信使往来",
+          "tpl": "地系援护角色每次施放技能或绝招时，全队地系伤害提升{1}，持续{2}秒，可叠加{3}层。",
+          "params": [
+            "2%,10,3",
+            "4%,10,3",
+            "6%,10,3",
+            "8%,10,3",
+            "10%,10,3"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_11.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Burst": 15,
+              "Melody of Terra": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Burst": 30,
+              "Melody of Terra": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Burst": 45,
+              "Melody of Terra": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Burst": 60,
+              "Melody of Terra": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Burst": 75,
+              "Melody of Terra": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "luck",
+        "earth"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214065
+    },
+    {
+      "id": "p115",
+      "name": "掌间星芒",
+      "portrait": "assets/img/hd/outfit/outfit_4072.webp",
+      "rarity": 5,
+      "element": "wind",
+      "funcs": [
+        "技能",
+        "绝招",
+        "暴击伤害"
+      ],
+      "melody": {
+        "name": "掌间星芒",
+        "tpl": "风系主控角色造成技能或绝招伤害时，给目标附加1层「星陨」，持续{1}秒，可叠加20层。 「星陨」层数达到10层及以上时，使目标受到风系技能和绝招伤害提升{2}。 「星陨」层数达到20层时，全队对附带「星陨」的目标造成的风系技能暴击伤害提升{3}。 主控角色触发@@风系印记@@产生「绽放」时，自身技能和绝招暴击率提升{4}，持续{5}秒。",
+        "params": [
+          "6,15%,20%,15%,8",
+          "6,18%,24%,18%,8",
+          "6,21%,28%,21%,8",
+          "6,24%,32%,24%,8",
+          "6,27%,36%,27%,8",
+          "6,30%,40%,30%,8"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214072.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214072_Debuff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "摘星揽风",
+          "tpl": "全队风系伤害提升{1}。 风系主控角色施放技能后，获得「疏星」：绝招暴击伤害提升{2}，持续{3}秒。",
+          "params": [
+            "5%,20%,30",
+            "10%,25%,30",
+            "15%,30%,30",
+            "20%,35%,30",
+            "25%,40%,30"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_9.webp",
+          "levels": [
+            {
+              "Melody of Burst": 10,
+              "Melody of Ventus": 10
+            },
+            {
+              "Melody of Burst": 25,
+              "Melody of Ventus": 25
+            },
+            {
+              "Melody of Burst": 40,
+              "Melody of Ventus": 40
+            },
+            {
+              "Melody of Burst": 55,
+              "Melody of Ventus": 55
+            },
+            {
+              "Melody of Burst": 70,
+              "Melody of Ventus": 70
+            }
+          ],
+          "buffs": [
+            "assets/img/hd/buff/Icon_DiscBuff_214072_Buff.webp"
+          ]
+        },
+        {
+          "name": "星落风起",
+          "tpl": "主控角色获得「疏星」时，队伍中风系角色攻击力提升{1}，持续{2}秒。 「疏星」获得额外效果：自身造成的技能和绝招伤害提升{3}。",
+          "params": [
+            "10%,15,10%",
+            "20%,15,20%",
+            "30%,15,30%",
+            "40%,15,40%",
+            "50%,15,50%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Luck": 15,
+              "Melody of Burst": 15,
+              "Melody of Ventus": 15
+            },
+            {
+              "Melody of Luck": 30,
+              "Melody of Burst": 30,
+              "Melody of Ventus": 30
+            },
+            {
+              "Melody of Luck": 45,
+              "Melody of Burst": 45,
+              "Melody of Ventus": 45
+            },
+            {
+              "Melody of Luck": 60,
+              "Melody of Burst": 60,
+              "Melody of Ventus": 60
+            },
+            {
+              "Melody of Luck": 75,
+              "Melody of Burst": 75,
+              "Melody of Ventus": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "power",
+        "luck"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214072
+    },
+    {
+      "id": "p116",
+      "name": "谢幕时刻",
+      "portrait": "assets/img/hd/outfit/outfit_4073.webp",
+      "rarity": 5,
+      "element": "wind",
+      "funcs": [
+        "元素",
+        "技能",
+        "攻击"
+      ],
+      "melody": {
+        "name": "谢幕时刻",
+        "tpl": "风系主控角色造成技能或绝招伤害时，获得1层「余欢」：风系伤害提升{1}，持续{2}秒，可叠加{3}层。 「余欢」满层时，全队风系技能伤害提升{4}。",
+        "params": [
+          "1%,10,10,2.5%",
+          "1.2%,10,10,3%",
+          "1.4%,10,10,3.5%",
+          "1.6%,10,10,4%",
+          "1.8%,10,10,4.5%",
+          "2%,10,10,5%"
+        ],
+        "skillImg": "assets/img/hd/discskill/DiscSkill_214073.webp",
+        "dupe": [
+          130,
+          260,
+          390,
+          520,
+          650
+        ],
+        "buffs": [
+          "assets/img/hd/buff/Icon_DiscBuff_214073_Buff.webp"
+        ]
+      },
+      "harmony": [
+        {
+          "name": "雪夜剧场",
+          "tpl": "队伍中风系角色攻击力提升{1}。 「余欢」获得额外效果：每层使自身普攻伤害和技能伤害提升{2}。",
+          "params": [
+            "1.6%,0.4%",
+            "3.2%,0.8%",
+            "4.8%,1.2%",
+            "6.4%,1.6%",
+            "8%,2%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_4.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 10,
+              "Melody of Skill": 10
+            },
+            {
+              "Melody of Pummel": 25,
+              "Melody of Skill": 25
+            },
+            {
+              "Melody of Pummel": 40,
+              "Melody of Skill": 40
+            },
+            {
+              "Melody of Pummel": 55,
+              "Melody of Skill": 55
+            },
+            {
+              "Melody of Pummel": 70,
+              "Melody of Skill": 70
+            }
+          ],
+          "buffs": []
+        },
+        {
+          "name": "今宵难忘",
+          "tpl": "「余欢」满层时，队伍内风系先锋角色造成的绝招伤害提升{1}。",
+          "params": [
+            "12%",
+            "24%",
+            "36%",
+            "48%",
+            "60%"
+          ],
+          "skillImg": "assets/img/hd/discskill/DiscSkill_1.webp",
+          "levels": [
+            {
+              "Melody of Pummel": 15,
+              "Melody of Ultimate": 15,
+              "Melody of Ventus": 15
+            },
+            {
+              "Melody of Pummel": 30,
+              "Melody of Ultimate": 30,
+              "Melody of Ventus": 30
+            },
+            {
+              "Melody of Pummel": 45,
+              "Melody of Ultimate": 45,
+              "Melody of Ventus": 45
+            },
+            {
+              "Melody of Pummel": 60,
+              "Melody of Ultimate": 60,
+              "Melody of Ventus": 60
+            },
+            {
+              "Melody of Pummel": 75,
+              "Melody of Ultimate": 75,
+              "Melody of Ventus": 75
+            }
+          ],
+          "buffs": []
+        }
+      ],
+      "notes": [
+        "burst",
+        "wind"
+      ],
+      "maxLevel": 6,
+      "gkId": null,
+      "sid": 214073
     }
   ]
 }

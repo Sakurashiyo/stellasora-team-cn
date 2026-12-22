@@ -61,11 +61,158 @@
   <link rel="preload" href="assets/fonts/MiSansLatin-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <!-- 深色模式：尽早应用偏好，避免刷新时闪白 -->
   <script>try{if(localStorage.getItem("ss_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+  <script>(function(){try{var m=sessionStorage.getItem("ss_vt_module");if(m){var r=JSON.parse(m);if(r&&r.t&&Date.now()-r.t<8000){document.documentElement.classList.add("vt-arriving");setTimeout(function(){document.documentElement.classList.remove("vt-arriving");},4000);}}}catch(e){}})();</script>
 </head>
 <body data-page="home">
   <noscript><h1>星塔旅人配队一览</h1><p>星塔旅人配队一览：整理全部旅人图鉴、秘纹图鉴与配队方案。本站需要开启 JavaScript 才能使用完整功能。</p></noscript>
-  <div id="navbar"></div>
-    <!--prerender-start--><div id="prerender"><div class="stat-card"><div class="stat-num">43</div><div class="stat-label">旅人</div></div><div class="stat-card"><div class="stat-num">108</div><div class="stat-label">秘纹</div></div><div class="stat-card"><div class="stat-num">62</div><div class="stat-label">配队方案</div></div><button class="el-block" data-el="water"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"><span class="el-block-name">水队</span><span class="el-block-count">11</span></button><button class="el-block" data-el="fire"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"><span class="el-block-name">火队</span><span class="el-block-count">14</span></button><button class="el-block" data-el="wind"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"><span class="el-block-name">风队</span><span class="el-block-count">5</span></button><button class="el-block" data-el="earth"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"><span class="el-block-name">土队</span><span class="el-block-count">13</span></button><button class="el-block" data-el="light"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"><span class="el-block-name">光队</span><span class="el-block-count">10</span></button><button class="el-block" data-el="dark"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="el-block-name">暗队</span><span class="el-block-count">8</span></button>
+  <div id="navbar"><header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><img loading="lazy" decoding="async" class="brand-logo" src="assets/img/logo.ico" alt="" width="26" height="26">星塔旅人配队一览</a><nav class="nav-links"><a class="nav-link active" href="index.html">首页</a><a class="nav-link" href="characters.html">旅人</a><a class="nav-link" href="patterns.html">秘纹</a><a class="nav-link" href="teams.html">配队</a></nav><span class="nav-right"><button type="button" id="themeToggle" class="theme-toggle" title="切换深色模式" aria-label="切换深色模式"><span class="ci ci-sun"></span><span class="ci ci-moon"></span></button><span id="adminSlot" class="admin-slot"></span></span></div></header></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!--prerender-start--><div id="prerender"><div class="stat-card"><div class="stat-num">44</div><div class="stat-label">旅人</div></div><div class="stat-card"><div class="stat-num">116</div><div class="stat-label">秘纹</div></div><div class="stat-card"><div class="stat-num">62</div><div class="stat-label">配队方案</div></div><button class="el-block" data-el="water"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"><span class="el-block-name">水队</span><span class="el-block-count">11</span></button><button class="el-block" data-el="fire"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"><span class="el-block-name">火队</span><span class="el-block-count">14</span></button><button class="el-block" data-el="wind"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"><span class="el-block-name">风队</span><span class="el-block-count">6</span></button><button class="el-block" data-el="earth"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"><span class="el-block-name">土队</span><span class="el-block-count">13</span></button><button class="el-block" data-el="light"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"><span class="el-block-name">光队</span><span class="el-block-count">10</span></button><button class="el-block" data-el="dark"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="el-block-name">暗队</span><span class="el-block-count">8</span></button>
     <div class="team-card user-team">
       <a class="ut-link" href="team.html?id=t_mumpbn8nsqqe">
         <div class="team-card-head">
@@ -121,24 +268,6 @@
     </div>
   
     <div class="team-card user-team">
-      <a class="ut-link" href="team.html?id=t_mumw8qri3i2p">
-        <div class="team-card-head">
-          <span class="team-card-name">艾蕾技伤流低配版</span>
-          <span class="tier-badge tier-none">3/3</span>
-        </div>
-        <div class="ut-chars"><span class="ut-char" title="艾蕾"><img class="ut-char-img" src="assets/img/hd/head/head_13902_XL.webp" alt="艾蕾" loading="lazy" decoding="async"></span><span class="ut-char" title="薇洛(盛夏)"><img class="ut-char-img" src="assets/img/hd/head/head_16002_XL.webp" alt="薇洛(盛夏)" loading="lazy" decoding="async"></span><span class="ut-char" title="特丽莎"><img class="ut-char-img" src="assets/img/hd/head/head_12702_XL.webp" alt="特丽莎" loading="lazy" decoding="async"></span></div>
-        <div class="ut-pats">
-          <div class="ut-pat-row"><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4055.webp" alt=""></span><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4026.webp" alt=""></span><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4061.webp" alt=""></span></div>
-          <div class="ut-pat-row"><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4008.webp" alt=""></span><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4056.webp" alt=""></span><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4062.webp" alt=""></span></div>
-        </div>
-        <div class="ut-pot-total">潜能总等级 <b>85</b></div>
-        <div class="ut-tags"><span class="ut-tag ut-tag-el" title="水元素"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"></span><span class="ut-tag">流派 · 技伤流</span><span class="ut-tag ut-tag-pow">强度 · 环境优解，对策使用</span></div>
-        <div class="ut-code">✓ 已设置预设码</div>
-      </a>
-      <div class="ut-actions"><a class="team-edit-btn" href="team.html?id=t_mumw8qri3i2p">查看</a><button class="team-code-btn" data-id="t_mumw8qri3i2p" data-label="复制预设码">复制预设码</button></div>
-    </div>
-  
-    <div class="team-card user-team">
       <a class="ut-link" href="team.html?id=t_mua45hs1m2zf">
         <div class="team-card-head">
           <span class="team-card-name">早期千都世普攻流</span>
@@ -154,6 +283,24 @@
         <div class="ut-code">✓ 已设置预设码</div>
       </a>
       <div class="ut-actions"><a class="team-edit-btn" href="team.html?id=t_mua45hs1m2zf">查看</a><button class="team-code-btn" data-id="t_mua45hs1m2zf" data-label="复制预设码">复制预设码</button></div>
+    </div>
+  
+    <div class="team-card user-team">
+      <a class="ut-link" href="team.html?id=t_mumw8qri3i2p">
+        <div class="team-card-head">
+          <span class="team-card-name">艾蕾技伤流低配版</span>
+          <span class="tier-badge tier-none">3/3</span>
+        </div>
+        <div class="ut-chars"><span class="ut-char" title="艾蕾"><img class="ut-char-img" src="assets/img/hd/head/head_13902_XL.webp" alt="艾蕾" loading="lazy" decoding="async"></span><span class="ut-char" title="薇洛(盛夏)"><img class="ut-char-img" src="assets/img/hd/head/head_16002_XL.webp" alt="薇洛(盛夏)" loading="lazy" decoding="async"></span><span class="ut-char" title="特丽莎"><img class="ut-char-img" src="assets/img/hd/head/head_12702_XL.webp" alt="特丽莎" loading="lazy" decoding="async"></span></div>
+        <div class="ut-pats">
+          <div class="ut-pat-row"><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4055.webp" alt=""></span><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4026.webp" alt=""></span><span class="ut-pat main"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4061.webp" alt=""></span></div>
+          <div class="ut-pat-row"><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4008.webp" alt=""></span><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4056.webp" alt=""></span><span class="ut-pat sub"><img loading="lazy" decoding="async" src="assets/img/hd/outfit/outfit_4062.webp" alt=""></span></div>
+        </div>
+        <div class="ut-pot-total">潜能总等级 <b>85</b></div>
+        <div class="ut-tags"><span class="ut-tag ut-tag-el" title="水元素"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"></span><span class="ut-tag">流派 · 技伤流</span><span class="ut-tag ut-tag-pow">强度 · 环境优解，对策使用</span></div>
+        <div class="ut-code">✓ 已设置预设码</div>
+      </a>
+      <div class="ut-actions"><a class="team-edit-btn" href="team.html?id=t_mumw8qri3i2p">查看</a><button class="team-code-btn" data-id="t_mumw8qri3i2p" data-label="复制预设码">复制预设码</button></div>
     </div>
   
     <div class="team-card user-team">
@@ -174,175 +321,117 @@
       <div class="ut-actions"><a class="team-edit-btn" href="team.html?id=t_mu0tjjadk9jf">查看</a><button class="team-code-btn" data-id="t_mu0tjjadk9jf" data-label="复制预设码">复制预设码</button></div>
     </div>
   
-    <a class="char-card" href="character.html?id=canglan">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_12502_XL.webp" alt="苍兰" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
+    <a class="char-card" href="character.html?id=kelnxc">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_15902_XL.webp" alt="科洛妮丝(新春)" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
       <div class="char-card-body">
-        <div class="char-card-name">苍兰</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"><span class="badge role-balanced">均衡</span></div>
+        <div class="char-card-name">科洛妮丝(新春)</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"><span class="badge role-balanced">均衡</span></div>
       </div>
     </a>
   
-    <a class="char-card" href="character.html?id=mimiebo">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_13202_XL.webp" alt="密涅瓦" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
+    <a class="char-card" href="character.html?id=qiandushi">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_14402_XL.webp" alt="千都世" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
       <div class="char-card-body">
-        <div class="char-card-name">密涅瓦</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"><span class="badge role-balanced">均衡</span></div>
+        <div class="char-card-name">千都世</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"><span class="badge role-vanguard">先锋</span></div>
       </div>
     </a>
   
-    <a class="char-card" href="character.html?id=xiya">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_15502_XL.webp" alt="希娅" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
+    <a class="char-card" href="character.html?id=gerui">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_14902_XL.webp" alt="格芮" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
       <div class="char-card-body">
-        <div class="char-card-name">希娅</div>
+        <div class="char-card-name">格芮</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"><span class="badge role-vanguard">先锋</span></div>
+      </div>
+    </a>
+  
+    <a class="char-card" href="character.html?id=yiye">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_14502_XL.webp" alt="乙叶" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
+      <div class="char-card-body">
+        <div class="char-card-name">乙叶</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="badge role-balanced">均衡</span></div>
+      </div>
+    </a>
+  
+    <a class="char-card" href="character.html?id=jiaotang">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_14702_XL.webp" alt="焦糖" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></div>
+      <div class="char-card-body">
+        <div class="char-card-name">焦糖</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="badge role-vanguard">先锋</span></div>
+      </div>
+    </a>
+  
+    <a class="char-card" href="character.html?id=lalu">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_15002_XL.webp" alt="菈露" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></div>
+      <div class="char-card-body">
+        <div class="char-card-name">菈露</div>
         <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"><span class="badge role-vanguard">先锋</span></div>
       </div>
     </a>
   
-    <a class="char-card" href="character.html?id=kesaite">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_14202_XL.webp" alt="珂赛特" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></div>
+    <a class="char-card" href="character.html?id=zijin">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_12602_XL.webp" alt="紫槿" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></div>
       <div class="char-card-body">
-        <div class="char-card-name">珂赛特</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="badge role-support">辅助</span></div>
+        <div class="char-card-name">紫槿</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"><span class="badge role-support">辅助</span></div>
       </div>
     </a>
   
-    <a class="char-card" href="character.html?id=yuanwei">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_11102_XL.webp" alt="鸢尾" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></div>
+    <a class="char-card" href="character.html?id=xiahua">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_13302_XL.webp" alt="夏花" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
       <div class="char-card-body">
-        <div class="char-card-name">鸢尾</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"><span class="badge role-balanced">均衡</span></div>
-      </div>
-    </a>
-  
-    <a class="char-card" href="character.html?id=ailinuo">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_13702_XL.webp" alt="埃莉诺" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
-      <div class="char-card-body">
-        <div class="char-card-name">埃莉诺</div>
+        <div class="char-card-name">夏花</div>
         <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"><span class="badge role-balanced">均衡</span></div>
       </div>
     </a>
-  
-    <a class="char-card" href="character.html?id=huochui">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_11502_XL.webp" alt="火垂" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
-      <div class="char-card-body">
-        <div class="char-card-name">火垂</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"><span class="badge role-balanced">均衡</span></div>
-      </div>
-    </a>
-  
-    <a class="char-card" href="character.html?id=feilengcui">
-      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_11002_XL.webp" alt="翡冷翠" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
-      <div class="char-card-body">
-        <div class="char-card-name">翡冷翠</div>
-        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"><span class="badge role-vanguard">先锋</span></div>
-      </div>
-    </a>
-  </div><script>(function(){var e=document.getElementById("prerender");if(e)e.style.display="none";})();</script><!--prerender-end-->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <main class="container">
+  </div><script>(function(){var e=document.getElementById("prerender");if(e)e.style.display="none";})();</script><!--prerender-end--><main class="container">
     <div class="hero">
-      <h1 class="hero-title">星塔旅人配队一览</h1>
-      <p class="hero-sub">快速找到配队方案 · 一键导入预设码</p>
-      <div class="hero-actions">
-        <a href="teams.html" class="btn">浏览配队方案</a>
-        <a href="characters.html" class="btn-secondary">旅人图鉴</a>
-        <a href="updates.html" class="btn-secondary">更新日志</a>
+      <div class="hero-copy">
+        <span class="hero-badge">✦ 星塔旅人 · 配队与图鉴</span>
+        <h1 class="hero-title">星塔旅人配队一览</h1>
+        <p class="hero-sub">快速找到配队方案 · 一键导入预设码</p>
+        <div class="hero-actions">
+          <a href="teams.html" class="btn">浏览配队方案</a>
+          <a href="characters.html" class="btn-secondary">旅人图鉴</a>
+          <a href="updates.html" class="btn-secondary">更新日志</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-glow"></span>
+
+        <div class="art-tower">
+          <span class="tw-body"></span>
+          <span class="tw-beam"></span>
+          <span class="tw-spark"></span>
+        </div>
+
+        <div class="art-chess">
+          <span class="ch-base"></span>
+          <span class="ch-body"></span>
+          <span class="ch-orn"></span>
+          <span class="ch-sash"></span>
+          <span class="ch-collar"></span>
+          <span class="ch-head"></span>
+          <span class="ch-crown c-tr"></span>
+          <span class="ch-crown c-br"></span>
+          <span class="ch-crown c-main"></span>
+        </div>
+
+        <div class="art-phone">
+          <span class="ph-screen"></span>
+          <span class="ph-notch"></span>
+          <span class="ph-title"></span>
+          <span class="ph-card pc1"></span>
+          <span class="ph-card pc2"></span>
+          <span class="ph-card pc3"></span>
+          <span class="ph-card pc4"></span>
+          <span class="ph-card pc5"></span>
+          <span class="ph-foot"><i class="ph-plus"></i></span>
+        </div>
       </div>
     </div>
 
-    <div class="stats-row" id="stats"></div>
+    <div class="stats-row" id="stats"><div class="sk-stat"></div><div class="sk-stat"></div><div class="sk-stat"></div></div>
 
     <a class="latest-update" id="latestUpdate" href="updates.html" hidden>
       <span class="lu-tag">更新日志</span>
@@ -352,11 +441,11 @@
 
     <div class="section-header"><h2>配队概览</h2><a class="nav-link" id="teamsAllLink" href="teams.html">查看全部 →</a></div>
     <div class="el-blocks" id="elBlocks" data-analytics="home-elements"></div>
-    <div class="grid teams" id="hotTeams"></div>
+    <div class="grid teams" id="hotTeams"><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media wide"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div></div>
     <p class="el-more" id="elMore" hidden></p>
 
     <div class="section-header"><h2>旅人速览</h2><a class="nav-link" href="characters.html">查看全部 →</a></div>
-    <div class="grid" id="hotChars" data-analytics="home-hot-chars"></div>
+    <div class="grid" id="hotChars" data-analytics="home-hot-chars"><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div></div></div>
   </main>
 
   <script src="assets/js/auth.js"></script>

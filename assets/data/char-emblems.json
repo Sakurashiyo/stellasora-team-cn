@@ -2216,7 +2216,107 @@
           ]
         }
       }
+    ],
+    "snowish-nazuna": [
+      {
+        "name": "技伤流",
+        "desc": "无伴生秘纹需要多一条暴击",
+        "levels": {
+          "lv70": [
+            {
+              "id": "elemental-pen",
+              "tier": 4
+            },
+            {
+              "id": "crit-rate",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "main-skill",
+              "tier": 3
+            },
+            {
+              "id": "skill-dmg",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "飞往天空的心愿",
+              "lv": 3
+            },
+            {
+              "id": "skill-dmg",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ]
+        }
+      },
+      {
+        "name": "绝招流",
+        "desc": "无伴生秘纹需要多一条暴击",
+        "levels": {
+          "lv70": [
+            {
+              "id": "elemental-pen",
+              "tier": 4
+            },
+            {
+              "id": "crit-rate",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ],
+          "lv80": [
+            {
+              "id": "ultimate",
+              "tier": 3
+            },
+            {
+              "id": "ultimate-dmg",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ],
+          "lv90": [
+            {
+              "id": "potential",
+              "pot": "甜蜜反射",
+              "lv": 3
+            },
+            {
+              "id": "ultimate-dmg",
+              "tier": 4
+            },
+            {
+              "id": "crit-dmg",
+              "tier": 3
+            }
+          ]
+        }
+      }
     ]
   },
-  "updatedAt": "2026-12-07T08:56:33.205Z"
+  "updatedAt": "2026-12-22T18:57:11.371Z"
 }

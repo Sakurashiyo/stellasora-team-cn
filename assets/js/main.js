@@ -36,7 +36,273 @@ async function init() {
   if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
 
   if (routes[page]) routes[page]();
+  // 卡片 → 详情页 的图片飞行 + 文字淡出/淡入 转场
+  try { vtEnter(page); } catch (e) {}
+  // 模块切换：新页面上滑淡入（配合离开时的向下淡出）
+  try { vtModuleEnter(); } catch (e) {}
 }
+
+// ===== 页面切换动效：列表卡片 ⇄ 详情页（图片飞行、文字淡出再淡入）=====
+const VT_KEY = 'ss_vt_pending';
+const VT_BACK_KEY = 'ss_vt_back';
+const VT_MODULE_KEY = 'ss_vt_module';
+function vtStore(key, payload) { try { sessionStorage.setItem(key, JSON.stringify(payload)); } catch (e) {} }
+function vtTake(key) { try { const s = sessionStorage.getItem(key); sessionStorage.removeItem(key); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function vtCardImage(card) {
+  if (!card) return null;
+  if (card.classList.contains('char-card')) return card.querySelector('.char-card-media img');
+  if (card.classList.contains('pattern-card')) return card.querySelector('.pattern-card-media img');
+  if (card.classList.contains('team-card')) return card.querySelector('.ut-char img') || card.querySelector('img');
+  return card.querySelector('img');
+}
+function vtDetailTarget(page) {
+  const sel = page === 'character' ? '.detail-portrait' : page === 'pattern' ? '.pattern-big' : page === 'team' ? '.bc-avatar' : '';
+  return sel ? document.querySelector(sel) : null;
+}
+function vtDetailInfo(page) {
+  if (page === 'team') return document.querySelector('.team-edit-head') || document.querySelector('.team-title');
+  return document.querySelector('.detail-info');
+}
+function vtFindCard(kind, id) {
+  const links = document.querySelectorAll('a[href]');
+  const prefix = kind + '.html?id=' + id;
+  for (let i = 0; i < links.length; i++) {
+    const href = links[i].getAttribute('href') || '';
+    if (href.indexOf(prefix) === 0) {
+      const card = links[i].closest ? links[i].closest('.char-card, .pattern-card, .team-card') : null;
+      if (card) return card;
+    }
+  }
+  return null;
+}
+function vtFly(img, from, dur) {
+  const to = img.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+  const dx = from.x - to.left, dy = from.y - to.top;
+  const sx = from.w / to.width, sy = from.h / to.height;
+  try {
+    const anim = img.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: 0.86, transformOrigin: '0 0' },
+      { transform: 'translate(0,0) scale(1,1)', opacity: 1, transformOrigin: '0 0' }
+    ], { duration: dur || 430, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (anim && anim.finished && anim.finished.catch) anim.finished.catch(function () {});
+  } catch (e) {}
+}
+function vtFadeInParts(card) {
+  if (!card) return;
+  const parts = card.querySelectorAll('.char-card-body, .pattern-card-body, .team-card-head, .ut-pats, .ut-pot-total, .ut-tags, .ut-code, .ut-actions');
+  for (let i = 0; i < parts.length; i++) {
+    try {
+      parts[i].animate([
+        { opacity: 0, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 280, delay: 120, easing: 'ease-out', fill: 'backwards' });
+    } catch (e) {}
+  }
+}
+// 详情页 → 列表页：从详情图片的位置飞回卡片里的图片
+function vtEnterList(pending) {
+  const kind = pending.kind;
+  const card = vtFindCard(kind, pending.id);
+  const img = card ? vtCardImage(card) : null;
+  if (img) {
+    vtFly(img, pending, 430);
+    vtFadeInParts(card);
+  }
+  vtRestoreScroll();
+}
+// ===== 返回列表时保持原来的状态（筛选 / 搜索 / 滚动位置）=====
+const VT_LIST_KEY = 'ss_vt_list_state';
+function vtListKind(page) { return page === 'characters' ? 'character' : page === 'patterns' ? 'pattern' : page === 'teams' ? 'team' : ''; }
+function vtBackPendingFor(page) {
+  const kind = vtListKind(page);
+  if (!kind) return false;
+  try {
+    const a = sessionStorage.getItem(VT_KEY);
+    if (a) { const p = JSON.parse(a); if (p && p.dir === 'back' && p.kind === kind && Date.now() - p.t <= 8000) return true; }
+    const b = sessionStorage.getItem(VT_BACK_KEY);
+    if (b) { const p = JSON.parse(b); if (p && p.kind === kind && Date.now() - p.t <= 8000) return true; }
+  } catch (e) {}
+  return false;
+}
+function vtRawListState(page) {
+  try {
+    const s = sessionStorage.getItem(VT_LIST_KEY);
+    if (!s) return null;
+    const st = JSON.parse(s);
+    if (!st || st.page !== page) return null;
+    if (Date.now() - (st.t || 0) > 120000) return null;
+    return st;
+  } catch (e) { return null; }
+}
+function vtReadListState(page) {
+  const st = vtRawListState(page);
+  if (!st) return null;
+  if (page !== 'home' && !vtBackPendingFor(page)) return null;
+  return st;
+}
+function vtClearListState() { try { sessionStorage.removeItem(VT_LIST_KEY); } catch (e) {} }
+function vtRestoreScroll() {
+  const page = document.body.dataset.page || '';
+  const st = vtRawListState(page);
+  if (!st) return;
+  const y = st.y || 0;
+  try { window.scrollTo(0, y); } catch (e) {}
+  try {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { try { window.scrollTo(0, y); } catch (e) {} });
+  } catch (e) {}
+  vtClearListState();
+}
+function vtSaveListState() {
+  const page = document.body.dataset.page || '';
+  const st = { page: page, y: (window.pageYOffset || window.scrollY || 0), t: Date.now() };
+  try {
+    if (page === 'teams' && window.__teamListState) {
+      st.filters = Object.assign({}, window.__teamListState.filterState);
+      st.q = window.__teamListState.searchQuery || '';
+    } else if (window.__listPageState) {
+      st.filters = Object.assign({}, window.__listPageState);
+    } else if (page === 'home' && window.__homeState) {
+      st.homeEl = window.__homeState.el || '';
+    }
+  } catch (e) {}
+  try { sessionStorage.setItem(VT_LIST_KEY, JSON.stringify(st)); } catch (e) {}
+}
+// 模块切换到达：给主容器加上滑淡入的类
+function vtModuleEnter() {
+  let raw = null;
+  try { raw = sessionStorage.getItem(VT_MODULE_KEY); } catch (e) {}
+  try { document.documentElement.classList.remove('vt-arriving'); } catch (e) {}
+  if (!raw) return;
+  try { sessionStorage.removeItem(VT_MODULE_KEY); } catch (e) {}
+  let rec = null;
+  try { rec = JSON.parse(raw); } catch (e) {}
+  if (!rec || !rec.t || Date.now() - rec.t > 5000) return;
+  const main = document.querySelector('main.container');
+  if (!main) return;
+  main.classList.remove('vt-module-enter');
+  void main.offsetWidth;   // 强制回流，让动画从头播放
+  main.classList.add('vt-module-enter');
+}
+function initVtLeave() {
+  if (window.__vtLeaveBound) return;
+  window.__vtLeaveBound = true;
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const page = document.body.dataset.page || '';
+    // ---- 详情页的点「← 返回…」：反向飞回 ----
+    if (a.classList.contains('back-link') && (page === 'character' || page === 'pattern' || page === 'team')) {
+      const id = (typeof getUrlParam === 'function' ? getUrlParam('id') : '') || '';
+      const img = vtDetailTarget(page);
+      if (!img || !id) return;
+      const r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      ev.preventDefault();
+      vtStore(VT_KEY, { dir: 'back', kind: page, id: id, x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      const info = vtDetailInfo(page);
+      if (info) info.classList.add('vt-leave-text');
+      img.classList.add('vt-leave-img');
+      document.documentElement.classList.add('vt-going-back');
+      setTimeout(function () { window.location.href = href; }, 160);
+      return;
+    }
+    // ---- 列表卡片 → 详情页 ----
+    const m = href.match(/^(character|pattern|team)\.html\?id=([^&#]+)/);
+    if (m) {
+      const card = a.closest('.char-card, .pattern-card, .team-card');
+      if (!card) return;
+      const img = vtCardImage(card);
+      if (!img) return;
+      const r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      ev.preventDefault();
+      vtSaveListState();
+      vtStore(VT_KEY, { dir: 'forward', kind: m[1], id: decodeURIComponent(m[2]), x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      card.classList.add('vt-leave');
+      setTimeout(function () { window.location.href = href; }, 170);
+    }
+    // ---- 模块切换（首页 / 旅人 / 秘纹 / 配队 / 更新 / 统计）：旧页面向下淡出，新页面上滑淡入 ----
+    if (!(a.closest && a.closest('.char-card, .pattern-card, .team-card'))) {
+      const clean = href.split('#')[0].split('?')[0].replace(/^\.\//, '').replace(/^\//, '');
+      const MODULES = ['index.html', 'characters.html', 'patterns.html', 'teams.html', 'updates.html', 'stats.html', ''];
+      if (MODULES.indexOf(clean) >= 0) {
+        const targetName = clean === '' ? 'index.html' : clean;
+        const curName = (location.pathname.split('/').pop() || 'index.html');
+        if (targetName === curName) return;   // 点的就是当前页，不处理
+        const main = document.querySelector('main.container');
+        if (!main) return;
+        ev.preventDefault();
+        try { sessionStorage.setItem(VT_MODULE_KEY, JSON.stringify({ href: href, t: Date.now() })); } catch (e) {}
+        main.classList.add('vt-module-leave');
+        setTimeout(function () { window.location.href = href; }, 460);
+      }
+    }
+  }, true);
+
+  // 浏览器后退 / 系统返回手势：详情页离开时记下图片当前位置
+  if (window && typeof window.addEventListener === 'function') window.addEventListener('pagehide', function () {
+    const page = document.body.dataset.page || '';
+    if (page !== 'character' && page !== 'pattern' && page !== 'team') return;
+    if (document.documentElement.classList.contains('vt-going-back')) return;
+    const id = (typeof getUrlParam === 'function' ? getUrlParam('id') : '') || '';
+    const img = vtDetailTarget(page);
+    if (!img || !id) return;
+    const r = img.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    vtStore(VT_BACK_KEY, { kind: page, id: id, x: r.left, y: r.top, w: r.width, h: r.height, t: Date.now() });
+  });
+}
+function vtEnter(page) {
+  const pending = vtTake(VT_KEY);
+  if (pending && pending.t && Date.now() - pending.t <= 8000) {
+    if (pending.dir === 'back') {
+      const listPage = pending.kind === 'character' ? 'characters' : pending.kind === 'pattern' ? 'patterns' : 'teams';
+      if (page === listPage) { vtEnterList(pending); return; }
+      return;
+    }
+    if (pending.kind === page) {
+      const target = vtDetailTarget(page);
+      if (!target) return;
+      const to = target.getBoundingClientRect();
+      if (!to.width || !to.height) return;
+      vtFly(target, pending, 430);
+      const info = vtDetailInfo(page);
+      if (info) {
+        try {
+          info.animate([
+            { opacity: 0, transform: 'translateY(10px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 300, delay: 150, easing: 'ease-out', fill: 'backwards' });
+        } catch (e) {}
+      }
+      const content = document.getElementById('content');
+      if (content) { try { content.animate([{ opacity: 0.82 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); } catch (e) {} }
+    }
+    return;
+  }
+  vtBackEnter();
+}
+// 浏览器后退回来（含 bfcache 恢复）：把卡片图片从详情页的位置飞回来
+function vtBackEnter() {
+  const page = document.body.dataset.page || '';
+  const kind = vtListKind(page);
+  if (!kind) {
+    if (page === 'home') vtRestoreScroll();
+    return;
+  }
+  const pending = vtTake(VT_BACK_KEY);
+  if (!pending || pending.kind !== kind) return;
+  if (Date.now() - pending.t > 8000) return;
+  vtEnterList(pending);
+}
+if (window && typeof window.addEventListener === 'function') window.addEventListener('pageshow', function (ev) {
+  try { if (ev && ev.persisted) vtBackEnter(); } catch (e) {}
+});
+// 绑定（脚本在 body 末尾，DOM 已就绪）
+initVtLeave();
 
 // ===== 深色模式 =====
 // 首屏闪白靠每个 HTML <head> 里的一小段内联脚本避免，这里只负责切换与图标同步
@@ -82,13 +348,21 @@ document.addEventListener('DOMContentLoaded', init);
 function setupListPage(defs, data, renderItem, gridId, countId, emptyId) {
   const state = {};
   defs.forEach(d => state[d.key] = 'all');
+  // 从详情页返回时恢复之前的筛选状态
+  if (typeof vtReadListState === 'function') {
+    const vtSaved = vtReadListState(document.body.dataset.page || '');
+    if (vtSaved && vtSaved.filters) {
+      defs.forEach(d => { const v = vtSaved.filters[d.key]; if (v !== undefined && v !== null) state[d.key] = v; });
+    }
+  }
+  window.__listPageState = state;
 
   // 渲染筛选栏
   const bar = document.getElementById('filters');
   if (bar) {
     bar.innerHTML = defs.map(d => {
       const chips = d.options.map(o =>
-        '<button type="button" class="chip' + (o.value === 'all' ? ' active' : '') + (o.cls ? ' ' + o.cls : '') +
+        '<button type="button" class="chip' + (String(o.value) === String(state[d.key] === undefined ? 'all' : state[d.key]) ? ' active' : '') + (o.cls ? ' ' + o.cls : '') +
         '" data-key="' + d.key + '" data-value="' + o.value + '">' + (o.html || escapeHtml(o.label)) + '</button>'
       ).join('');
       return '<div class="filter-row"><span class="filter-label">' + d.label + '</span><div class="filter-chips">' + chips + '</div></div>';
@@ -194,6 +468,37 @@ function powerIcoCls(v) {
 function styleIcon(v) { return '<i class="tag-ico style ' + styleIcoCls(v) + '"></i>'; }
 function powerIcon(v) { return '<i class="tag-ico power ' + powerIcoCls(v) + '">' + escapeHtml(v) + '</i>'; }
 const TEAM_SCENES = SCENE_OPTIONS;
+// ===== 原攻略外链（sourceUrl，可选）=====
+function normSourceUrl(raw) {
+  let s = String(raw == null ? '' : raw).trim();
+  if (!s) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+  } catch (e) {}
+  return null;
+}
+function sourceUrlOf(t) {
+  const v = t && t.sourceUrl;
+  if (!v) return '';
+  if (!/^https?:\/\//i.test(String(v))) return '';
+  return String(v);
+}
+function sourceBtnHtml(t, cls) {
+  const url = sourceUrlOf(t);
+  if (!url) return '';
+  return '<a class="' + (cls || 'source-link-btn') + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" title="前往原攻略（在新标签页打开）">' +
+    '<span class="source-ico" aria-hidden="true"></span>前往原攻略<span class="source-arrow" aria-hidden="true">↗</span></a>';
+}
+// 简介里的网址自动变成可点击链接（其余照常转义）
+function linkifyEscaped(text) {
+  return escapeHtml(text).replace(/https?:\/\/[^\s<>"']+/g, function (m) {
+    let url = m, trail = '';
+    while (/[),.;!?，。；）】]$/.test(url)) { trail = url.slice(-1) + trail; url = url.slice(0, -1); }
+    return '<a class="desc-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>' + trail;
+  });
+}
 // 兼容旧数据：没有 scene 字段时按空数组处理
 // ===== 配队更新日期（精确到日，默认 2026/09/20）=====
 // 新建配队时由 blankTeam 写入「北京时间的今天」；
@@ -339,6 +644,7 @@ function renderHome() {
       return '<button class="el-block" data-el="' + e + '">' + icon + '<span class="el-block-name">' + nm + '队</span><span class="el-block-count">' + byEl[e].length + '</span></button>';
     }).join('');
     const showEl = (e) => {
+      window.__homeState = { el: e };
       blocks.querySelectorAll('.el-block').forEach(b => b.classList.toggle('active', b.dataset.el === e));
       const allLink = document.getElementById('teamsAllLink');
       if (allLink) allLink.href = 'teams.html?el=' + encodeURIComponent(e);
@@ -358,7 +664,10 @@ function renderHome() {
     };
     blocks.querySelectorAll('.el-block').forEach(b => b.addEventListener('click', () => showEl(b.dataset.el)));
   const firstEl = ELORDER.find(e => byEl[e] && byEl[e].length);
-    if (firstEl) showEl(firstEl);
+    // 从详情页返回时恢复之前选中的属性
+    let restoreEl = '';
+    try { const vtHome = (typeof vtReadListState === 'function') ? vtReadListState('home') : null; if (vtHome && vtHome.homeEl && byEl[vtHome.homeEl] && byEl[vtHome.homeEl].length) restoreEl = vtHome.homeEl; } catch (e) {}
+    if (restoreEl) showEl(restoreEl); else if (firstEl) showEl(firstEl);
   if (typeof startTeamPoll === 'function') startTeamPoll();
   }
   // 旅人速览：每日 3 点随机 8 位（不再固定最新 8 个）
@@ -479,6 +788,13 @@ function openBuildEditor(char) {
         '<div class="build-edit-head">' +
         '<input class="admin-input build-name" data-i="' + i + '" maxlength="12" placeholder="流派名（如：普攻流）" value="' + escapeHtml(b.name) + '">' +
         '<button type="button" class="team-del build-del" data-i="' + i + '">删除</button></div>' +
+        '<div class="build-quick">' +
+        '<span class="build-quick-lab">一键设置</span>' +
+        '<button type="button" class="mini-btn build-fill" data-i="' + i + '" data-v="10">全部 10</button>' +
+        '<button type="button" class="mini-btn build-fill" data-i="' + i + '" data-v="6">全部 6</button>' +
+        '<button type="button" class="mini-btn build-fill" data-i="' + i + '" data-v="1">全部 1</button>' +
+        '<button type="button" class="mini-btn build-copy" data-i="' + i + '">＋ 复制流派</button>' +
+        '</div>' +
         '<input class="admin-input build-desc-input" data-i="' + i + '" maxlength="' + BUILD_DESC_MAX + '" placeholder="这个流派的简介（' + BUILD_DESC_MAX + ' 字以内）" value="' + escapeHtml(b.desc) + '">' +
         '<div class="build-edit-cells">' + inputs + '</div>' +
         '</div>';
@@ -492,6 +808,19 @@ function openBuildEditor(char) {
     }));
     listEl.querySelectorAll('.build-del').forEach(btn => btn.addEventListener('click', () => {
       cur.splice(Number(btn.dataset.i), 1);
+      renderList();
+    }));
+    // 一键设置四个技能等级
+    listEl.querySelectorAll('.build-fill').forEach(btn => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.i); const v = clampBuild(Number(btn.dataset.v));
+      BUILD_SKILLS.forEach(s => { cur[i].skills[s.key] = v; });
+      renderList();
+    }));
+    // 复制流派（方便做只差一两个技能的变种）
+    listEl.querySelectorAll('.build-copy').forEach(btn => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.i);
+      const src = cur[i];
+      cur.splice(i + 1, 0, { name: (src.name || '加点') + '（副本）', desc: src.desc || '', skills: Object.assign({}, src.skills || {}) });
       renderList();
     }));
   };
@@ -733,14 +1062,17 @@ function embSlotRow(ci, lv, slot) {
 function renderEmblemEditor() {
   const st = EMB_EDIT;
   if (!st) return;
+  const scroller = st.modal.querySelector('.upd-form');
+  const keepTop = scroller ? scroller.scrollTop : 0;   // 重绘后保持弹窗内滚动位置
   const cards = st.cfgs.map((c, ci) => {
     const levels = EMB_LEVELS.map(b =>
-      '<div class="emb-edit-lv"><div class="emb-edit-lv-t">' + b.label + '</div>' +
+      '<div class="emb-edit-lv"><div class="emb-edit-lv-t">' + b.label + '<button type="button" class="mini-btn emb-copy-lv" onclick="embCopyLevel(' + ci + ',\'' + b.key + '\')" title="把这一级的词条复制到其它等级（其它等级不可用的词条会跳过）">应用到其它等级</button></div>' +
       [0, 1, 2, 3].map(slot => embSlotRow(ci, b.key, slot)).join('') + '</div>'
     ).join('');
     return '<div class="emb-edit-card">' +
       '<div class="emb-edit-head">' +
       '<input class="admin-input emb-name-input" maxlength="16" placeholder="配置名（如：普攻流）" value="' + escapeHtml(c.name) + '" oninput="EMB_EDIT.cfgs[' + ci + '].name=this.value">' +
+      '<button type="button" class="btn-secondary emb-clone" onclick="embCloneConfig(' + ci + ')">复制配置</button>' +
       '<button type="button" class="team-del" onclick="embDelConfig(' + ci + ')">删除</button>' +
       '</div>' +
       '<input class="admin-input emb-desc-input" maxlength="100" placeholder="这套纹章的说明（100 字以内）" value="' + escapeHtml(c.desc) + '" oninput="EMB_EDIT.cfgs[' + ci + '].desc=this.value">' +
@@ -757,6 +1089,8 @@ function renderEmblemEditor() {
     '<button type="button" class="btn-secondary" onclick="embCloseEditor()">取消</button></div>',
     '</div>'
   ].join('');
+  const sc2 = st.modal.querySelector('.upd-form');
+  if (sc2 && keepTop) sc2.scrollTop = keepTop;
 }
 
 function embAddConfig() {
@@ -769,6 +1103,42 @@ function embDelConfig(ci) {
   if (!EMB_EDIT) return;
   EMB_EDIT.cfgs.splice(ci, 1);
   renderEmblemEditor();
+}
+function embCloneConfig(ci) {
+  if (!EMB_EDIT) return;
+  if (EMB_EDIT.cfgs.length >= EMB_MAX_CONFIGS) { showToast('最多 ' + EMB_MAX_CONFIGS + ' 套配置', 'err'); return; }
+  const src = EMB_EDIT.cfgs[ci];
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.name = ((src.name || '配置') + '（副本）').slice(0, 16);
+  EMB_EDIT.cfgs.splice(ci + 1, 0, copy);
+  renderEmblemEditor();
+}
+// 把某一级的纹章词条复制到其它等级（其它等级没有的词条自动跳过，档位自动收敛到该等级可用档数）
+function embCopyLevel(ci, fromLv) {
+  if (!EMB_EDIT) return;
+  const cfg = EMB_EDIT.cfgs[ci];
+  const src = (cfg.levels[fromLv] || []).filter(Boolean);
+  if (!src.length) { showToast('这一级还没有词条，没法复制', 'err'); return; }
+  let skipped = 0;
+  EMB_LEVELS.forEach(function (b) {
+    if (b.key === fromLv) return;
+    const avail = emblemAttrsIn(b.key);
+    const out = [];
+    for (let k = 0; k < src.length; k++) {
+      if (out.length >= EMB_MAX_ATTRS) break;
+      const e = src[k];
+      const id = embKeyOf(e);
+      if (id === 'potential') { out.push(Object.assign({}, e)); continue; }
+      const a = avail.find(function (x) { return x.id === id; });
+      if (!a) { skipped++; continue; }
+      const tiers = (a.values || []).length || 1;
+      const tier = Math.min(Math.max(embTierOf(e) || 1, 1), tiers);
+      out.push({ id: id, tier: tier });
+    }
+    cfg.levels[b.key] = out;
+  });
+  renderEmblemEditor();
+  showToast('已把该等级的词条复制到其它等级' + (skipped ? '（有 ' + skipped + ' 个词条在该等级不可用，已跳过）' : ''), skipped ? 'err' : 'ok');
 }
 function embPickAttr(ci, lv, slot, id) {
   if (!EMB_EDIT) return;
@@ -1211,6 +1581,8 @@ function renderCharacter() {
 
 
   root.innerHTML = `
+
+    <a href="characters.html" class="back-link">← 返回旅人图鉴</a>
 
     <div class="detail-head">
 
@@ -1686,7 +2058,7 @@ function renderTeams() {
     { key: 'element', label: '元素', get: t => (t.tags || {}).element || '', opts: Object.entries(ELEMENTS).map(([k, o]) => ({ value: o.name, label: o.name, cls: 'el-' + k, html: elIcon(k), title: o.name + '元素' })) },
     { key: 'style', label: '流派', get: t => (t.tags || {}).style || '', opts: STYLE_OPTIONS },
     { key: 'power', label: '强度', get: t => normPower((t.tags || {}).power), opts: POWER_OPTIONS },
-    { key: 'scene', label: '适用场合', get: t => teamScenes(t)[0] || '', opts: TEAM_SCENES }
+    { key: 'scene', label: '适用场合', get: t => teamScenes(t)[0] || '', opts: TEAM_SCENES },
   ];
   // 从首页点「水队」之类跳过来时，自动套用元素筛选（其它条件保持全部）
   (function applyUrlElement() {
@@ -1699,6 +2071,14 @@ function renderTeams() {
     const elOpts = FILTER_DEFS[0].opts.map(o => (typeof o === 'string' ? o : o.value));
     if (elOpts.indexOf(target) >= 0) filterState.element = target;
   })();
+  // 从详情页返回时恢复之前的筛选状态（优先于 URL 默认值）
+  if (typeof vtReadListState === 'function') {
+    const vtSaved = vtReadListState('teams');
+    if (vtSaved && vtSaved.filters) {
+      Object.keys(filterState).forEach(function (k) { if (vtSaved.filters[k] !== undefined) filterState[k] = vtSaved.filters[k]; });
+    }
+  }
+  window.__vtTeamSaved = (typeof vtReadListState === 'function') ? vtReadListState('teams') : null;
   // 默认排序：强度 → 编辑时间（新的在前）→ 元素（水 火 风 土 光 暗）
   const EL_SORT_ORDER = ['water', 'fire', 'wind', 'earth', 'light', 'dark'];
   const elSortRank = t => {
@@ -1734,6 +2114,12 @@ function renderTeams() {
   // ===== 搜索：旅人名称 / 预设码 =====
   const searchInput = document.getElementById('teamSearch');
   let searchQuery = '';
+  if (window.__vtTeamSaved && window.__vtTeamSaved.q) {
+    searchQuery = window.__vtTeamSaved.q;
+    if (searchInput) searchInput.value = window.__vtTeamSaved.q;
+  }
+  window.__vtTeamSaved = null;
+  window.__teamListState = { filterState: filterState, get searchQuery() { return searchQuery; } };
   const CODE_RE = /^[A-Za-z0-9+/=_-]{12,}$/;
   // 队伍里 3 名旅人的名字
   function charNamesOf(t) {
@@ -1749,6 +2135,20 @@ function renderTeams() {
     } catch (e) { return ''; }
   }
   const normCode = s => String(s || '').replace(/\s+/g, '');
+  // 游戏预设码 = 旅人+潜能部分（前 27 字节 = 3 个旅人 id + 潜能选择位）+ 后续秘纹段（0xb7 + 6 个 4 字节秘纹 id + 0）。
+  // 复制时只保留「旅人」那一部分（前 27 字节），把后面的秘纹段去掉；原本就不超过 27 字节的码原样返回。
+  function charOnlyPresetCode(code) {
+    try {
+      const s = String(code || '').replace(/\s+/g, '');
+      let b64 = s.replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
+      while (b64.length % 4 !== 0) b64 += '=';
+      const raw = atob(b64);
+      if (raw.length <= 27) return s;
+      let out = '';
+      for (let i = 0; i < 27; i++) out += raw.charAt(i);
+      return btoa(out);
+    } catch (e) { return code; }
+  }
   // 先确认它真是一串能解开的预设码，避免把英文队名误当成码
   function looksLikeCode(q) {
     if (!CODE_RE.test(q)) return false;
@@ -1827,7 +2227,7 @@ function renderTeams() {
       if (!t) return;
       const code = presetCodeOf(t);
       if (!code) { b.textContent = '暂无预设码'; setTimeout(() => { b.textContent = '复制预设码'; }, 1600); return; }
-      copyToClipboard(code, b);
+      copyToClipboard(charOnlyPresetCode(code), b);
     }));
     if (!(typeof isAdmin === 'function' && isAdmin())) return;
     grid.querySelectorAll('.team-del').forEach(b => b.addEventListener('click', ev => {
@@ -1925,7 +2325,7 @@ function renderUserTeamCard(t) {
     tg.element ? '<span class="ut-tag ut-tag-el" title="' + escapeHtml(tg.element) + '元素">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
     tg.style ? '<span class="ut-tag">流派 · ' + escapeHtml(tg.style) + '</span>' : '',
     normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">强度 · ' + escapeHtml(normPower(tg.power)) + '</span>' : '',
-    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : ''
+    teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : '',
   ].filter(Boolean).join('');
   return `
     <div class="team-card user-team${(__pending && __pending[t.id]) ? ' is-pending' : ''}">
@@ -2018,6 +2418,7 @@ function renderTeam() {
   if (!getTeamAny(id)) { root.innerHTML = notFound('未找到该配队', 'teams.html', '返回配队方案'); return; }
 
   function render() {
+    const __sy = (typeof window !== 'undefined' && window.scrollY) || 0;   // 重绘前记下滚动位置
     const isEdit = getUrlParam('edit') === '1' && (typeof isAdmin === 'function' && isAdmin());
     const t = getTeamAny(id);
     const isPreset = !isOwnTeam(id);
@@ -2078,51 +2479,32 @@ function renderTeam() {
       tg.element ? '<span class="ut-tag ut-tag-el" title="' + escapeHtml(tg.element) + '元素">' + elIcon(elKeyByName(tg.element)) + '</span>' : '',
       tg.style ? '<span class="ut-tag">流派 · ' + escapeHtml(tg.style) + '</span>' : '',
       normPower(tg.power) ? '<span class="ut-tag ut-tag-pow">强度 · ' + escapeHtml(normPower(tg.power)) + '</span>' : '',
-      teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : ''
+      teamScenes(t).length ? '<span class="ut-tag ut-tag-scene">适用 · ' + escapeHtml(teamScenes(t).join(' / ')) + '</span>' : '',
     ].filter(Boolean).join('');
 
-    const tagEditor = `
-      <div class="tag-edit">
-        <div class="tag-item">
-          <label>元素</label>
-          <div class="dd" id="ddElement">
-            <button type="button" class="dd-btn" id="ddElBtn">${tg.element ? elIcon(elKeyByName(tg.element)) + '<span>' + escapeHtml(tg.element) + '</span>' : '<span class="dd-ph">未设置</span>'}</button>
-            <div class="dd-menu">
-              <button type="button" class="dd-opt" data-v="">未设置</button>
-              ${Object.entries(ELEMENTS).map(([v, o]) => '<button type="button" class="dd-opt" data-v="' + o.name + '">' + elIcon(v) + '<span>' + o.name + '</span></button>').join('')}
-            </div>
-          </div>
-        </div>
-        <div class="tag-item">
-          <label>流派</label>
-          <div class="dd" id="ddStyle">
-            <button type="button" class="dd-btn" id="ddStyleBtn">${tg.style ? styleIcon(tg.style) + '<span>' + escapeHtml(tg.style) + '</span>' : '<span class="dd-ph">未设置</span>'}</button>
-            <div class="dd-menu">
-              <button type="button" class="dd-opt" data-v=""><span>未设置</span></button>
-              ${STYLE_OPTIONS.map(o => '<button type="button" class="dd-opt' + (tg.style === o ? ' on' : '') + '" data-v="' + o + '">' + styleIcon(o) + '<span>' + o + '</span></button>').join('')}
-            </div>
-          </div>
-        </div>
-        <div class="tag-item">
-          <label>强度</label>
-          <div class="dd" id="ddPower">
-            <button type="button" class="dd-btn" id="ddPowerBtn">${normPower(tg.power) ? powerIcon(normPower(tg.power)) + '<span>' + escapeHtml(normPower(tg.power)) + '</span>' : '<span class="dd-ph">未设置</span>'}</button>
-            <div class="dd-menu">
-              <button type="button" class="dd-opt" data-v=""><span>未设置</span></button>
-              ${POWER_OPTIONS.map(o => '<button type="button" class="dd-opt' + (normPower(tg.power) === o ? ' on' : '') + '" data-v="' + o + '">' + powerIcon(o) + '<span>' + o + '</span></button>').join('')}
-            </div>
-          </div>
-        </div>
-        <div class="tag-item">
-          <label>适用场合</label>
-          <div class="dd" id="ddScene">
-            <button type="button" class="dd-btn" id="ddSceneBtn">${scenes.length ? '<span>' + escapeHtml(scenes.join(' / ')) + '</span>' : '<span class="dd-ph">未设置</span>'}</button>
-            <div class="dd-menu">
-              ${TEAM_SCENES.map(o => '<label class="dd-opt dd-check"><input type="checkbox" data-scene="' + o + '"' + (scenes.indexOf(o) >= 0 ? ' checked' : '') + '><span>' + o + '</span></label>').join('')}
-            </div>
-          </div>
-        </div>
-      </div>`;
+    const tagEditor = (function () {
+      var elBtns = '<button type="button" class="tag-pick' + (tg.element ? '' : ' on') + '" data-v="">未设置</button>' + Object.entries(ELEMENTS).map(function (en) { var k = en[0], o = en[1]; return '<button type="button" class="tag-pick el-' + k + (tg.element === o.name ? ' on' : '') + '" data-v="' + escapeHtml(o.name) + '">' + elIcon(k) + '<span>' + escapeHtml(o.name) + '</span></button>'; }).join('');
+      var styleBtns = '<button type="button" class="tag-pick' + (tg.style ? '' : ' on') + '" data-v="">未设置</button>' + STYLE_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (tg.style === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + styleIcon(o) + '<span>' + escapeHtml(o) + '</span></button>'; }).join('');
+      var powerBtns = '<button type="button" class="tag-pick' + (normPower(tg.power) ? '' : ' on') + '" data-v="">未设置</button>' + POWER_OPTIONS.map(function (o) { return '<button type="button" class="tag-pick' + (normPower(tg.power) === o ? ' on' : '') + '" data-v="' + escapeHtml(o) + '">' + powerIcon(o) + '<span>' + escapeHtml(o) + '</span></button>'; }).join('');
+      var sceneBtns = TEAM_SCENES.map(function (o) { return '<button type="button" class="tag-pick' + (scenes.indexOf(o) >= 0 ? ' on' : '') + '" data-v="' + escapeHtml(o) + '"><span>' + escapeHtml(o) + '</span></button>'; }).join('');
+      return '<div class="tag-edit">' +
+        '<div class="tag-item"><label>元素</label><div class="tag-picks" id="tagElChips">' + elBtns + '</div></div>' +
+        '<div class="tag-item"><label>流派</label><div class="tag-picks" id="tagStyleChips">' + styleBtns + '</div></div>' +
+        '<div class="tag-item"><label>强度</label><div class="tag-picks" id="tagPowerChips">' + powerBtns + '</div></div>' +
+        '<div class="tag-item"><label>适用场合</label><div class="tag-picks" id="tagSceneChips">' + sceneBtns + '</div></div>' +
+      '</div>';
+    })();
+
+    // 原攻略来源（仅编辑态显示，可选）
+    const sourceEditor = !isEdit ? '' : (
+      '<section class="section">' +
+        '<h2 class="section-title">原攻略链接 <em class="section-hint">（可选）</em></h2>' +
+        '<div class="source-edit">' +
+          '<label class="source-field"><span>原攻略链接</span><input id="sourceUrlInput" class="source-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://..." value="' + escapeHtml(t.sourceUrl || '') + '"></label>' +
+          '<p class="source-hint">可选。填写链接后，详情页「队伍简介」下方会出现「前往原攻略 ↗」按钮，点击直接打开原制作人的内容；不填则不显示按钮，填了想撤销就把链接清空。</p>' +
+        '</div>' +
+      '</section>'
+    );
 
     root.innerHTML = `
       <a href="teams.html" class="back-link">← 返回配队方案</a>
@@ -2133,7 +2515,7 @@ function renderTeam() {
         ${isEdit
           ? '<button class="btn" id="saveBtn">保存</button><button class="btn-secondary" id="cancelEditBtn">取消编辑</button>'
           : ((typeof isAdmin === 'function' && isAdmin()) ? '<a class="btn" href="team.html?id=' + id + '&edit=1">编辑</a>' : '')}
-        ${(typeof isAdmin === 'function' && isAdmin()) ? '<button class="btn-secondary" id="delBtn">删除配队</button>' : ''}
+        ${(typeof isAdmin === 'function' && isAdmin()) ? '<button class="btn-secondary" id="dupBtn" title="复制一份这个配队（方便做变种/派生配队）">复制配队</button><button class="btn-secondary" id="delBtn">删除配队</button>' : ''}
 
       </div>
       <div class="team-date-line">${isEdit
@@ -2143,15 +2525,18 @@ function renderTeam() {
       <section class="section">
         <h2 class="section-title">预设码</h2>
         ${isEdit
-          ? '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(t.presetCode || '') + '" placeholder="粘贴游戏内预设码，或点右侧一键生成"><button class="copy-btn" id="presetImport">一键导入</button><button class="copy-btn" id="presetGen">一键生成</button></div>'
-          : '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(t.presetCode || '') + '" readonly placeholder="未设置预设码"><button class="copy-btn" id="presetCopy">复制</button></div>'}
+          ? '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" placeholder="粘贴游戏内预设码，或点右侧一键生成"><button class="copy-btn" id="presetImport">一键导入</button><button class="copy-btn" id="presetGen">一键生成</button></div>'
+          : '<div class="preset-box"><input class="preset-input" id="presetInput" value="' + escapeHtml(presetCharOnly(t.presetCode || '')) + '" readonly placeholder="未设置预设码"><button class="copy-btn" id="presetCopy">复制</button></div>'}
       </section>
       <section class="section">
         <h2 class="section-title">队伍简介</h2>
         ${isEdit
           ? '<textarea class="team-desc-input" id="teamDesc" maxlength="1000" placeholder="介绍这个队伍的玩法、适用场景、操作要点等（最多 1000 字）">' + escapeHtml(t.description || '') + '</textarea><div class="desc-count"><span id="descCount">' + (t.description || '').length + '</span> / 1000</div>'
-          : (t.description ? '<div class="team-desc-view">' + escapeHtml(t.description).replace(/\n/g, '<br>') + '</div>' : '<div class="team-desc-view empty">暂无简介</div>')}
+          : (t.description ? '<div class="team-desc-view">' + linkifyEscaped(t.description).replace(/\n/g, '<br>') + '</div>' : '<div class="team-desc-view empty">暂无简介</div>')}
+        ${(!isEdit && sourceUrlOf(t)) ? '<div class="team-source-row">' + sourceBtnHtml(t) + '</div>' : ''}
       </section>
+      ${!isEdit ? '<section class="section" id="teamDps"></section>' : ''}
+      ${sourceEditor}
       <section class="section">
         <h2 class="section-title">上场旅人 &amp; 潜能</h2>
         <div class="build-list">${chars.map((c, i) => charRow(c, i)).join('')}</div>
@@ -2185,53 +2570,62 @@ function renderTeam() {
         descEl.addEventListener('input', () => { const c = document.getElementById('descCount'); if (c) c.textContent = descEl.value.length; });
         descEl.addEventListener('change', () => { save({ description: descEl.value }); });
       }
-      // 流派 / 强度：下拉框（和元素一致）
-      bindTagDropdown(root, 'ddStyle', v => {
-        const tgg = Object.assign({}, cur().tags || {});
-        tgg.style = v;
-        save({ tags: tgg });
-        render();
-      });
-      bindTagDropdown(root, 'ddPower', v => {
-        const tgg = Object.assign({}, cur().tags || {});
-        tgg.power = v;
-        save({ tags: tgg });
-        render();
-      });
-      const ddEl = document.getElementById('ddElement');
-      if (ddEl) {
-        const btn = document.getElementById('ddElBtn');
-        btn.addEventListener('click', ev2 => { ev2.stopPropagation(); ddEl.classList.toggle('open'); });
-        ddEl.querySelectorAll('.dd-opt').forEach(o => o.addEventListener('click', ev2 => {
-          ev2.stopPropagation();
-          const tgg = Object.assign({}, cur().tags || {});
-          tgg.element = o.dataset.v;
-          save({ tags: tgg });
-          render();
-        }));
+      // 标签：点一下直接生效并保存（单选用高亮 on，适用场合可多选）；只更新按钮高亮，不整页重绘
+      function bindTagChips(groupId, apply) {
+        const grp = document.getElementById(groupId);
+        if (!grp) return;
+        grp.addEventListener('click', function (ev) {
+          const b = ev.target && ev.target.closest ? ev.target.closest('.tag-pick') : null;
+          if (!b || (grp.contains && !grp.contains(b))) return;
+          apply(b, grp);
+        });
       }
-      // 适用场合：复选框，勾选即保存
-      const ddScene = document.getElementById('ddScene');
-      if (ddScene) {
-        const sBtn = document.getElementById('ddSceneBtn');
-        sBtn.addEventListener('click', ev2 => { ev2.stopPropagation(); ddScene.classList.toggle('open'); });
-        ddScene.querySelectorAll('input[data-scene]').forEach(cb => cb.addEventListener('change', ev2 => {
-          ev2.stopPropagation();
-          const picked = [];
-          ddScene.querySelectorAll('input[data-scene]').forEach(x => { if (x.checked) picked.push(x.dataset.scene); });
-          const tgg = Object.assign({}, cur().tags || {});
-          tgg.scene = picked;
-          save({ tags: tgg });
-          render();
-        }));
-      }
+      bindTagChips('tagElChips', function (b, grp) {
+        const tgg = Object.assign({}, cur().tags || {}); tgg.element = b.dataset.v || '';
+        save({ tags: tgg });
+        grp.querySelectorAll('.tag-pick').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+      bindTagChips('tagStyleChips', function (b, grp) {
+        const tgg = Object.assign({}, cur().tags || {}); tgg.style = b.dataset.v || '';
+        save({ tags: tgg });
+        grp.querySelectorAll('.tag-pick').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+      bindTagChips('tagPowerChips', function (b, grp) {
+        const tgg = Object.assign({}, cur().tags || {}); tgg.power = b.dataset.v || '';
+        save({ tags: tgg });
+        grp.querySelectorAll('.tag-pick').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+      bindTagChips('tagSceneChips', function (b, grp) {
+        const tgg = Object.assign({}, cur().tags || {});
+        const arr = (Array.isArray(tgg.scene) ? tgg.scene : []).filter(function (s) { return TEAM_SCENES.indexOf(s) >= 0; });
+        const v = b.dataset.v || '';
+        const i = arr.indexOf(v);
+        if (i >= 0) arr.splice(i, 1); else arr.push(v);
+        tgg.scene = arr;
+        save({ tags: tgg });
+        b.classList.toggle('on', arr.indexOf(v) >= 0);
+      });
       const nameEl = document.getElementById('teamName');
       if (nameEl) nameEl.addEventListener('change', async () => {
         await save({ name: nameEl.value.trim() || '未命名配队' });
         showToast('队名已保存', 'ok');
       });
+      // 原攻略链接（可选，只对填了链接的配队显示按钮）
+      const sourceUrlEl = document.getElementById('sourceUrlInput');
+      if (sourceUrlEl) sourceUrlEl.addEventListener('change', async () => {
+        const v = normSourceUrl(sourceUrlEl.value);
+        if (v === null) { showToast('链接格式不对，请填写 http(s):// 开头的网址', 'err'); return; }
+        sourceUrlEl.value = v;
+        await save({ sourceUrl: v });
+        showToast(v ? '原攻略链接已保存' : '已清除原攻略链接', 'ok');
+      });
       const presetEl = document.getElementById('presetInput');
-      if (presetEl) presetEl.addEventListener('change', () => { save({ presetCode: presetEl.value.trim() }); });
+      if (presetEl) {
+        const c0 = presetEl.value;
+        const c1 = presetCharOnly(c0);
+        if (c0 && c1 !== c0) { try { presetEl.value = c1; save({ presetCode: c1 }); } catch (e) {} }
+        presetEl.addEventListener('change', () => { save({ presetCode: presetEl.value.trim() }); });
+      }
       const genBtn = document.getElementById('presetGen');
       if (genBtn) genBtn.addEventListener('click', () => {
         const r = teamToPresetCode(cur());
@@ -2239,11 +2633,12 @@ function renderTeam() {
           alert('还生成不了：' + (r.missing.length ? r.missing.join('；') : '请先选好 3 名旅人'));
           return;
         }
-        presetEl.value = r.code;
-        save({ presetCode: r.code });
+        const outCode = charOnlyPresetCode(r.code);
+        presetEl.value = outCode;
+        save({ presetCode: outCode });
         if (presetEl.select) { try { presetEl.select(); } catch (e) {} }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(r.code).then(
+          navigator.clipboard.writeText(outCode).then(
             () => setStatus('已生成预设码并复制到剪贴板' + (r.missing.length ? '（注意：' + r.missing.join('；') + '）' : '')),
             () => setStatus('已生成预设码' + (r.missing.length ? '（注意：' + r.missing.join('；') + '）' : ''))
           );
@@ -2378,7 +2773,7 @@ function renderTeam() {
       if (copyBtn) copyBtn.addEventListener('click', () => {
         const v = document.getElementById('presetInput').value;
         if (!v) { alert('未设置预设码'); return; }
-        copyToClipboard(v);
+        copyToClipboard(charOnlyPresetCode(v));
       });
     }
 
@@ -2398,6 +2793,38 @@ function renderTeam() {
       }
     });
 
+    const dupBtn = document.getElementById('dupBtn');
+    if (dupBtn) dupBtn.addEventListener('click', async function () {
+      const src = cur();
+      if (!src) return;
+      dupBtn.disabled = true;
+      dupBtn.textContent = '复制中…';
+      try {
+        const t2 = await createTeam((src.name || '未命名配队') + '（副本）');
+        const patch = {};
+        ['date', 'presetCode', 'description', 'tags', 'chars', 'mainPatterns', 'mainBackup', 'subPatterns', 'subBackup', 'pots', 'sourceUrl'].forEach(function (k) {
+          if (src[k] !== undefined) patch[k] = JSON.parse(JSON.stringify(src[k]));
+        });
+        patch.name = (src.name || '未命名配队') + '（副本）';
+        patch.isRecommended = false;
+        await saveTeamEdit(t2.id, patch);
+        await waitPendingWrites();
+        showToast('已复制，正在打开副本…', 'ok');
+        window.location.href = 'team.html?id=' + t2.id + '&edit=1';
+      } catch (e) {
+        dupBtn.disabled = false;
+        dupBtn.textContent = '复制配队';
+        showToast('复制失败：' + (e && e.message ? e.message : '未知错误'), 'err');
+      }
+    });
+
+    // 伤害期望计算器（打桩 · 理论 DPS，第一版）
+    if (!isEdit && typeof DpsCalc !== 'undefined' && DpsCalc && typeof DpsCalc.mount === 'function') {
+      try { DpsCalc.mount(document.getElementById('teamDps'), id); } catch (e) {}
+    }
+
+    // 重绘后保持滚动位置（选完旅人/秘纹、换标签后不跳回顶部）
+    if (__sy) { try { window.scrollTo(0, __sy); } catch (e) {} }
   }
   render();
 }
@@ -2569,6 +2996,19 @@ function openPotPicker(char, selected, isFront, onSave) {
   modal.querySelector('#potSave').addEventListener('click', () => { onSave(sel); modal.remove(); });
 }
 
+// 预设码精简：游戏码 = 旅人+潜能（前 27 字节=3 个旅人 id + 潜能位域）+ 秘纹段（0xb7 + 6 个 4 字节秘纹 id + 0）。只保留前 27 字节。
+function presetCharOnly(code) {
+  try {
+    const s = String(code || '').replace(/\s+/g, '');
+    let b64 = s.replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
+    while (b64.length % 4 !== 0) b64 += '=';
+    const raw = atob(b64);
+    if (raw.length <= 27) return s;
+    let out = '';
+    for (let i = 0; i < 27; i++) out += raw.charAt(i);
+    return btoa(out);
+  } catch (e) { return String(code || ''); }
+}
 // ============ 预设码：解包 / 生成 ============
 // 生成：把当前配队（3 名旅人 + 已选潜能及等级）编码成游戏内可用的预设码。
 // 位布局与 unpackPreset 严格对应，已用 23 个真实游戏预设码做过往返验证。
@@ -2675,9 +3115,17 @@ function applyPreset(code, teamId) {
     pots[i] = sel;
   });
   if (!found) return { ok: false, msg: '未识别到旅人（可能是外服预设码）' };
+  // 一键导入后只保留「旅人 + 潜能」那一段（前 27 字节），去掉游戏码后面的秘纹段
+  let charCode = code;
+  try {
+    let b64 = String(code).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
+    while (b64.length % 4 !== 0) b64 += '=';
+    const raw = atob(b64);
+    if (raw.length > 27) { let out = ''; for (let i = 0; i < 27; i++) out += raw.charAt(i); charCode = btoa(out); }
+  } catch (e) {}
   // 用 saveTeamEdit：我的配队走 localStorage，推荐配队走本地覆盖层（直接调 updateTeam 会静默失败）
-  saveTeamEdit(teamId, { chars: chars, pots: pots, presetCode: code });
-  return { ok: true, msg: '已导入 ' + found + ' 名旅人及其潜能' };
+  saveTeamEdit(teamId, { chars: chars, pots: pots, presetCode: charCode });
+  return { ok: true, msg: '已导入 ' + found + ' 名旅人及其潜能（预设码已精简为旅人+潜能部分）' };
 }
 
 // ============ 秘纹图鉴 ============
@@ -2801,6 +3249,7 @@ function renderPattern() {
     : (Number(p.rarity) <= 3 ? '' : emptyHint('协奏效果待补充'));
 
   root.innerHTML = [
+    '<a href="patterns.html" class="back-link">← 返回秘纹图鉴</a>',
     '<div class="detail-head">',
     (p.portrait ? '<span class="pattern-big ' + elCls + '"><img loading="lazy" decoding="async" src="' + escapeHtml(p.portrait) + '" alt="' + escapeHtml(p.name) + '"></span>' : ''),
     '<div class="detail-info"><h1 class="detail-name">' + escapeHtml(p.name) + '</h1>',

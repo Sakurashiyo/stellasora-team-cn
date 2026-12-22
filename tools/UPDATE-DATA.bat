@@ -44,6 +44,10 @@ node --use-system-ca build-emblems.js
 if errorlevel 1 node build-emblems.js
 if errorlevel 1 echo     [!] emblem table not updated - keeping the old one. Not fatal.
 echo.
+echo --- [4.6/8] build DPS calculator data ^(optional^) ---
+node build-dps-data.js
+if errorlevel 1 echo     [!] DPS data not updated - keeping the old one. Not fatal.
+echo.
 echo --- [5/8] download icons ---
 node --use-system-ca download-icons.js
 if errorlevel 1 node download-icons.js

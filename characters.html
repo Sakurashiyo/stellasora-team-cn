@@ -25,11 +25,168 @@
   <link rel="preload" href="assets/fonts/MiSansLatin-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <!-- 深色模式：尽早应用偏好，避免刷新时闪白 -->
   <script>try{if(localStorage.getItem("ss_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+  <script>(function(){try{var m=sessionStorage.getItem("ss_vt_module");if(m){var r=JSON.parse(m);if(r&&r.t&&Date.now()-r.t<8000){document.documentElement.classList.add("vt-arriving");setTimeout(function(){document.documentElement.classList.remove("vt-arriving");},4000);}}}catch(e){}})();</script>
 </head>
 <body data-page="characters">
   <noscript><h1>星塔旅人配队一览</h1><p>星塔旅人旅人图鉴：按元素、职业、星级筛选全部旅人，查看旅人潜能与流派。</p></noscript>
-  <div id="navbar"></div>
+  <div id="navbar"><header class="navbar"><div class="navbar-inner"><a class="brand" href="index.html"><img loading="lazy" decoding="async" class="brand-logo" src="assets/img/logo.ico" alt="" width="26" height="26">星塔旅人配队一览</a><nav class="nav-links"><a class="nav-link" href="index.html">首页</a><a class="nav-link active" href="characters.html">旅人</a><a class="nav-link" href="patterns.html">秘纹</a><a class="nav-link" href="teams.html">配队</a></nav><span class="nav-right"><button type="button" id="themeToggle" class="theme-toggle" title="切换深色模式" aria-label="切换深色模式"><span class="ci ci-sun"></span><span class="ci ci-moon"></span></button><span id="adminSlot" class="admin-slot"></span></span></div></header></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     <!--prerender-start--><div id="prerender">
+    <a class="char-card" href="character.html?id=snowish-nazuna">
+      <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_16602_XL.webp" alt="小禾（圣夜）" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
+      <div class="char-card-body">
+        <div class="char-card-name">小禾（圣夜）</div>
+        <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"><span class="badge role-vanguard">先锋</span></div>
+      </div>
+    </a>
+  
     <a class="char-card" href="character.html?id=firstlight-noya">
       <div class="char-card-media"><img class="char-portrait" src="assets/img/hd/head/head_16202_XL.webp" alt="尘沙（源初）" loading="lazy" decoding="async"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></div>
       <div class="char-card-body">
@@ -373,109 +530,13 @@
         <div class="char-card-meta"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"><span class="badge role-vanguard">先锋</span></div>
       </div>
     </a>
-  <div class="filter-row"><span class="filter-label">属性</span><div class="filter-chips"><button type="button" class="chip active" data-key="element" data-value="all">全部</button><button type="button" class="chip el-water" data-key="element" data-value="water"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"></button><button type="button" class="chip el-fire" data-key="element" data-value="fire"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"></button><button type="button" class="chip el-wind" data-key="element" data-value="wind"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"></button><button type="button" class="chip el-earth" data-key="element" data-value="earth"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"></button><button type="button" class="chip el-light" data-key="element" data-value="light"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"></button><button type="button" class="chip el-dark" data-key="element" data-value="dark"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"></button></div></div><div class="filter-row"><span class="filter-label">职业</span><div class="filter-chips"><button type="button" class="chip active" data-key="role" data-value="all">全部</button><button type="button" class="chip role-vanguard" data-key="role" data-value="vanguard">先锋</button><button type="button" class="chip role-balanced" data-key="role" data-value="balanced">均衡</button><button type="button" class="chip role-support" data-key="role" data-value="support">辅助</button></div></div><div class="filter-row"><span class="filter-label">星级</span><div class="filter-chips"><button type="button" class="chip active" data-key="rarity" data-value="all">全部</button><button type="button" class="chip" data-key="rarity" data-value="5"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></button><button type="button" class="chip" data-key="rarity" data-value="4"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></button></div></div><div class="filter-row"><span class="filter-label">加强</span><div class="filter-chips"><button type="button" class="chip active" data-key="strengthened" data-value="all">全部</button><button type="button" class="chip" data-key="strengthened" data-value="yes">已加强</button><button type="button" class="chip" data-key="strengthened" data-value="no">未加强</button></div></div></div><script>(function(){var e=document.getElementById("prerender");if(e)e.style.display="none";})();</script><!--prerender-end-->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <main class="container">
+  <div class="filter-row"><span class="filter-label">属性</span><div class="filter-chips"><button type="button" class="chip active" data-key="element" data-value="all">全部</button><button type="button" class="chip el-water" data-key="element" data-value="water"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-water.png" alt="水"></button><button type="button" class="chip el-fire" data-key="element" data-value="fire"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-fire.png" alt="火"></button><button type="button" class="chip el-wind" data-key="element" data-value="wind"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-wind.png" alt="风"></button><button type="button" class="chip el-earth" data-key="element" data-value="earth"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-earth.png" alt="土"></button><button type="button" class="chip el-light" data-key="element" data-value="light"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-light.png" alt="光"></button><button type="button" class="chip el-dark" data-key="element" data-value="dark"><img loading="lazy" decoding="async" class="el-icon" src="assets/img/ui/el-dark.png" alt="暗"></button></div></div><div class="filter-row"><span class="filter-label">职业</span><div class="filter-chips"><button type="button" class="chip active" data-key="role" data-value="all">全部</button><button type="button" class="chip role-vanguard" data-key="role" data-value="vanguard">先锋</button><button type="button" class="chip role-balanced" data-key="role" data-value="balanced">均衡</button><button type="button" class="chip role-support" data-key="role" data-value="support">辅助</button></div></div><div class="filter-row"><span class="filter-label">星级</span><div class="filter-chips"><button type="button" class="chip active" data-key="rarity" data-value="all">全部</button><button type="button" class="chip" data-key="rarity" data-value="5"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-5.png" alt="5星"></button><button type="button" class="chip" data-key="rarity" data-value="4"><img loading="lazy" decoding="async" class="star-img" src="assets/img/ui/star-4.png" alt="4星"></button></div></div><div class="filter-row"><span class="filter-label">加强</span><div class="filter-chips"><button type="button" class="chip active" data-key="strengthened" data-value="all">全部</button><button type="button" class="chip" data-key="strengthened" data-value="yes">已加强</button><button type="button" class="chip" data-key="strengthened" data-value="no">未加强</button></div></div></div><script>(function(){var e=document.getElementById("prerender");if(e)e.style.display="none";})();</script><!--prerender-end--><main class="container">
     <div class="page-head">
       <h1 class="page-title">旅人图鉴</h1>
       <p class="page-sub">共 <span id="count">0</span> 名旅人</p>
     </div>
-    <div class="filter-bar" id="filters" data-analytics="characters-filters"></div>
-    <div class="grid" id="grid" data-analytics="characters-grid"></div>
+    <div class="filter-bar" id="filters" data-analytics="characters-filters"><div class="sk-filters"></div></div>
+    <div class="grid" id="grid" data-analytics="characters-grid"><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div><div class="sk-card"><div class="sk-media"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div></div>
     <div class="empty" id="empty" hidden><div class="empty-icon"><span class="ci ci-search"></span></div><div class="empty-text">没有符合条件的角色</div></div>
   </main>
 

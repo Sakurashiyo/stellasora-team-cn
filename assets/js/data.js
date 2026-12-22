@@ -54,7 +54,8 @@ const DATA = {
   charBuilds: { builds: {} }, // 技能加点：旅人 → 流派 → 普攻/主控/援护/绝招
   emblems: { attrs: [] },     // 纹章（Emblem）属性表（中文名 + 数值阶梯）
   charEmblems: { emblems: {} }, // 旅人的纹章推荐：旅人 → 70/80/90 段 → 词条
-  updates: { entries: [] }   // 更新日志
+  updates: { entries: [] },  // 更新日志
+  dpsData: { chars: {} }    // 伤害计算补充数据（技能冷却、基础暴击等，来自原始 ss-data）
 };
 
 // 数据文件表：每个文件 40~530 KB，按页面按需加载（首屏能省一大半）
@@ -72,7 +73,8 @@ const DATA_FILES = {
   charBuilds:      'assets/data/char-builds.json',
   emblems:         'assets/data/emblems.json',
   charEmblems:     'assets/data/char-emblems.json',
-  updates:         'assets/data/updates.json'
+  updates:         'assets/data/updates.json',
+  dpsData:         'assets/data/dps-data.json'
 };
 
 // 每个页面真正需要的数据（rest = 基础数据，所有页面都要）
@@ -85,7 +87,7 @@ const PAGE_DATA = {
   patterns:   ['patterns'],
   pattern:    ['patterns', 'discSkills'],
   teams:      ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // 卡片要用（复制/搜索预设码需要配置）
-  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills'],
+  team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills', 'charStats', 'charBuilds', 'emblems', 'charEmblems', 'dpsData', 'discSkills'],
   updates:    ['updates', 'charMeta'],                         // 更新日志页
   stats:      ['characters', 'patterns', 'presetTeams']        // 统计页（名称回显用）
 };
@@ -126,6 +128,7 @@ async function loadData() {
     else if (key === 'emblems') DATA.emblems = json || { attrs: [] };
     else if (key === 'charEmblems') DATA.charEmblems = json || { emblems: {} };
     else if (key === 'updates') DATA.updates = json || { entries: [] };
+    else if (key === 'dpsData') DATA.dpsData = json || { chars: {} };
     else if (key === 'charSkills' || key === 'charStats' || key === 'potentialLevels' || key === 'discSkills' || key === 'dict') DATA[key] = json;
     else DATA[key] = json[key];
   }

@@ -5,6 +5,7 @@
       "name": "花玲单c",
       "presetCode": "AAAAnQAAAJEAAACOzDAbADAwBhsAAGxA2Aww",
       "description": "这个潜能较为难抓，758的布局跟877抓法差的太远，刷档很吃运气\n魔魔王如果没有乙叶可用薇洛或雾语代替（小禾不行，小禾是技伤通辅）\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "绝招流",
@@ -79,6 +80,7 @@
       "name": "春科玫瑰流",
       "presetCode": "AAAAnAAAAJ8AAAB0MYDDMYbNgBtgAKGAAGAA",
       "description": "上限更高但需要手操\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1165163986794053657?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1165163986794053657?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "技伤流",
@@ -153,6 +155,7 @@
       "name": "春科枯萎流",
       "presetCode": "AAAAnAAAAJ8AAAB0MYDDMYYwBttgAKGAAGAA",
       "description": "相对于玫瑰流上限没那么高，但auto体验更佳，boss不动更容易吃到多次伤害判定\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1165163986794053657?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1165163986794053657?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "技伤流",
@@ -227,6 +230,7 @@
       "name": "风影埃利诺普攻流",
       "presetCode": "AAAAjwAAAIkAAAB7zHADDAAwBsNsAKAGwAwA",
       "description": "旧风队的上位，强度还行能说得过去（s11联合讨伐本人已打了20万，00风影00埃利诺），但不如风队技伤（薇洛风队）\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1245655071251759122?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1245655071251759122?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "风",
         "style": "普攻流",
@@ -301,6 +305,7 @@
       "date": "2026/10/21",
       "presetCode": "AAAAogAAAJYAAABrzbADbYbAAAAMAMwAAAwA",
       "description": "算是攻略组的尘沙火垂技伤的变种，所以我这里还是要放下网页链接：https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0\n其他不变，就让菈露纯加技伤\n\n紧急补充：尘沙有巨大毒点，防御为0！！！需要缇莉娅的加防才能保证生存\n菈露不放技能与大招，会抢印记",
+      "sourceUrl": "https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0",
       "tags": {
         "element": "光",
         "style": "技伤流",
@@ -373,6 +378,7 @@
       "name": "艾蕾技伤流（依旧T0）",
       "presetCode": "AAAAiwAAAIIAAACgzbADAAbNgAAMADAGweYG",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0\n没有伴生秘纹可以把活动秘纹放在主位，辅位放任意高破活动5星秘纹\n艾蕾的强度比千都世高了20%-30%，而且技伤流有非常长的无敌时间，手感也好，拳拳到肉，00即可用；但如果没石头了（有千都世）就别抽了，等一周年吧\n队伍能成型还是别玩印记流，技伤流的伤害比印记流高",
+      "sourceUrl": "https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "水",
         "style": "技伤流",
@@ -448,6 +454,7 @@
       "name": "艾蕾印记流（！？强强？！）",
       "presetCode": "AAAAiwAAAKAAAAB/MAbDYDDNjgAABqxADA2Y",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0\n！？强强？！\n这里是我与攻略组的Q&A：\nQ：你好攻略组大大，打扰一下，请问无多娜艾蕾印记队不用缇莉娅而用特丽莎吗；还有就是为什么要点艾蕾的拼刃横扫潜能，这会直接让艾蕾触发不了印记暴击\nA：\n1.印记队锁三水\n2.会减少艾蕾100暴击率，但是印记流是暴击乘区换加成",
+      "sourceUrl": "https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "水",
         "style": "印记流",
@@ -525,6 +532,7 @@
       "name": "千都世印记",
       "presetCode": "AAAAkAAAAKAAAABrkDDHbADNhsAABsGGDGAD",
       "description": "无多娜可选，强度只能排到T1\n参考了星塔攻略组的预设。网站链接：https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "水",
         "style": "印记流",
@@ -602,6 +610,7 @@
       "name": "千都世多娜双c",
       "presetCode": "AAAAkAAAAKAAAACCMAbHYAAwBsBsBs2AIGwA",
       "description": "纯纯的版本T0，跨属也不在话下，buff比命长，打boss前记得先用千都世主控技叠buff\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0\n对此小改了一下，不清楚攻略组的流波幻舞为啥要点到6，有多的点镜水归潮会更好",
+      "sourceUrl": "https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "水",
         "style": "技伤流",
@@ -678,6 +687,7 @@
       "name": "苍兰单c（需要高练纹章）",
       "presetCode": "AAAAfwAAAH0AAACgUYADEbBtgMBhgDAAwwwG",
       "description": "这个队伍对苍兰的纹章要求极度苛刻，不仅要30暴击，还要双彩穿，高充能，冰蚀漩涡+3；特丽莎和薇洛还需要高充能，由于苍兰的冰蚀漩涡惨遭改动，已经没有了早期的优势（爆伤叠不满），培养的好了那就是T0，培养的不好就只是T2水准\n参考了星塔攻略组的预设。网站链接：https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "水",
         "style": "普攻流",
@@ -829,6 +839,7 @@
       "name": "多娜单c",
       "presetCode": "AAAAfwAAAIIAAACgUYADEbDNgCBsADAAw2wG",
       "description": "双辅助玩法，对充能效率的要求较高，强度还是很不错的\n参考了星塔攻略组的预设。网站链接：https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1227477781824143396?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "水",
         "style": "技伤流",
@@ -904,6 +915,7 @@
       "name": "早期千都世普攻流",
       "presetCode": "AAAAkAAAAH8AAAB9zbADDACsQBRsAMwAAAwA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1191852896363216897?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0\n现在都玩技伤流了（毕竟加强了，薇洛也来了）",
+      "sourceUrl": "https://www.bilibili.com/opus/1191852896363216897?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "水",
         "style": "普攻流",
@@ -1126,6 +1138,7 @@
       "name": "猫眼绝招流",
       "presetCode": "AAAAcgAAAJ4AAAB+MAADDbbCABgMBmwwGGAA",
       "description": "猫眼的次选玩法，强度没那么高，可做过渡使用\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1219678516310704128?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1219678516310704128?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "火",
         "style": "绝招流",
@@ -1347,6 +1360,7 @@
       "name": "菈露（圣夜）技能流",
       "presetCode": "AAAAfgAAAJ4AAACNwYbDEADNgAMMAMwAA2wA",
       "description": "现版本查无此队，仅供有需求的人使用\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1149602779092746245?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1149602779092746245?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -1420,6 +1434,7 @@
       "name": "花原早期风队（！？区区？！）",
       "presetCode": "AAAAdwAAAIUAAAB7MDAYYA4wANtsAKDGwAwA",
       "description": "难以评价（花原宝宝不是区QAQ）（花园宝宝就是区！！！）真的难绷\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1144370426586071048?spm_id_from=333.1369.0.0\n大改了一下，这队真的尴尬的要命，唯一优势就是这队能打心危擂台（花原宝宝只有触发器作用，只不过触发的最频繁罢了，伤害全是夏花打的）\n加强后怎么还是区区，得等新的风辅",
+      "sourceUrl": "https://www.bilibili.com/opus/1144370426586071048?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "风",
         "style": "技伤流",
@@ -1642,6 +1657,7 @@
       "name": "早期格芮主控对单",
       "presetCode": "AAAAlQAAAJwAAAB0zbYDAADBgBgMBqGAAGAA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1140154903300145157?spm_id_from=333.1369.0.0\n对此小改了一下，个人感觉这强度也不会太弱（至少比花原夏花风队强点）给了T2",
+      "sourceUrl": "https://www.bilibili.com/opus/1140154903300145157?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "技伤流",
@@ -1783,6 +1799,7 @@
       "name": "早期格芮主控对群",
       "presetCode": "AAAAlQAAAJwAAAB0MAbHbADBgBgMBqGAAGAA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1140154903300145157?spm_id_from=333.1369.0.0\n对此小改了一下",
+      "sourceUrl": "https://www.bilibili.com/opus/1140154903300145157?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "技伤流",
@@ -1855,6 +1872,7 @@
       "name": "初代土印记",
       "presetCode": "AAAAnAAAAGsAAACVMYEbPAbBgABgBmAAGwYA",
       "description": "最初的土印记，从开服就很强，现在只要有环境，boss不多动就还能打\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1165164205862551561?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1165164205862551561?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "印记流",
@@ -1929,6 +1947,7 @@
       "date": "2026/10/21",
       "presetCode": "AAAAogAAAHMAAABrzbADbYbBgAwMAGwAAAwA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0\n话说尘沙要抓10个潜能我是没绷住的，这里需要用到新的技巧，技巧由攻略组提供，主控潜能6级都满级的话会卡出新的潜能达到9个甚至10个主控潜能\n72潜能及毕业，尘沙自拐还是太强了（内心os：不对，攻击类辅助的尘沙吃不到，这是完全的生命模板，那就能说清楚了）\n\n紧急补充：尘沙有巨大毒点，防御为0！！！需要缇莉娅的加防才能保证生存，火垂可点一个绝光庇护",
+      "sourceUrl": "https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0",
       "tags": {
         "element": "光",
         "style": "技伤流",
@@ -2002,6 +2021,7 @@
       "name": "早期希娅对单",
       "presetCode": "AAAAmwAAAIQAAABrzbAbAgAwA8BsAMw2DGAA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1128831299354624035?spm_id_from=333.1369.0.0\n早期很强，现在平平无奇（有光环境还是能打的，其实跟火垂光队强度差不了多少）",
+      "sourceUrl": "https://www.bilibili.com/opus/1128831299354624035?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "光",
         "style": "普攻流",
@@ -2077,6 +2097,7 @@
       "name": "早期希娅对群",
       "presetCode": "AAAAmwAAAIQAAABrMAbbYgAwA8BsAMw2DGAA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1128831299354624035?spm_id_from=333.1369.0.0\n这个队只适合打心危擂台，给到T2",
+      "sourceUrl": "https://www.bilibili.com/opus/1128831299354624035?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "光",
         "style": "技伤流",
@@ -2224,6 +2245,7 @@
       "name": "花玲普攻流",
       "presetCode": "AAAAnQAAAJEAAACOMAbDYAAwBhtgAGxA2Aww",
       "description": "强度略次于单c花玲，这个队是比较别扭的（乙叶并不能很好的适配花玲）\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "普攻流",
@@ -2298,6 +2320,7 @@
       "name": "翡冷翠仆从流",
       "presetCode": "AAAAbgAAAIcAAACOMAbYYADNsMAAAG2GAAwA",
       "description": "！？区区？！什么时候能看到仆从流的天\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1157353812130791430?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1157353812130791430?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "仆从流",
@@ -2370,6 +2393,7 @@
       "name": "翡冷翠绝招乙叶",
       "presetCode": "AAAAbgAAAJEAAACOzYAYAAbNsBgAAG2AwAww",
       "description": "绝招乙叶其实是要比技伤那套玩法伤害高的（主要伤害是乙叶在打）\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "绝招流",
@@ -2443,6 +2467,7 @@
       "name": "翡冷翠乙叶双技伤",
       "presetCode": "AAAAbgAAAJEAAACOzNgYAAYwBhsAAG2AwAww",
       "description": "打不会动的boss强度有T1.5。其余状况均为T2强度（花玲实装之后翡冷翠真成路边了，但还能打心危擂台还行）\n参考了星塔攻略组的预设。网页链接：https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "技伤流",
@@ -2517,6 +2542,7 @@
       "name": "乙叶单c技伤流",
       "presetCode": "AAAAhwAAAJEAAACOzAAAAAAwBtgNgG2GwAwA",
       "description": "这个队难抓（极度不满足877抓法，雾语潜能多了是正常的，还有雾语不用拉技能，刷纹章）\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0\n老配队了，希望能帮助能用得上的人",
+      "sourceUrl": "https://www.bilibili.com/opus/1191877205925298194?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "技伤流",
@@ -2659,6 +2685,7 @@
       "name": "希娅火垂光队",
       "presetCode": "AAAAmwAAAGsAAABzzbADAgDMMABgBjAGwwwA",
       "description": "战未来，战未来，战未来！\n现强度跟早期光队其实差不了多少，火垂的潜能和伴生秘纹都不很契合当今版本光队\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1202236817361862657?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1202236817361862657?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "光",
         "style": "普攻流",
@@ -2732,6 +2759,7 @@
       "name": "艾蕾技伤流低配版",
       "presetCode": "AAAAiwAAAKAAAAB/zbADAAYwBsBgBqxADA2Y",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0\nT0.5到T1之间吧，本人向上取了\n千都世：我仍是世一水C",
+      "sourceUrl": "https://www.bilibili.com/opus/1253464131360522249?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "水",
         "style": "技伤流",
@@ -2880,6 +2908,7 @@
       "name": "薇洛主控双风技伤",
       "presetCode": "AAAAoAAAAIkAAACFMAbDYEjMMANmADAA22wA",
       "description": "1.15版本最强风队，没薇洛的可以换小禾，虽说是标注群体环境（主要确实适合打心危擂台和灾变防线），但如果面对大体型boss，也可用于单体（例如s11联合讨伐的螃蟹），9月28日的s7终焉绝响貌似可以用上\n可惜这个队没办法触发风系印记，可能是个毒点\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1245655071251759122?spm_id_from=333.1369.0.0\n对此小改了一下",
+      "sourceUrl": "https://www.bilibili.com/opus/1245655071251759122?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "风",
         "style": "技伤流",
@@ -2956,6 +2985,7 @@
       "name": "斯帕克拉主控技伤",
       "presetCode": "AAAAjAAAAJwAAACfzbAbAADBgBgNhpGAAGAw",
       "description": "无科洛妮丝可换小骑士（缇莉娅），潜能选加攻击力的就行（这不是印记流）\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1209308579811557377?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1209308579811557377?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "技伤流",
@@ -3030,6 +3060,7 @@
       "date": "2026/10/21",
       "presetCode": "AAAAogAAAJsAAABrzbADbYbAAAAMAMwAAAwA",
       "description": "算是攻略组的尘沙火垂技伤的变种，所以我这里还是要放下网页链接：https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0\n其他不变，就让希娅纯加爆伤\n\n紧急补充：尘沙有巨大毒点，防御为0！！！需要缇莉娅的加防才能保证生存\n希娅不放技能与大招，会抢印记\n",
+      "sourceUrl": "https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0",
       "tags": {
         "element": "光",
         "style": "技伤流",
@@ -3102,6 +3133,7 @@
       "date": "2026/10/21",
       "presetCode": "AAAAogAAAHUAAABrzbADbYZgAAAMAGwAAAwA",
       "description": "算是攻略组的尘沙火垂技伤的变种，所以我这里还是要放下网页链接：https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0\n璟麟当小暴击拐就行，考虑这次大更新活动秘纹免费了，就正常填就行了\n强度更倾向于T1.5，不过我相信尘沙的自拐能力\n\n紧急补充：尘沙有巨大毒点，防御为0！！！需要缇莉娅的加防才能保证生存\n再补充，这个队不如尘沙菈露技伤，故更改为T2；没招了才用这个",
+      "sourceUrl": "https://www.bilibili.com/opus/1261247765294350354?spm_id_from=333.1365.0.0",
       "tags": {
         "element": "光",
         "style": "技伤流",
@@ -3174,6 +3206,7 @@
       "name": "花玲绝招双c",
       "presetCode": "AAAAnQAAAJEAAACOzbADADDNgBkAAG2AwAww",
       "description": "辅位秘纹带3个加绝招伤害的，其中最好有一个是甜言蜜果，不然档会有点难刷\n强度快赶上火队猫眼技伤流了，排到T0.5\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1237894273647509508?spm_id_from=333.1387.0.0&spm_id_from=333.1369.0.0",
       "tags": {
         "element": "暗",
         "style": "绝招流",
@@ -3399,6 +3432,7 @@
       "date": "2026/11/14",
       "presetCode": "AAAAnAAAAKEAAACMwYEDbAbMAACMAMGwGAAA",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0\n伤害略低于格芮四代土印记，但是没有了画地为牢的问题\n今天是2026年11月14日，不建议各位魔王大人在石头不足的情况下去抽优叶，40天后就是圣诞限定了",
+      "sourceUrl": "https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "土",
         "style": "印记流",
@@ -3472,6 +3506,7 @@
       "date": "2026/11/14",
       "presetCode": "AAAAjAAAAKEAAACczbAYAAAwBsBsAMGAGA2G",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0\n此配队让优叶的伤害占比是较于春科提升了一大截的，易伤拐力多了11.6%，攻击拐力少了40%，两个拐力影响的最终伤害不会差太多（易伤乘区较少，攻击乘区太多易稀释）；但优叶比春科更能打伤害\n今天是2026年11月14日，不建议各位魔王大人在石头不足的情况下去抽优叶，40天后就是圣诞限定了",
+      "sourceUrl": "https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "土",
         "style": "混伤流",
@@ -3609,6 +3644,7 @@
       "name": "斯帕克拉土印记（第三代）",
       "presetCode": "AAAAnAAAAIwAAACfwYEDbAbBsBgAAJGAAGww",
       "description": "比格芮更好的印记流（auto体验更佳），没新春科洛妮丝的换小骑士（缇莉娅，抓有关于印记增伤的潜能）\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1209308579811557377?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1209308579811557377?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "印记流",
@@ -3682,6 +3718,7 @@
       "name": "二代土印记（小禾格芮春科）",
       "presetCode": "AAAAnAAAAJ8AAACVMYEbPAaRgABsMGAAGwYA",
       "description": "土印记的强度很高，能快赶上花铃的双c暗队\n秘纹很难选（抓住传说很关键，稀有的地易伤秘纹），主位没合适的秘纹可以拿迷途的朝圣者，如果还没有那就拿数值高的吧\n参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1165164205862551561?spm_id_from=333.1369.0.0",
+      "sourceUrl": "https://www.bilibili.com/opus/1165164205862551561?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "土",
         "style": "印记流",
@@ -3757,6 +3794,7 @@
       "date": "2026/11/14",
       "presetCode": "AAAAnAAAAJUAAAChwYEDbAZgADsMAMwAAIwA",
       "description": "参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0\n优叶相较春科提升不大，厉害的是优叶的伴生秘纹，给的数值很强力\n此配队还是有画地为牢的劣势，但伤害在现版本确实是最高的\n但今天是2026年11月14日，不建议各位魔王大人在石头不足的情况下去抽优叶，40天后就是圣诞限定了\n若是新手更建议使用缇莉娅来过渡；若有尘沙（源初）绑定缇莉娅且石头在未来的40天能达到240抽，可以考虑一只优叶本体",
+      "sourceUrl": "https://www.bilibili.com/opus/1270166213360615432?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "土",
         "style": "印记流",
@@ -3905,6 +3943,7 @@
       "date": "2026/12/05",
       "presetCode": "AAAAcgAAAHkAAAB+MAbDbADNsAMAAMwGGAGB",
       "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0\n最省石头还想玩猫眼的玩法，与一代猫眼相比伤害其实没高多少（20%左右）\n也可以看看站主自研的配队",
+      "sourceUrl": "https://www.bilibili.com/opus/1277941321787506696?spm_id_from=333.1387.0.0",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -4423,6 +4462,7 @@
       "name": "高暴击猫眼技伤流",
       "presetCode": "AAAAcgAAAJ4AAAB+MAbBbAbCABgMBsw2ADGA",
       "description": "此配队要求猫眼纹章刷出来30的暴击率，暴击率足够高紫槿的印象强化可不点，转成客串回加攻击；若猫眼暴击率较低，可讲完美接戏点到3，印象强化点到6，将明日·薪火改为往日·余烬；但这样就会掉到T0.5梯队\n参考了星塔攻略组的预设，网站链接：https://www.bilibili.com/opus/1219678516310704128?spm_id_from=333.1369.0.0\n对此小改了一下，让buff增益最大化",
+      "sourceUrl": "https://www.bilibili.com/opus/1219678516310704128?spm_id_from=333.1369.0.0",
       "tags": {
         "element": "火",
         "style": "技伤流",
@@ -4492,6 +4532,162 @@
       "isRecommended": false,
       "updatedAt": 1797254910725,
       "date": "2026/09/25"
+    },
+    {
+      "id": "t_mxz1xr5wjue6",
+      "name": "小禾圣夜技伤（强强）",
+      "date": "2026/12/23",
+      "presetCode": "AAAApgAAAIkAAAB7zbAjAAbDiAMMAKGGwAwA",
+      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0\n放个技能，技能冷却海油2秒放绝招就可以auto了",
+      "tags": {
+        "element": "风",
+        "style": "技伤流",
+        "power": "力大转飞，跨属执法",
+        "scene": [
+          "单体环境",
+          "群体环境"
+        ]
+      },
+      "chars": [
+        "snowish-nazuna",
+        "ailinuo",
+        "xingzi"
+      ],
+      "mainPatterns": [
+        "p115",
+        "p026",
+        "p015"
+      ],
+      "mainBackup": [
+        "p014",
+        "p045",
+        "p035",
+        null,
+        null
+      ],
+      "subPatterns": [
+        "p071",
+        "p043",
+        "p059"
+      ],
+      "subBackup": [
+        "p007",
+        "p116",
+        "p047",
+        "p112",
+        "p013"
+      ],
+      "pots": [
+        {
+          "铃声交响": 1,
+          "循铃使者": 1,
+          "飞往天空的心愿": 6,
+          "小鬼当家": 6,
+          "雪愿拍档": 6,
+          "铃音满满": 1,
+          "雪风中的鼓舞": 6,
+          "雪夜庆典": 6
+        },
+        {
+          "连锁引爆": 1,
+          "震源扩张": 1,
+          "力场牵引": 1,
+          "动力增压": 6,
+          "破阵重击": 1,
+          "歼灭余响": 6,
+          "战力增幅": 6
+        },
+        {
+          "坚风壁垒": 1,
+          "禁行逆风": 1,
+          "风门障壁": 6,
+          "流速紊乱": 6,
+          "风蚀坏劫": 6,
+          "森林公主的赐福": 6
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1797965574616,
+      "sourceUrl": "https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0"
+    },
+    {
+      "id": "t_mxz2sm6vb8ew",
+      "name": "小禾圣夜绝招",
+      "date": "2026/12/23",
+      "presetCode": "AAAApgAAAIkAAAB7MMbYgAbCIAcMAGGEIIwA",
+      "description": "参考了星塔攻略组的预设，网页链接：https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0\n主控技命中5下即可auto",
+      "tags": {
+        "element": "风",
+        "style": "绝招流",
+        "power": "环境优解，对策使用",
+        "scene": [
+          "单体环境",
+          "群体环境"
+        ]
+      },
+      "chars": [
+        "snowish-nazuna",
+        "ailinuo",
+        "xingzi"
+      ],
+      "mainPatterns": [
+        "p115",
+        "p116",
+        "p014"
+      ],
+      "mainBackup": [
+        "p112",
+        "p045",
+        "p035",
+        null,
+        null
+      ],
+      "subPatterns": [
+        "p015",
+        "p043",
+        "p007"
+      ],
+      "subBackup": [
+        "p059",
+        "p026",
+        "p047",
+        "p071",
+        "p013"
+      ],
+      "pots": [
+        {
+          "甜心锁定": 1,
+          "甜蜜统御": 1,
+          "小鬼当家": 3,
+          "甜蜜反射": 6,
+          "铃音满满": 6,
+          "摇铃助威": 6,
+          "雪风中的鼓舞": 1,
+          "雪夜庆典": 6
+        },
+        {
+          "连锁引爆": 1,
+          "震源扩张": 1,
+          "力场牵引": 1,
+          "破阵重击": 4,
+          "风灵谐振": 1,
+          "歼灭余响": 6,
+          "战力增幅": 6
+        },
+        {
+          "暖风加护": 1,
+          "禁行逆风": 1,
+          "风门障壁": 6,
+          "流速紊乱": 4,
+          "风蚀坏劫": 1,
+          "助推激流": 1,
+          "森林公主的赐福": 6
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1797966627940,
+      "sourceUrl": "https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-22T19:10:27.946Z"
 }
