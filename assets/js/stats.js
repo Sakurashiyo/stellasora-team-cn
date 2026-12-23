@@ -250,15 +250,8 @@ async function statsLoad() {
     totals = { pv: pv, clk: clk, page: local.page || {}, items: local.items || {} };
   }
 
-  // 查一下还有多少旧数据没导入（只读，不修改）
-  let pending = null;
-  if (key) {
-    try {
-      const pr = await fetch('/api/migrate?dry=1&key=' + encodeURIComponent(key), { method: 'POST' });
-      const pj = await pr.json();
-      if (pj && pj.ok) pending = pj;
-    } catch (e) {}
-  }
+  // 旧数据待导入检查放到首屏渲染之后再异步做（KV 的 list 操作较慢，不再阻塞统计页显示）
+  const pending = null;
 
   const todayStr = (remote && remote.today) ? remote.today : (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
   STATS_STATE.data = { remote: remote, remoteErr: remoteErr, series: series, totals: totals, todayStr: todayStr, pending: pending };
@@ -301,7 +294,7 @@ function statsPaint() {
         const p = st.pending;
         if (!p || (p.eventKeys === 0 && p.dayKeys === 0)) return '';
         return ' · <b class="stats-pending">还有 ' + p.pending + ' 条旧记录待导入，点「导入历史数据」（不会删除数据）</b>';
-      })() + '</p>',
+      })() + '<span id="statsPending"></span></p>',
     '<div class="stats-cards">',
     '<div class="stat-card"><span>今日访问</span><b>' + todayRow.pv + '</b></div>',
     '<div class="stat-card"><span>今日点击</span><b>' + todayRow.clk + '</b></div>',
@@ -364,4 +357,19 @@ function statsPaint() {
     try { localStorage.setItem(STATS_RANGE_LS, STATS_STATE.range); } catch (e) {}
     statsPaint();
   }));
+  statsCheckPending();
+}
+
+// 首屏渲染后再异步查旧数据（不阻塞页面）
+async function statsCheckPending() {
+  const key = statsKey(); if (!key) return;
+  try {
+    const pr = await fetch('/api/migrate?dry=1&key=' + encodeURIComponent(key), { method: 'POST' });
+    const pj = await pr.json();
+    const el = document.getElementById('statsPending');
+    if (pj && pj.ok && pj.eventKeys === 0 && pj.dayKeys === 0) { if (el) el.innerHTML = ''; return; }
+    if (pj && pj.ok && pj.pending > 0 && el) {
+      el.innerHTML = ' · <b class="stats-pending">还有 ' + pj.pending + ' 条旧记录待导入，点「导入历史数据」（不会删除数据）</b>';
+    }
+  } catch (e) {}
 }
