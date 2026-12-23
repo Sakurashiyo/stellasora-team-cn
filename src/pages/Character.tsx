@@ -5,13 +5,13 @@ import { t, tx } from '../lib/i18n'
 import { ELEMENTS, ROLES, isCore, potMax, translateTerm } from '../lib/game'
 import { EMB_LEVELS, describeEmblem, emblemConfigs } from '../lib/emblem'
 import type { Character as Char, DataFiles, Potential, Skill } from '../lib/types'
-import { PotIcon } from '../components/Potential'
+import { PotIcon, PotentialEffect, PotentialPreview } from '../components/Potential'
 import { RichText } from '../components/RichText'
+import { SKILL_ORDER, SkillIcon } from '../components/SkillIcon'
 import { BackLink, Empty, ElIcon, Section, Slider, Stars, Status, cx } from '../components/ui'
 import { NotFound } from './NotFound'
 
 const BUILD_SKILLS = [['normal', '普攻'], ['main', '主控技'], ['support', '援护技'], ['ult', '绝招']] as const
-const SKILL_ORDER = ['normalAtk', 'skill', 'supportSkill', 'ultimate']
 const at = <T,>(list: T[] | undefined, lv: number) => list?.[Math.max(0, Math.min(lv - 1, list.length - 1))]
 
 export function Character() {
@@ -31,8 +31,8 @@ type Data = Pick<DataFiles, 'char-meta' | 'character-skills' | 'character-stats'
 function Detail({ char, data }: { char: Char; data: Data }) {
   const stats = data['character-stats'][char.id] ?? []
   const [level, setLevel] = useState(1)
+  const [preview, setPreview] = useState<{ pot: Potential; bonus: number }>()
   const row = at(stats, level)
-  const skills = SKILL_ORDER.map(k => data['character-skills'][char.id]?.[k]).filter((s): s is Skill => !!s)
   const builds = data['char-builds'].builds?.[char.id] ?? []
   const emblems = emblemConfigs(data['char-emblems'].emblems?.[char.id])
   const term = (v: unknown) => translateTerm(v, data.dict)
@@ -68,7 +68,7 @@ function Detail({ char, data }: { char: Char; data: Data }) {
         ) : <Empty>{t('暂无数据')}</Empty>}
       </Section>
 
-      <Skills char={char} skills={skills} term={term} />
+      <Skills char={char} skills={data['character-skills'][char.id]} term={term} />
 
       {builds.length > 0 && (
         <Section title={t('技能加点')}>
@@ -95,45 +95,71 @@ function Detail({ char, data }: { char: Char; data: Data }) {
 
       {emblems.length > 0 && (
         <Section title={t('纹章')}>
-          <div className="grid gap-2 lg:grid-cols-2">
+          <div className="grid gap-3 lg:grid-cols-2">
             {emblems.map((c, i) => (
-              <div key={i} className="rounded border border-line bg-panel">
-                <div className="border-b border-line px-3 py-1.5"><b>{t(c.name) || `#${i + 1}`}</b>{c.desc && <span className="ml-2 text-xs text-dim">{c.desc}</span>}</div>
+              <div key={i} className="flex min-w-0 flex-col overflow-hidden rounded border border-line bg-panel">
+                <h3 className="border-b border-line px-3 py-2 font-bold last:border-0">{t(c.name) || `#${i + 1}`}</h3>
                 {EMB_LEVELS.filter(l => c.levels[l].length).map(l => (
-                  <div key={l} className="flex gap-3 px-3 py-1.5">
-                    <span className="w-9 shrink-0 text-xs leading-5 text-dim">{l.replace('lv', 'Lv')}</span>
-                    <div className="flex flex-wrap gap-1">
+                  <div key={l} className="grid gap-1 px-2 py-2 sm:grid-cols-[2rem_1fr] sm:gap-2 sm:px-3">
+                    <span className="text-xs font-semibold text-dim sm:leading-7">{l.replace('lv', 'Lv')}</span>
+                    <div className="grid min-w-0 gap-1">
                       {c.levels[l].map((e, j) => {
                         const d = describeEmblem(e, data.emblems.attrs ?? [], char)
-                        return d && <span key={j} className={cx('rounded-xs border-l-2 bg-sunk/60 px-1.5 text-xs leading-5', d.tone || 'border-line')}>{d.name} <b className="tabular-nums">{d.value}</b></span>
+                        if (!d) return null
+                        const target = d.preview
+                        return (
+                          <div key={j} className="emblem-row text-left" data-tone={d.tone}>
+                            <span className="emblem-label">{d.label}</span>
+                            <span className="min-w-0 py-1 wrap-anywhere">
+                              {target ? (
+                                <button type="button" aria-haspopup="dialog" onClick={() => setPreview(target)}
+                                  className="max-w-full text-left text-[#547be2] underline underline-offset-2 dark:text-[#98baff]">
+                                  {d.potential}
+                                </button>
+                              ) : d.potential}
+                              {d.potential && ' '}{d.name}
+                            </span>
+                            <span className="pr-3 tabular-nums">{d.value}</span>
+                          </div>
+                        )
                       })}
                     </div>
                   </div>
                 ))}
+                {c.desc && (
+                  <div className="flex flex-1 items-center border-t border-line bg-sunk/40 px-3 py-2">
+                    <p className="flex gap-2 text-[13px] leading-relaxed wrap-anywhere whitespace-pre-line text-dim before:mt-2 before:size-1.5 before:shrink-0 before:rotate-45 before:bg-brand">
+                      {tx(c.desc)}
+                    </p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </Section>
       )}
 
+      {preview && <PotentialPreview {...preview} params={data['potential-levels'][char.id]?.[preview.pot.potId]?.params} term={term} onClose={() => setPreview(undefined)} />}
       <Potentials char={char} levels={data['potential-levels'][char.id] ?? {}} term={term} />
     </>
   )
 }
 
-function Skills({ char, skills, term }: { char: Char; skills: Skill[]; term: (v: unknown) => string }) {
-  const max = Math.max(1, ...skills.flatMap(s => (s.params ?? []).map(p => p.length)))
+function Skills({ char, skills, term }: { char: Char; skills: Record<string, Skill>; term: (v: unknown) => string }) {
+  const kinds = SKILL_ORDER.filter(k => skills?.[k])
+  const max = Math.max(1, ...kinds.flatMap(k => (skills[k].params ?? []).map(p => p.length)))
   const [lv, setLv] = useState(1)
   return (
     <Section title={t('技能')}>
-      {!skills.length ? <Empty>{t('暂无数据')}</Empty> : <Slider label={t('技能等级')} value={lv} max={max} onChange={setLv} />}
+      {!kinds.length ? <Empty>{t('暂无数据')}</Empty> : <Slider label={t('技能等级')} value={lv} max={max} onChange={setLv} />}
       <div className="divide-y divide-line rounded border border-line bg-panel empty:hidden">
-        {skills.map(s => (
-          <div key={s.name} className="flex gap-3 p-3">
-            {s.icon && <img src={`/assets/img/hd/charskill/${s.icon}.webp`} alt="" loading="lazy" className="size-11 shrink-0 rounded-sm p-1" style={{ background: ELEMENTS[char.element]?.color }} />}
+        {kinds.map(kind => {
+          const s = skills[kind]
+          return <div key={kind} className="flex gap-3 p-3">
+            {s.icon && <SkillIcon kind={kind} icon={s.icon} element={char.element} level={lv} />}
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-xs text-dim">{t(s.label)}</span><b>{t(s.name)}</b>
+                <span className="text-xs text-dim">{t(s.label)}</span><b className="sm:text-base">{t(s.name)}</b>
                 {s.cd && <span className="text-xs text-dim">CD {s.cd}</span>}
               </div>
               <p className="mt-1 leading-relaxed whitespace-pre-line">
@@ -141,7 +167,7 @@ function Skills({ char, skills, term }: { char: Char; skills: Skill[]; term: (v:
               </p>
             </div>
           </div>
-        ))}
+        })}
       </div>
     </Section>
   )
@@ -160,22 +186,19 @@ function Potentials({ char, levels, term }: { char: Char; levels: Record<string,
   const card = (p: Potential) => {
     const params = levels[p.potId]?.params
     const cur = lv[p.potId] ?? 1
-    const pick = (list?: string[]) => { const v = at(list, cur); return v == null ? undefined : term(v) }
-    // 「1%/2%/3%」序列依次对应数值型参数
-    const numeric = (params ?? []).filter(a => a.length > 1 && /^[0-9.]+%?$/.test(a[0]))
     return (
-      <div key={p.potId} className="flex gap-3 rounded border border-line bg-panel p-3">
-        <PotIcon pot={p} className="size-16 self-start rounded-lg" />
+      <div key={p.potId} className="flex gap-3 rounded border border-line bg-panel p-3 sm:p-4">
+        <PotIcon pot={p} className="size-16 self-start rounded-lg sm:size-20 lg:size-24" />
         <div className="min-w-0 flex-1">
-          <b>{t(p.name)}</b>
+          <b className="sm:text-base">{t(p.name)}</b>
           {params && (
             <div className="my-1 flex items-center gap-2 text-xs">
-              <input type="range" min={1} max={potMax(p)} value={cur} aria-label={t('等级')} onChange={e => setLv({ ...lv, [p.potId]: Number(e.target.value) })} className="w-32" />
+              <input type="range" min={1} max={potMax(p)} value={cur} aria-label={t('等级')} onChange={e => setLv({ ...lv, [p.potId]: Number(e.target.value) })} className="w-32 min-w-0" />
               <span className="tabular-nums">Lv <b>{cur}</b><span className="text-dim">/{potMax(p)}</span></span>
             </div>
           )}
           <p className="leading-relaxed whitespace-pre-line">
-            <RichText text={tx(p.desc)} value={n => pick(params?.[n - 1])} series={i => pick(numeric[i])} />
+            <PotentialEffect pot={p} params={params} term={term} level={cur} />
           </p>
         </div>
       </div>

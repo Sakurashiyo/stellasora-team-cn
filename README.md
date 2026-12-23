@@ -12,6 +12,7 @@
 cd web
 npm install
 npm run dev       # 开发服务器
+npm test          # 共享数据检查、DPS 回归与总览一致性
 npm run build     # 类型检查 + 打包到 web/dist
 npm run preview   # 预览打包结果
 ```
@@ -48,6 +49,7 @@ web/
 | `/characters`、`/character?id=` | 旅人图鉴与详情（数值、技能、潜能、加点、纹章） |
 | `/patterns`、`/pattern?id=` | 秘纹图鉴与详情（主效果、协奏效果） |
 | `/teams`、`/team?id=` | 配队列表与详情（预设码、潜能、秘纹、DPS 估算） |
+| `/dps-report` | 按默认配队对比 DPS，支持搜索、筛选和跳转详情 |
 | `/updates` | 更新日志 |
 
 旧版的 `xxx.html?…` 链接会跳转到对应的新路径。
@@ -55,8 +57,9 @@ web/
 ## 开发须知
 
 - **多语言**：代码和数据里一律用中文作为键。界面词条在 `src/lib/messages.json`，格式为 `"中文": ["English", "日本語"]`；游戏名词和描述在 `assets/i18n/<语言>.json`。漏掉词条时页面显示中文。
-- **DPS 估算**：`src/lib/dps.ts` 移植自 `assets/js/dps.js`。旧版还在用的话，改公式要两边一起改。本机调整过的参数存在 `localStorage` 的 `ss_dps_v1`，与旧版通用。
-- **技能加点缺省**：`char-builds.json` 里没有匹配队伍流派的加点时，DPS 按技能 1 级计算。
+- **DPS 估算**：`src/lib/dps-engine.mjs` 自上游 `65d4c50` 提取计算逻辑，供 React、回归检查和总览生成脚本共用。根目录旧版 `assets/js/dps.js` 保持独立。公式及数据重建步骤见 [计算说明](../tools/DPS_CALCULATION.md)。
+- **默认快照**：配队或公式变动后，在 `web` 下运行 `node ../tools/build-dps-report.js`，再运行 `npm test` 和 `npm run build`。详情页按需加载完整计算器，读取本机 `ss_dps_v1`，不会改变总览排名。
+- **技能加点缺省**：按流派、站位、首套推荐依次匹配，仍无推荐的技能按 1 级计算。
 - **管理员登录**：用 `assets/data/auth.json` 里的 PBKDF2 哈希在浏览器里校验。该文件是公开可下载的，这个登录不能当作安全边界。
 
 ## 部署（尚未在线上验证）

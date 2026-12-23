@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { languageReady } from './i18n'
-import type { DataFiles } from './types'
+import { DAMAGE_TYPES, type DataFiles } from './types'
 
 type Key = keyof DataFiles
 type OptionalKey = 'char-meta' | 'char-builds' | 'emblems' | 'char-emblems' | 'updates'
@@ -8,6 +8,20 @@ const cache = new Map<Key, Promise<unknown>>()
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function validData(key: Key, data: unknown) {
+  if (!isRecord(data)) return false
+  if (key === 'dps-data') return isRecord(data.chars) && isRecord(data.patterns)
+  if (key === 'note-effects') return isRecord(data.patterns)
+  if (['dps-scope', 'talent-scope', 'hit-schedule', 'pot-extra'].includes(key)) return isRecord(data.chars)
+  if (key === 'team-dps-summary') {
+    return isRecord(data.teams) && Object.values(data.teams).every(row =>
+      isRecord(row) && [row.dps, row.dmg60, row.dmg180, row.calibration].every(n => typeof n === 'number' && n > 0 && Number.isFinite(n))
+      && Array.isArray(row.members) && row.members.every(m => m && typeof m.id === 'string'
+        && Number.isFinite(m.dps) && Number.isFinite(m.share) && DAMAGE_TYPES.includes(m.type)))
+  }
+  return true
 }
 
 function load(key: Key) {
@@ -19,7 +33,7 @@ function load(key: Key) {
         return r.json()
       })
       .then(data => {
-        if (!isRecord(data) || (key === 'dps-data' && (!isRecord(data.chars) || !isRecord(data.patterns)))) {
+        if (!validData(key, data)) {
           throw new Error(`${key}.json: invalid data`)
         }
         return data

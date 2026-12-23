@@ -1,5 +1,161 @@
 {
  "messages": {
+  "基础攻击力": [
+   "Base ATK",
+   "基礎攻撃力"
+  ],
+  "{element}元素技能伤害": [
+   "{element} Skill DMG",
+   "{element}属性スキルダメージ"
+  ],
+  "综合参考 DPS": [
+   "Adjusted DPS",
+   "総合参考 DPS"
+  ],
+  "倍率推算 DPS": [
+   "Model DPS",
+   "倍率推算 DPS"
+  ],
+  "社区校准": [
+   "Community factor",
+   "コミュニティ補正"
+  ],
+  "调整仅保存在本机": [
+   "Changes saved locally",
+   "変更はこの端末にのみ保存"
+  ],
+  "默认配队参数": [
+   "Default team settings",
+   "編成の初期設定"
+  ],
+  "调整参数与查看伤害明细": [
+   "Adjust settings and view breakdown",
+   "設定とダメージ内訳を開く"
+  ],
+  "DPS 总览": [
+   "DPS overview",
+   "DPS 一覧"
+  ],
+  "社区校准是对部分队伍的近似修正，仅供比较，实际伤害以游戏为准。": [
+   "Community factors approximate missing effects for some teams. Use these estimates for comparison only.",
+   "一部の編成にはコミュニティ評価による概算補正が入ります。比較用の目安であり、実際のダメージはゲーム内でご確認ください。"
+  ],
+  "无法保存，修改仅在当前页面生效": [
+   "Unable to save. Changes apply to this page only.",
+   "保存できません。変更はこのページでのみ有効です。"
+  ],
+  "自动": [
+   "Auto",
+   "自動"
+  ],
+  "战斗条件": [
+   "Combat conditions",
+   "戦闘条件"
+  ],
+  "首领": [
+   "Boss",
+   "ボス"
+  ],
+  "无额外状态": [
+   "No extra states",
+   "追加状態なし"
+  ],
+  "满条件": [
+   "Full effects",
+   "全条件有効"
+  ],
+  "敌方属性抗性": [
+   "Enemy elemental RES",
+   "敵の属性耐性"
+  ],
+  "敌方生命 %": [
+   "Enemy HP %",
+   "敵の HP %"
+  ],
+  "我方生命 %": [
+   "Team HP %",
+   "味方の HP %"
+  ],
+  "敌人类型": [
+   "Enemy type",
+   "敵の種類"
+  ],
+  "普通": [
+   "Normal",
+   "通常"
+  ],
+  "精英": [
+   "Elite",
+   "エリート"
+  ],
+  "我方护盾": [
+   "Team shield",
+   "味方のシールド"
+  ],
+  "有": [
+   "Yes",
+   "あり"
+  ],
+  "破韧 ×1.5": [
+   "Break ×1.5",
+   "ブレイク ×1.5"
+  ],
+  "敌方护盾": [
+   "Enemy shield",
+   "敵のシールド"
+  ],
+  "计入队伍施加的状态": [
+   "Include team-applied effects",
+   "味方が付与する状態を反映"
+  ],
+  "计入自身状态": [
+   "Include self effects",
+   "自身の状態を反映"
+  ],
+  "按命中时间轴和冷却估算各类倍率，结合面板、潜能、天赋、协奏、暴击、防御与抗性计算。未模拟走位、能量和实际增益覆盖时间。": [
+   "Hit timing and cooldowns determine rates. The model includes stats, potentials, talents, harmony, crits, defense and resistance. Movement, energy and actual buff uptime are not simulated.",
+   "ヒット数とクールタイムから倍率を推算し、ステータス、素質、天賦、ハーモニー、会心、防御、耐性を反映します。移動、エネルギー、実際のバフ持続時間は考慮しません。"
+  ],
+  "前 30 秒从 25% 线性升到满输出，1 分钟和 3 分钟分别按 48.75 秒和 168.75 秒满输出估算。": [
+   "Damage ramps from 25% to 100% over 30 seconds. One and three minutes equal 48.75 and 168.75 seconds at full DPS.",
+   "最初の30秒で25%から100%まで直線的に上昇します。1分と3分のダメージは最大出力の48.75秒分と168.75秒分です。"
+  ],
+  "基础值": [
+   "Base",
+   "基礎値"
+  ],
+  "加成": [
+   "Bonus",
+   "補正"
+  ],
+  "最终值": [
+   "Final",
+   "最終値"
+  ],
+  "抗性": [
+   "RES",
+   "耐性"
+  ],
+  "伤害类型": [
+   "Type",
+   "種類"
+  ],
+  "增伤": [
+   "DMG boost",
+   "ダメージ増加"
+  ],
+  "技能强度": [
+   "Intensity",
+   "スキル強度"
+  ],
+  "全伤倍率": [
+   "DMG multiplier",
+   "総ダメージ倍率"
+  ],
+  "面板与伤害构成": [
+   "Stats and damage breakdown",
+   "ステータスとダメージ内訳"
+  ],
   "降低等级": [
    "Lower level",
    "レベルを下げる"
@@ -416,6 +572,18 @@
    "Unique",
    "固有素質"
   ],
+  "主控潜能": [
+   "Main",
+   "主力素質"
+  ],
+  "援护潜能": [
+   "Support",
+   "支援素質"
+  ],
+  "点击关闭": [
+   "Tap to close",
+   "タップして閉じる"
+  ],
   "通用潜能": [
    "General",
    "汎用素質"
@@ -464,6 +632,10 @@
    "Auto Attack",
    "通常攻撃"
   ],
+  "属性值": [
+   "Stats",
+   "ステータス"
+  ],
   "纹章": [
    "Emblems",
    "徽章"
@@ -488,13 +660,18 @@
    "← Back to Trekkers",
    "← 巡遊者図鑑に戻る"
   ],
+  "副位初始音符": ["Starting notes (Support)", "サブ時の初期音符"],
+  "解锁条件": ["Unlock requirements", "解放条件"],
+  "Lv.{n}以上": ["Lv.{n}+", "Lv.{n}以上"],
+  "上一级": ["Previous level", "レベルを下げる"],
+  "下一级": ["Next level", "レベルを上げる"],
   "主效果": [
    "Melody",
-   "メロディー"
+   "コア効果"
   ],
   "协奏效果": [
    "Harmony",
-   "ハーモニー"
+   "アシスト効果"
   ],
   "协奏等级": [
    "Harmony level",
@@ -818,19 +995,19 @@
   ],
   "主控技等级": [
    "Main Skill Level",
-   "主力スキルLv"
+   "主力スキルレベル上昇"
   ],
   "援护技等级": [
    "Support Skill Level",
-   "支援スキルLv"
+   "支援スキルレベル上昇"
   ],
   "普攻等级": [
    "Auto Attack Level",
-   "通常攻撃Lv"
+   "通常攻撃レベル上昇"
   ],
   "绝招等级": [
    "Ultimate Level",
-   "必殺技Lv"
+   "必殺技レベル上昇"
   ],
   "土系穿透": [
    "Terra PEN",

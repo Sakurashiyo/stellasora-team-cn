@@ -1,4 +1,6 @@
-import { t } from '../lib/i18n'
+import { useEffect, useRef } from 'react'
+import { t, tx } from '../lib/i18n'
+import { RichText } from './RichText'
 import { potRarity } from '../lib/game'
 import type { Potential } from '../lib/types'
 import { FitText } from './FitText'
@@ -36,6 +38,48 @@ export function PotIcon({ pot, className = 'size-16 rounded-lg' }: { pot?: Poten
       <Icon pot={pot} className="size-full p-[3%]" />
       {pot && <Mark pot={pot} className="top-[84%] w-[24%]" />}
     </span>
+  )
+}
+
+interface EffectProps {
+  pot: Potential
+  params?: string[][]
+  term: (v: unknown) => string
+}
+
+export function PotentialEffect({ pot, params, term, level }: EffectProps & { level: number }) {
+  const pick = (list?: string[]) => {
+    const value = list?.[Math.min(level, list.length) - 1]
+    return value == null ? undefined : term(value)
+  }
+  // 「1%/2%/3%」序列依次对应数值型参数
+  const numeric = (params ?? []).filter(a => a.length > 1 && /^[0-9.]+%?$/.test(a[0]))
+  return <RichText text={tx(pot.desc)} value={n => pick(params?.[n - 1])} series={i => pick(numeric[i])} />
+}
+
+export function PotentialPreview({ pot, bonus, params, term, onClose }: EffectProps & { bonus: number; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => { dialog.current?.showModal() }, [])
+  return (
+    <dialog ref={dialog} aria-label={t(pot.name)} onClose={onClose} onClick={() => dialog.current?.close()}
+      className="m-auto max-h-[98dvh] w-[min(22rem,90vw,60dvh)] overflow-y-auto overscroll-contain bg-transparent backdrop:bg-slate-900/35 backdrop:backdrop-blur-sm">
+      <div className="flex aspect-[5/7] flex-col overflow-hidden rounded-lg border-2 border-white bg-white text-center font-bold text-[#284574] shadow-[0_6px_0_#26365a66,0_12px_35px_#19274b55]">
+        <div className={cx('pot-art relative aspect-[1.42] shrink-0 overflow-hidden', `pot-${potRarity(pot)}`)}>
+          <Icon pot={pot} className="absolute top-[4%] left-[17%] aspect-square w-[66%]" />
+          <Mark pot={pot} className="top-[78%] w-[14%]" />
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain border-x-2 border-b-2 border-[#ddd9fc] bg-linear-to-b from-white to-[#f6f7ff] px-4 pb-3">
+          <h3 className="py-2 text-xl leading-tight wrap-anywhere">{t(pot.name)}</h3>
+          <div className="bg-[#dce3e8] text-lg">{t('等级')} 1<span className="text-[#5077de]">+{bonus}</span></div>
+          <div className="mt-2 flex min-h-16 flex-1 flex-col overflow-y-auto overscroll-contain">
+            <p className="my-auto text-left text-base leading-relaxed wrap-anywhere whitespace-pre-line text-[#506489] [&_b]:text-[#e86c10] [&_span]:text-[#5279d8] [&_span]:underline">
+              <PotentialEffect pot={pot} params={params} term={term} level={1 + bonus} />
+            </p>
+          </div>
+        </div>
+      </div>
+      <button type="button" className="mt-5 w-full text-lg font-bold text-white drop-shadow-md [@media(max-height:480px)]:mt-2">{t('点击关闭')}</button>
+    </dialog>
   )
 }
 

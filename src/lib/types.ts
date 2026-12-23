@@ -32,6 +32,16 @@ export type EmblemEntry = string | { id: string; tier?: number; lv?: number; pot
 export interface EmblemAttr { id: string; cn: string; group?: string; scheme?: string; values?: string[]; brackets?: string[] }
 export interface Build { name?: string; desc?: string; skills?: Record<string, number> }
 
+export const DAMAGE_TYPES = ['normal', 'skill', 'ult', 'mark', 'minion'] as const
+export type DamageType = typeof DAMAGE_TYPES[number]
+export interface DpsSummary {
+  dps: number
+  dmg60: number
+  dmg180: number
+  calibration: number
+  members: { id: string; dps: number; type: DamageType; share: number }[]
+}
+
 export interface DataFiles {
   characters: { characters: Character[] }
   patterns: { patterns: Pattern[] }
@@ -42,6 +52,12 @@ export interface DataFiles {
   'character-stats': Record<string, [number, number, number, number][]>
   'disc-skills': Record<string, { stat?: (string | number)[][]; supportNote?: Record<string, number>[]; statKeys?: string[]; dupeAtk?: number[] }>
   'dps-data': { chars?: Record<string, any>; patterns?: Record<string, any> }
+  'team-dps-summary': { teams: Record<string, DpsSummary> }
+  'dps-scope': { chars: Record<string, unknown> }
+  'talent-scope': { chars: Record<string, unknown> }
+  'hit-schedule': { chars: Record<string, unknown> }
+  'pot-extra': { chars: Record<string, unknown> }
+  'note-effects': { patterns: Record<string, unknown> }
   dict: Record<string, string>
   'char-meta': { chars?: Record<string, { strengthened?: boolean }> }
   'char-builds': { builds?: Record<string, Build[]> }

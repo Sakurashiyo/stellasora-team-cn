@@ -24,6 +24,7 @@ const router = createBrowserRouter([
       { path: '/patterns', element: <Patterns /> },
       { path: '/pattern', element: <Pattern /> },
       { path: '/teams', element: <Teams /> },
+      { path: '/dps-report', element: <Teams report /> },
       { path: '/team', element: <Team /> },
       { path: '/updates', element: <Updates /> },
       {

@@ -40,13 +40,7 @@ export function emblemConfigs(raw: any): EmblemConfig[] {
   return [...byName.values()]
 }
 
-const TONES = {
-  green: 'border-[#4a9a5c] text-[#2f7a42] dark:text-[#7fcf92]',
-  blue: 'border-[#4a86c8] text-[#2b6aae] dark:text-[#86bdf0]',
-  gold: 'border-[#b8901c] text-[#8a6a00] dark:text-[#e3c25a]',
-  pink: 'border-[#b4559c] text-[#97387f] dark:text-[#e396cf]',
-}
-const SCHEMES: Record<string, (keyof typeof TONES)[]> = {
+const SCHEMES: Record<string, string[]> = {
   'g-b-gold-pink': ['green', 'blue', 'gold', 'pink'],
   'green-blue-gold': ['green', 'blue', 'gold'],
   'gold-pink-pink': ['gold', 'pink', 'pink'],
@@ -60,11 +54,16 @@ export function describeEmblem(entry: EmblemEntry, attrs: EmblemAttr[], char: Ch
   const name = el && a.id === 'elemental-pen' ? `${el}系穿透` : el && a.id === 'elemental-dmg' ? `${el}系伤害` : a.cn
   if (a.id === 'potential') {
     const tone = SCHEMES['gold-pink-pink'][(e.lv ?? 0) - 1]
-    return { name: t(name) + (e.pot ? ` · ${t(e.pot)}` : ''), value: `+${e.lv || '?'}`, tone: tone ? TONES[tone] : '' }
+    const pot = char.potentials.find(p => p.name === e.pot)
+    const label = pot?.flow === '通用' ? '通用潜能' : pot?.flow === '前排特有' ? '主控潜能' : pot?.flow === '后排特有' ? '援护潜能' : '潜能'
+    const preview = pot && e.lv ? { pot, bonus: e.lv } : undefined
+    return { label: t(label), preview, potential: t(e.pot), name: t(e.pot ? '等级' : name), value: `+${e.lv || '?'}`, tone }
   }
   const values = a.values ?? []
   const tier = Number(e.tier) >= 1 ? Number(e.tier) : 0
   const scheme = a.scheme || (values.length >= 4 ? 'g-b-gold-pink' : a.group === '特殊' ? 'gold-pink-pink' : 'green-blue-gold')
   const tone = tier ? (SCHEMES[scheme] ?? SCHEMES['g-b-gold-pink'])[tier - 1] : undefined
-  return { name: t(name), value: values[tier - 1] ?? values.at(-1) ?? '', tone: tone ? TONES[tone] : '' }
+  const skill = ['main-skill', 'support-skill', 'auto-attack', 'ultimate'].includes(a.id)
+  const value = values[tier - 1] ?? values.at(-1) ?? ''
+  return { label: t(skill ? '技能等级' : '属性值'), name: t(name), value: skill && value ? `+${value}` : value, tone }
 }
