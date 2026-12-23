@@ -28,7 +28,14 @@ web/
 ├── public/_headers      Cloudflare Pages 缓存与安全策略
 ├── src/
 │   ├── pages/           各页面
-│   ├── components/      卡片、页头、DPS 面板等组件
+│   ├── components/
+│   │   ├── ui/          通用控件、富文本与文字缩放
+│   │   ├── layout/      站点布局、页头控件与管理员登录
+│   │   ├── home/        首页横幅
+│   │   ├── character/   旅人卡片网格、技能与潜能
+│   │   ├── pattern/     秘纹卡片、阶数与属性
+│   │   ├── team/        配队卡片与网格
+│   │   └── dps/         DPS 面板、计算器、明细与报告
 │   ├── lib/             数据读取、多语言、预设码、DPS 计算、登录、埋点
 │   ├── assets/          潜能卡底图与星星（SVG）
 │   └── index.css        主题颜色与全局样式
@@ -37,7 +44,7 @@ web/
 
 ## 数据
 
-数据、图片、字体和游戏名词翻译都在仓库根目录的 `assets/`，`web/` 里没有副本。开发时直接读取，打包时复制到 `dist/assets/`。
+数据、图片、字体和游戏名词翻译都在仓库根目录的 `assets/`。开发时直接读取，打包时复制到 `dist/assets/`。Vite 在开发和打包时将英文、日文词典拆为 `<语言>.names.json` 和 `<语言>.texts.json`。名称随页面加载，长描述在首次进入旅人或秘纹详情时加载。新增使用 `tx()` 的页面时，给 `useData` 的第三个参数传入 `'texts'`。
 
 更新数据仍用原来的脚本（`tools/UPDATE-DATA.bat` 等）。线上的数据需要重新构建部署后才会更新。
 

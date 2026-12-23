@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { useData } from '../lib/data'
-import { f, t } from '../lib/i18n'
-import { DPS_FILES, SKILL_KEYS, calculatorFor, emblemsOf, initialState, saveState, type DpsData, type DpsState } from '../lib/dps'
-import type { Team } from '../lib/types'
+import { useData } from '../../lib/data'
+import { f, t } from '../../lib/i18n'
+import { DPS_FILES, SKILL_KEYS, calculatorFor, emblemsOf, initialState, saveState, type DpsData, type DpsState } from '../../lib/dps'
+import type { Team } from '../../lib/types'
 import { DpsTotals } from './DpsPanel'
 import { DpsBreakdown } from './DpsBreakdown'
-import { Status } from './ui'
+import { Status } from '../ui'
 
 const SKILL_LABEL = { normal: '普攻', main: '主控', support: '援护', ult: '绝招' }
 const field = 'h-8 w-full min-w-0 rounded-sm border border-line bg-panel px-2 text-[13px] focus:border-ink focus:outline-none'

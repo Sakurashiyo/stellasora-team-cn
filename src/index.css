@@ -3,10 +3,6 @@
 
 @font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'NotoSansJPSite'; src: url('/assets/fonts/NotoSansJP-subset.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }

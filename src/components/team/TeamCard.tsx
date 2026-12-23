@@ -1,34 +1,41 @@
+import { memo, useMemo } from 'react'
 import { Link } from 'react-router'
-import { t } from '../lib/i18n'
-import { elementKeyOf, normPower, potTotal, presetOf, scenesOf } from '../lib/game'
-import type { Character, Pattern, PotentialCfg, Team } from '../lib/types'
-import { CopyButton, ElIcon, cx } from './ui'
+import { t } from '../../lib/i18n'
+import { elementKeyOf, normPower, potTotal, scenesOf } from '../../lib/game'
+import type { Character, Pattern, Team } from '../../lib/types'
+import { CopyButton, ElIcon, cx } from '../ui'
 
-interface Props { team: Team; chars: Character[]; patterns: Pattern[]; cfg?: PotentialCfg }
+interface TeamEntry { team: Team; code: string }
 
-export function TeamGrid({ teams, ...rest }: { teams: Team[] } & Omit<Props, 'team'>) {
+export function TeamGrid({ teams, chars, patterns }: { teams: TeamEntry[]; chars: Character[]; patterns: Pattern[] }) {
+  const byId = useMemo(() => ({
+    chars: new Map(chars.map(c => [c.id, c])),
+    patterns: new Map(patterns.map(p => [p.id, p])),
+  }), [chars, patterns])
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
-      {teams.map(team => <TeamCard key={team.id} team={team} {...rest} />)}
+      {teams.map(({ team, code }) => <TeamCard key={team.id} team={team} code={code} byId={byId} />)}
     </ul>
   )
 }
 
 const tagCls = 'rounded-sm bg-sunk px-1.5 py-0.5 text-[11px] text-dim'
 
-function TeamCard({ team, chars, patterns, cfg }: Props) {
+const TeamCard = memo(function TeamCard({ team, code, byId }: TeamEntry & {
+  byId: { chars: Map<string, Character>; patterns: Map<string, Pattern> }
+}) {
   const to = `/team?id=${team.id}`
   const tags = team.tags ?? {}
   const el = elementKeyOf(tags.element)
   const power = normPower(tags.power)
   const scenes = scenesOf(team)
-  const picked = [0, 1, 2].map(i => chars.find(x => x.id === team.chars?.[i]))
+  const picked = [0, 1, 2].map(i => byId.chars.get(team.chars?.[i] ?? ''))
   const discs = (label: string, ids: (string | null)[] | undefined, border: string, chip: string) => (
     <div>
       <div className={cx('mb-1 rounded-sm text-center text-[11px] leading-5 font-semibold', chip)}>{label}</div>
       <div className="grid grid-cols-3 gap-1">
         {[0, 1, 2].map(i => {
-          const p = patterns.find(x => x.id === ids?.[i])
+          const p = byId.patterns.get(ids?.[i] ?? '')
           return (
             <span key={i} className={cx('block aspect-square overflow-hidden rounded border-2 bg-sunk', border)}>
               {p?.portrait && <img src={'/' + p.portrait} alt={t(p.name)} title={t(p.name)} loading="lazy" className="size-full object-cover" />}
@@ -67,9 +74,9 @@ function TeamCard({ team, chars, patterns, cfg }: Props) {
         </div>
       </Link>
       <div className="grid grid-cols-2 gap-2 px-3 pb-3">
-        <Link to={to} className="flex h-8 items-center justify-center rounded-md border border-line text-xs hover:border-brand hover:text-accent">{t('查看')}</Link>
-        <CopyButton text={presetOf(team, chars, cfg)} className="h-8 rounded-md !border-brand !bg-brand font-semibold text-white hover:brightness-110 disabled:!border-line disabled:!bg-sunk disabled:!text-dim" />
+        <Link to={to} className="flex h-9 items-center justify-center rounded-md border border-line text-[13px] hover:bg-sunk">{t('查看')}</Link>
+        <CopyButton text={code} />
       </div>
     </li>
   )
-}
+})

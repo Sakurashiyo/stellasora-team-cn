@@ -1,4 +1,4 @@
-import { cx } from './ui'
+import { cx } from '.'
 
 /**
  * 单行显示，放不下就缩小字号（纯 CSS：按容器宽度和字数推算）。

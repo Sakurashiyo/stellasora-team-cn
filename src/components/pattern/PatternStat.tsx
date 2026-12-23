@@ -1,6 +1,6 @@
-import { elementLabel, translateTerm } from '../lib/game'
-import { f, t } from '../lib/i18n'
-import type { ElementKey } from '../lib/types'
+import { elementLabel, translateTerm } from '../../lib/game'
+import { f, t } from '../../lib/i18n'
+import type { ElementKey } from '../../lib/types'
 
 const elements: Record<string, ElementKey> = {
   Ignis: 'fire', Ventus: 'wind', Terra: 'earth', Aqua: 'water', Lux: 'light', Umbra: 'dark',

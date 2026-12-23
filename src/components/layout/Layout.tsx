@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
-import { t } from '../lib/i18n'
-import { trackView } from '../lib/analytics'
+import { t } from '../../lib/i18n'
+import { trackView } from '../../lib/analytics'
 import { AdminLogin } from './AdminLogin'
 import { HeaderControls } from './HeaderControls'
-import { cx } from './ui'
+import { cx } from '../ui'
 
 const NAV = [['/', '首页'], ['/characters', '旅人'], ['/patterns', '秘纹'], ['/teams', '配队'], ['/updates', '更新日志']]
 

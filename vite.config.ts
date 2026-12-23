@@ -6,7 +6,20 @@ import path from 'node:path'
 
 // 数据、图片、字体仍放在仓库根目录的 assets/（更新脚本写的就是那里），这里只做映射，不复制第二份
 const ROOT = path.resolve(import.meta.dirname, '..')
-const SHARED = ['data', 'img', 'fonts', 'i18n']
+const SHARED = ['data', 'img', 'fonts']
+const I18N = path.join(ROOT, 'assets/i18n')
+
+// 保持旧站词典不变，开发和生产使用相同的分片。
+function translations(lang: string) {
+  const source = JSON.parse(fs.readFileSync(path.join(I18N, `${lang}.json`), 'utf8'))
+  return (['names', 'texts'] as const).map(part => {
+    const entries = source[part]
+    if (!entries || typeof entries !== 'object' || Array.isArray(entries) || !Object.values(entries).every(v => typeof v === 'string')) {
+      throw new Error(`翻译数据无效：${lang}.${part}`)
+    }
+    return { fileName: `assets/i18n/${lang}.${part}.json`, source: JSON.stringify(entries) }
+  })
+}
 const PRIVATE = /(^|[\\/])(_backup|_original)([\\/]|$)/
 const MIME: Record<string, string> = {
   '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -19,12 +32,24 @@ function sharedAssets(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = decodeURIComponent((req.url || '').split('?')[0])
+        const match = /^\/assets\/i18n\/(en|ja)\.(names|texts)\.json$/.exec(url)
+        if (match) {
+          const part = translations(match[1]).find(item => '/' + item.fileName === url)!
+          res.setHeader('Content-Type', MIME['.json'])
+          res.end(part.source)
+          return
+        }
         const file = path.join(ROOT, url)
         const ok = SHARED.some(d => file.startsWith(path.join(ROOT, 'assets', d) + path.sep))
         if (!ok || PRIVATE.test(file) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next()
         res.setHeader('Content-Type', MIME[path.extname(file)] || 'application/octet-stream')
         fs.createReadStream(file).pipe(res)
       })
+    },
+    generateBundle() {
+      for (const lang of ['en', 'ja']) {
+        for (const file of translations(lang)) this.emitFile({ type: 'asset', ...file })
+      }
     },
     closeBundle() {
       for (const d of SHARED) {

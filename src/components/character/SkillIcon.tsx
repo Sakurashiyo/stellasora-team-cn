@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import { lang } from '../lib/i18n'
-import type { ElementKey } from '../lib/types'
+import { lang } from '../../lib/i18n'
+import type { ElementKey } from '../../lib/types'
 
 export const SKILL_ORDER = ['normalAtk', 'skill', 'supportSkill', 'ultimate'] as const
 type SkillKind = typeof SKILL_ORDER[number]

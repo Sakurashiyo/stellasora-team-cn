@@ -4,9 +4,9 @@ import { useData } from '../lib/data'
 import { f, t, tx } from '../lib/i18n'
 import { NOTES, elementLabel, noteKey, translateTerm } from '../lib/game'
 import type { DataFiles, ElementKey, Harmony, Pattern as P } from '../lib/types'
-import { RichText } from '../components/RichText'
-import { PatternStat } from '../components/PatternStat'
-import { DiscTier } from '../components/DiscTier'
+import { RichText } from '../components/ui/RichText'
+import { PatternStat } from '../components/pattern/PatternStat'
+import { DiscTier } from '../components/pattern/DiscTier'
 import { BackLink, Empty, ElIcon, Slider, Stars, Status } from '../components/ui'
 import { NotFound } from './NotFound'
 
@@ -17,7 +17,7 @@ const effectColors: Record<ElementKey | 'none', string> = {
 
 export function Pattern() {
   const id = useSearchParams()[0].get('id')
-  const { data, error } = useData(['patterns', 'disc-skills', 'dict'])
+  const { data, error } = useData(['patterns', 'disc-skills', 'dict'], [], 'texts')
   if (!data) return <Status error={error} />
   const p = data.patterns.patterns.find(x => x.id === id)
   if (!p) return <NotFound />

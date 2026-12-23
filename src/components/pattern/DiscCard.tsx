@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
-import { t } from '../lib/i18n'
-import type { Pattern } from '../lib/types'
-import { FitText } from './FitText'
-import { ElIcon, Stars, cx } from './ui'
+import { t } from '../../lib/i18n'
+import type { Pattern } from '../../lib/types'
+import { FitText } from '../ui/FitText'
+import { ElIcon, Stars, cx } from '../ui'
 
 // 边框颜色按星级：5 星紫青、4 星金、3 星蓝
 const FRAME: Record<number, string> = {

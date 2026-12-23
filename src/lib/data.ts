@@ -55,7 +55,7 @@ function loadOptional(key: OptionalKey) {
   })
 }
 
-export function useData<K extends Key, O extends OptionalKey = never>(required: readonly K[], optional: readonly O[] = []) {
+export function useData<K extends Key, O extends OptionalKey = never>(required: readonly K[], optional: readonly O[] = [], translations: 'names' | 'texts' = 'names') {
   const [state, setState] = useState<{ data: Pick<DataFiles, K | O> | null; error: string }>({ data: null, error: '' })
   const [attempt, setAttempt] = useState(0)
   const sig = `${required.join()}|${optional.join()}`
@@ -63,12 +63,12 @@ export function useData<K extends Key, O extends OptionalKey = never>(required: 
     let alive = true
     const keys = [...required, ...optional]
     const requests = [...required.map(load), ...optional.map(loadOptional)]
-    Promise.all([languageReady, Promise.all(requests)]).then(
+    Promise.all([languageReady(translations === 'texts'), Promise.all(requests)]).then(
       ([, vals]) => alive && setState({ data: Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Pick<DataFiles, K | O>, error: '' }),
       err => alive && setState({ data: null, error: String(err instanceof Error ? err.message : err) }),
     )
     return () => { alive = false }
-  }, [sig, attempt])
+  }, [sig, attempt, translations])
   function retry() {
     setState({ data: null, error: '' })
     setAttempt(n => n + 1)

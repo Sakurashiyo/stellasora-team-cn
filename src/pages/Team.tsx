@@ -3,9 +3,9 @@ import { useData } from '../lib/data'
 import { t } from '../lib/i18n'
 import { ROLES, elementKeyOf, normPots, normPower, presetOf, scenesOf, teamDate } from '../lib/game'
 import type { Pattern } from '../lib/types'
-import { DiscCard } from '../components/DiscCard'
-import { PotCard } from '../components/Potential'
-import { DpsPanel } from '../components/DpsPanel'
+import { DiscCard } from '../components/pattern/DiscCard'
+import { PotCard } from '../components/character/Potential'
+import { DpsPanel } from '../components/dps/DpsPanel'
 import { BackLink, CopyButton, ElIcon, Section, Status } from '../components/ui'
 import { NotFound } from './NotFound'
 
@@ -49,10 +49,12 @@ export function Team() {
         {facts.map(([k, v]) => <div key={k} className="flex gap-1.5"><dt className="text-dim">{t(k!)}</dt><dd className="font-medium">{v}</dd></div>)}
       </dl>
 
-      <div className="mt-3 flex items-center gap-2 rounded border border-line bg-panel p-2">
-        <span className="shrink-0 text-xs text-dim">{t('预设码')}</span>
-        <input readOnly value={code} onFocus={e => e.target.select()} placeholder={t('未设置预设码')} className="min-w-0 flex-1 bg-transparent font-mono text-xs focus:outline-none" />
-        <CopyButton text={code} />
+      <div className="mt-3 flex w-fit max-w-full items-center gap-3 rounded-lg border border-line bg-panel py-2 pr-2 pl-3">
+        <div className="min-w-0">
+          <div className="text-xs font-medium text-dim">{t('预设码')}</div>
+          <code className="block max-w-[52ch] cursor-text font-mono text-[13px] leading-5 break-all select-all">{code || t('未设置预设码')}</code>
+        </div>
+        <CopyButton text={code} label="复制" />
       </div>
 
       {(team.description || team.sourceUrl) && (

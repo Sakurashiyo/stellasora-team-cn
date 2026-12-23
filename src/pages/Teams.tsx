@@ -1,15 +1,31 @@
+import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { DpsReport } from '../components/DpsReport'
+import { DpsReport } from '../components/dps/DpsReport'
 import { useData } from '../lib/data'
 import { f, t } from '../lib/i18n'
 import { ELEMENTS, ELEMENT_KEYS, POWERS, SCENES, STYLES, elementKeyOf, normPower, presetOf, scenesOf, sortTeams } from '../lib/game'
-import { TeamGrid } from '../components/TeamCard'
+import { TeamGrid } from '../components/team/TeamCard'
+import { TeamSearch } from '../components/team/TeamSearch'
 import { Empty, ElIcon, FilterBox, FilterRow, PageHead, Status } from '../components/ui'
 
 export function Teams({ report = false }: { report?: boolean }) {
   const { data, error, retry } = useData(['characters', 'patterns', 'preset-teams', 'potential-cfg'])
   const [params, setParams] = useSearchParams()
-  if (!data) return <Status error={error} onRetry={retry} />
+  const index = useMemo(() => {
+    if (!data) return null
+    const chars = data.characters.characters
+    const names = new Map(chars.map(c => [c.id, [c.name.toLowerCase(), t(c.name).toLowerCase()]]))
+    const rows = sortTeams(data['preset-teams'].teams).map(team => ({
+      team,
+      code: presetOf(team, chars, data['potential-cfg']),
+      element: elementKeyOf(team.tags?.element),
+      power: normPower(team.tags?.power),
+      scenes: scenesOf(team),
+      terms: [(team.name ?? '').toLowerCase(), ...(team.chars ?? []).flatMap(id => id ? names.get(id) ?? [] : [])],
+    }))
+    return { names, rows }
+  }, [data])
+  if (!data || !index) return <Status error={error} onRetry={retry} />
   const get = (k: string) => params.get(k) ?? ''
   const update = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params)
@@ -19,29 +35,24 @@ export function Teams({ report = false }: { report?: boolean }) {
   const set = (k: string) => (v: string) => update({ [k]: v })
 
   const chars = data.characters.characters
-  const cfg = data['potential-cfg']
   const all = data['preset-teams'].teams
   const q = get('q').trim()
   const lower = q.toLowerCase()
   const code = q.replace(/\s+/g, '')
-  const matches = sortTeams(all).filter(x => {
-    if (get('el') && elementKeyOf(x.tags?.element) !== get('el')) return false
-    if (get('style') && x.tags?.style !== get('style')) return false
-    if (get('power') && normPower(x.tags?.power) !== get('power')) return false
-    if (get('scene') && !scenesOf(x).includes(get('scene'))) return false
-    if (!q) return true
-    if (code.length >= 12 && presetOf(x, chars, cfg) === code) return true
-    const names = (x.chars ?? []).flatMap(id => {
-      const c = chars.find(c => c.id === id)
-      return c ? [c.name, t(c.name)] : []
-    })
-    return [x.name ?? '', ...names].some(s => s.toLowerCase().includes(lower))
+  const el = get('el'), style = get('style'), power = get('power'), scene = get('scene')
+  const matches = index.rows.filter(row => {
+    if (el && row.element !== el) return false
+    if (style && row.team.tags?.style !== style) return false
+    if (power && row.power !== power) return false
+    if (scene && !row.scenes.includes(scene)) return false
+    return !q || row.terms.some(s => s.includes(lower)) || (code.length >= 12 && row.code === code)
   })
 
   // 输入完整旅人名时，元素筛选自动跳过去
   const search = (v: string) => {
-    const c = chars.find(c => [c.name, t(c.name)].some(n => n.toLowerCase() === v.trim().toLowerCase()))
-    update(c && !report ? { q: v, el: c.element } : { q: v })
+    const term = v.trim().toLowerCase()
+    const c = !report && chars.find(c => index.names.get(c.id)!.includes(term))
+    update(c ? { q: v, el: c.element } : { q: v })
   }
   const filtered = ['q', 'el', 'style', 'power', 'scene'].some(get)
 
@@ -53,10 +64,8 @@ export function Teams({ report = false }: { report?: boolean }) {
             {t('配队方案')}
           </Link>
         )}
-        <div className="flex w-full items-center gap-2 sm:w-80">
-          <input type="search" list="trekkers" value={get('q')} onChange={e => search(e.target.value)} placeholder={t('搜索旅人、队伍名或预设码')}
-            className="h-8 min-w-0 flex-1 rounded-sm border border-line bg-panel px-2.5 focus:border-ink focus:outline-none" />
-          <datalist id="trekkers">{chars.map(c => <option key={c.id} value={t(c.name)} />)}</datalist>
+        <div className="flex w-full items-center gap-2 sm:w-96">
+          <TeamSearch chars={chars} value={get('q')} onChange={search} />
           {filtered && <button type="button" onClick={() => setParams({}, { replace: true })} className="text-xs whitespace-nowrap text-dim underline hover:text-ink">{t('清除筛选')}</button>}
         </div>
       </PageHead>
@@ -67,8 +76,8 @@ export function Teams({ report = false }: { report?: boolean }) {
         <FilterRow label={t('适用场合')} value={get('scene')} onChange={set('scene')} options={SCENES.map(v => ({ value: v, label: t(v) }))} />
       </FilterBox>
       {!matches.length ? <Empty>{t('没有符合条件的结果')}</Empty> : report
-        ? <DpsReport teams={matches} chars={chars} />
-        : <TeamGrid teams={matches} chars={chars} patterns={data.patterns.patterns} cfg={cfg} />}
+        ? <DpsReport teams={matches.map(row => row.team)} chars={chars} />
+        : <TeamGrid teams={matches} chars={chars} patterns={data.patterns.patterns} />}
     </>
   )
 }

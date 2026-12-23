@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
-import { useData } from '../lib/data'
-import { t } from '../lib/i18n'
-import type { Character, Team } from '../lib/types'
+import { useData } from '../../lib/data'
+import { t } from '../../lib/i18n'
+import type { Character, Team } from '../../lib/types'
 import { amount, damageLabels } from './DpsPanel'
-import { Status } from './ui'
+import { Status } from '../ui'
 
 export function DpsReport({ teams, chars }: { teams: Team[]; chars: Character[] }) {
   const { data, error, retry } = useData(['team-dps-summary'])

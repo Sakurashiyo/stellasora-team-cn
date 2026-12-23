@@ -2,11 +2,11 @@ import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useData } from '../lib/data'
 import { f, t } from '../lib/i18n'
-import { ELEMENTS, ELEMENT_KEYS, dailyPick, elementKeyOf, powerRank, teamDate } from '../lib/game'
-import { Hero } from '../components/Hero'
-import { TeamGrid } from '../components/TeamCard'
+import { ELEMENTS, ELEMENT_KEYS, dailyPick, elementKeyOf, powerRank, presetOf, teamDate } from '../lib/game'
+import { Hero } from '../components/home/Hero'
+import { TeamGrid } from '../components/team/TeamCard'
 import { ElIcon, Section, Status, cx } from '../components/ui'
-import { CharGrid } from './Characters'
+import { CharGrid } from '../components/character/CharGrid'
 
 export function Home() {
   const { data, error } = useData(['characters', 'patterns', 'preset-teams', 'potential-cfg'], ['updates', 'char-meta'])
@@ -43,7 +43,8 @@ export function Home() {
               </button>
             ))}
           </div>
-          <TeamGrid teams={current.list.slice(0, 6)} chars={chars} patterns={data.patterns.patterns} cfg={data['potential-cfg']} />
+          <TeamGrid chars={chars} patterns={data.patterns.patterns}
+            teams={current.list.slice(0, 6).map(team => ({ team, code: presetOf(team, chars, data['potential-cfg']) }))} />
         </Section>
       )}
       <Section title={t('旅人速览')} extra={<Link className="hover:text-ink" to="/characters">{f('共 {n} 名', { n: chars.length })} →</Link>}>

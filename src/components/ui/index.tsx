@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { t } from '../lib/i18n'
-import { elementLabel } from '../lib/game'
+import { t } from '../../lib/i18n'
+import { elementLabel } from '../../lib/game'
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
 
@@ -79,7 +79,7 @@ export function FilterRow({ label, options, value, onChange }: { label: string; 
 }
 export const FilterBox = ({ children }: { children: ReactNode }) => <div className="mb-4 rounded border border-line bg-panel">{children}</div>
 
-export function CopyButton({ text, label = '复制预设码', className }: { text: string; label?: string; className?: string }) {
+export function CopyButton({ text, label = '复制预设码' }: { text: string; label?: string }) {
   const [state, setState] = useState<'' | 'ok' | 'fail'>('')
   async function copy() {
     try {
@@ -98,8 +98,15 @@ export function CopyButton({ text, label = '复制预设码', className }: { tex
     setTimeout(() => setState(''), 1600)
   }
   return (
-    <button type="button" disabled={!text} onClick={copy} className={cx('h-7 shrink-0 rounded-sm border border-line bg-panel px-2.5 text-xs whitespace-nowrap hover:border-ink disabled:cursor-default disabled:text-dim disabled:hover:border-line', className)}>
-      {!text ? t('暂无预设码') : state === 'ok' ? `✓ ${t('已复制')}` : state === 'fail' ? '✕' : t(label)}
+    <button type="button" disabled={!text} onClick={copy} aria-live="polite"
+      className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-brand/35 bg-brand/10 px-2 text-[13px] font-medium text-accent enabled:hover:border-brand/55 enabled:hover:bg-brand/15 enabled:active:bg-brand/20 disabled:cursor-default disabled:border-line disabled:bg-sunk disabled:text-dim">
+      {text && !state && (
+        <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2" />
+        </svg>
+      )}
+      {!text ? t('暂无预设码') : state === 'ok' ? `✓ ${t('已复制')}` : state === 'fail' ? t('复制失败') : t(label)}
     </button>
   )
 }

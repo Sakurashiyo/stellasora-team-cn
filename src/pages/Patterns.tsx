@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router'
 import { useData } from '../lib/data'
 import { f, t } from '../lib/i18n'
 import { ELEMENTS, ELEMENT_KEYS, NOTES } from '../lib/game'
-import { DiscCard } from '../components/DiscCard'
+import { DiscCard } from '../components/pattern/DiscCard'
 import { Empty, ElIcon, FilterBox, FilterRow, PageHead, Stars, Status } from '../components/ui'
 
 export function Patterns() {

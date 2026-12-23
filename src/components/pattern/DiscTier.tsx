@@ -1,4 +1,4 @@
-import { t } from '../lib/i18n'
+import { t } from '../../lib/i18n'
 
 const finishes: Record<number, { edge: string; base: string; shine: string; hub: string; center: string; ink: string }> = {
   5: { edge: '#7947ad', base: '#956bff', shine: '#ec99fb', hub: '#e3dbdf', center: '#cdb5eb', ink: '#592080' },

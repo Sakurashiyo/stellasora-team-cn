@@ -5,9 +5,9 @@ import { t, tx } from '../lib/i18n'
 import { ELEMENTS, ROLES, isCore, potMax, translateTerm } from '../lib/game'
 import { EMB_LEVELS, describeEmblem, emblemConfigs } from '../lib/emblem'
 import type { Character as Char, DataFiles, Potential, Skill } from '../lib/types'
-import { PotIcon, PotentialEffect, PotentialPreview } from '../components/Potential'
-import { RichText } from '../components/RichText'
-import { SKILL_ORDER, SkillIcon } from '../components/SkillIcon'
+import { PotIcon, PotentialEffect, PotentialPreview } from '../components/character/Potential'
+import { RichText } from '../components/ui/RichText'
+import { SKILL_ORDER, SkillIcon } from '../components/character/SkillIcon'
 import { BackLink, Empty, ElIcon, Section, Slider, Stars, Status, cx } from '../components/ui'
 import { NotFound } from './NotFound'
 
@@ -19,6 +19,7 @@ export function Character() {
   const { data, error } = useData(
     ['characters', 'character-skills', 'character-stats', 'potential-levels', 'dict'],
     ['char-meta', 'char-builds', 'emblems', 'char-emblems'],
+    'texts',
   )
   if (!data) return <Status error={error} />
   const char = data.characters.characters.find(c => c.id === id)

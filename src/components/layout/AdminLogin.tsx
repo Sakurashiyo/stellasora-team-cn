@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { t } from '../lib/i18n'
-import { isAdmin, setAdmin, verifyPassword } from '../lib/auth'
-import { cx } from './ui'
+import { t } from '../../lib/i18n'
+import { isAdmin, setAdmin, verifyPassword } from '../../lib/auth'
+import { cx } from '../ui'
 
 const btn = 'h-8 shrink-0 rounded-sm border border-line bg-panel px-2.5 text-xs whitespace-nowrap hover:border-brand hover:text-accent'
 

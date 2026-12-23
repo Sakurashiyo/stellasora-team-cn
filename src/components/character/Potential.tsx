@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { t, tx } from '../lib/i18n'
-import { RichText } from './RichText'
-import { potRarity } from '../lib/game'
-import type { Potential } from '../lib/types'
-import { FitText } from './FitText'
-import { cx } from './ui'
+import { t, tx } from '../../lib/i18n'
+import { RichText } from '../ui/RichText'
+import { potRarity } from '../../lib/game'
+import type { Potential } from '../../lib/types'
+import { FitText } from '../ui/FitText'
+import { cx } from '../ui'
 
 // 标记的描边色
 const EDGE = { core: '#e0399f', rare: '#6a48d8', common: '#d17800' }

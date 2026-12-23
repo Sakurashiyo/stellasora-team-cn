@@ -1,9 +1,9 @@
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
-import { useData } from '../lib/data'
-import { lang, t } from '../lib/i18n'
-import type { DamageType, DpsSummary, Team } from '../lib/types'
-import { Section, Status } from './ui'
+import { useData } from '../../lib/data'
+import { lang, t } from '../../lib/i18n'
+import type { DamageType, DpsSummary, Team } from '../../lib/types'
+import { Section, Status } from '../ui'
 
 const FullCalculator = lazy(() => import('./DpsCalculator'))
 export const damageLabels: Record<DamageType, string> = { normal: '普攻', skill: '技能', ult: '绝招', mark: '印记', minion: '召唤物' }

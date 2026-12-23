@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, redirect, RouterProvider } from 'react-router'
-import { Layout } from './components/Layout'
+import { Layout } from './components/layout/Layout'
 import { startAnalytics } from './lib/analytics'
 import { t } from './lib/i18n'
 import { Character } from './pages/Character'

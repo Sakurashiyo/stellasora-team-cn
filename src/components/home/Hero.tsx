@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
-import { t } from '../lib/i18n'
-import type { Character } from '../lib/types'
-import { cx } from './ui'
+import { t } from '../../lib/i18n'
+import type { Character } from '../../lib/types'
+import { cx } from '../ui'
 
 const btn = 'flex h-9 items-center rounded-sm border px-4 text-[13px] font-semibold whitespace-nowrap'
 

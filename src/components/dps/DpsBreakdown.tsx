@@ -1,6 +1,6 @@
-import type { DpsResult, DpsRow } from '../lib/dps'
-import { DAMAGE_TYPES } from '../lib/types'
-import { t } from '../lib/i18n'
+import type { DpsResult, DpsRow } from '../../lib/dps'
+import { DAMAGE_TYPES } from '../../lib/types'
+import { t } from '../../lib/i18n'
 import { amount, damageLabels } from './DpsPanel'
 
 const colors = { normal: '#4396dd', skill: '#0ba69c', ult: '#955cdb', mark: '#e39525', minion: '#e2648c' }

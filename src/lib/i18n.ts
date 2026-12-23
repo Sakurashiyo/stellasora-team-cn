@@ -28,16 +28,30 @@ const statRe = new RegExp(Object.keys(statNames).sort((a, b) => b.length - a.len
 let names: Record<string, string> = {}
 let texts: Record<string, string> = {}
 
-async function loadLanguage() {
+async function loadLanguage(part: 'names' | 'texts') {
   if (lang === 'zh-CN') return
   try {
-    const r = await fetch(`/assets/i18n/${lang}.json`, { cache: 'no-cache' })
-    if (r.ok) ({ names = {}, texts = {} } = await r.json())
-  } catch { /* 缺对照表时游戏名词保留中文 */ }
+    const r = await fetch(`/assets/i18n/${lang}.${part}.json`, { cache: 'no-cache' })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    const entries = await r.json()
+    if (!entries || typeof entries !== 'object' || Array.isArray(entries) || !Object.values(entries).every(v => typeof v === 'string')) {
+      throw new Error('翻译词典格式错误')
+    }
+    if (part === 'names') names = entries
+    else texts = entries
+  } catch (error) {
+    if (part === 'texts') textsReady = undefined
+    console.warn('翻译加载失败，相关内容使用中文', { lang, part, error })
+  }
 }
 
-// 固定界面词条已随脚本加载，游戏名词和描述与当前页数据并行请求。
-export const languageReady = loadLanguage()
+const namesReady = loadLanguage('names')
+let textsReady: Promise<void> | undefined
+export function languageReady(withDescriptions: boolean) {
+  if (!withDescriptions || lang === 'zh-CN') return namesReady
+  textsReady ??= loadLanguage('texts')
+  return Promise.all([namesReady, textsReady])
+}
 
 /** 界面词条 / 游戏名词；不认识就原样返回 */
 export function t(source: string | undefined | null): string {

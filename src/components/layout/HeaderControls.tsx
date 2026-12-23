@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { LANGUAGES, chooseLanguage, lang, t, type Lang } from '../lib/i18n'
-import { cx } from './ui'
+import { LANGUAGES, chooseLanguage, lang, t, type Lang } from '../../lib/i18n'
+import { cx } from '../ui'
 
 const SHORT: Record<Lang, string> = { 'zh-CN': '中', en: 'EN', ja: '日' }
 const button = 'flex h-8 items-center justify-center gap-1 rounded-full text-dim transition-colors hover:bg-sunk hover:text-ink'
