@@ -108,9 +108,9 @@ async function loadData() {
   const entries = await Promise.all(
     keys.filter(k => DATA_FILES[k]).map(async (key) => {
       const baseUrl = DATA_FILES[key];
-      // 统一从线上读取：no-store + 时间戳，彻底绕开浏览器/CDN 缓存
-      const url = baseUrl + (baseUrl.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
-      const resp = await fetch(url, { cache: 'no-store' });
+      // 走浏览器 / CDN 协商缓存（ETag → 304）：命中时不用重新下载整份 JSON；数据更新后服务器 ETag 变了会自动拿到新版本
+      const url = baseUrl;
+      const resp = await fetch(url, { cache: 'no-cache' });
       if (!resp.ok) {
         if (OPTIONAL_DATA.indexOf(key) >= 0) return [key, null];
         throw new Error('加载 ' + url + ' 失败: ' + resp.status);

@@ -2034,7 +2034,7 @@ function startTeamPoll() {
   window.__teamPollTimer = setInterval(async () => {
     if (document.hidden) return;
     try {
-      const r = await fetch("assets/data/preset-teams.json?v=" + Date.now(), { cache: "no-store" });
+      const r = await fetch("assets/data/preset-teams.json", { cache: "no-cache" });   // 协商缓存：没变就是 304，不再每分钟重下整份 126KB
       if (!r.ok) return;
       const j = await r.json();
       const at = (j && j.updatedAt) || "";
