@@ -89,7 +89,7 @@ const PAGE_DATA = {
   teams:      ['characters', 'patterns', 'presetTeams', 'potentialCfg'],   // 卡片要用（复制/搜索预设码需要配置）
   team:       ['characters', 'patterns', 'presetTeams', 'potentialCfg', 'potentialLevels', 'charSkills', 'charStats', 'charBuilds', 'emblems', 'charEmblems', 'dpsData', 'discSkills'],
   updates:    ['updates', 'charMeta'],                         // 更新日志页
-  stats:      ['characters', 'patterns', 'presetTeams']        // 统计页（名称回显用）
+  stats:      ['characters', 'patterns', 'presetTeams', 'updates']   // 统计页（名称回显 + 内容数据统计用）
 };
 function dataKeysForPage() {
   const pg = (document.body && document.body.dataset && document.body.dataset.page) || 'home';

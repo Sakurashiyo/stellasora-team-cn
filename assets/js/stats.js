@@ -42,7 +42,11 @@ function statsName(cat, id) {
   try {
     if (cat === 'character') { const c = (DATA.characters || []).find(x => String(x.id) === String(id)); return c ? c.name : id; }
     if (cat === 'pattern') { const p = (DATA.patterns || []).find(x => String(x.id) === String(id)); return p ? p.name : id; }
-    if (cat === 'team') { const t = (DATA.presetTeams || []).find(x => String(x.id) === String(id)); return t ? t.name : id; }
+    if (cat === 'team') {
+      const t = (DATA.presetTeams || []).find(x => String(x.id) === String(id))
+        || ((typeof loadTeams === 'function' ? loadTeams() : []) || []).find(x => String(x.id) === String(id));
+      return t ? t.name : id;
+    }
   } catch (e) {}
   return STATS_PAGE_NAMES[id] || id;
 }
@@ -304,6 +308,29 @@ function statsPaint() {
     '<div class="stat-card"><span>累计访问</span><b>' + totals.pv + '</b></div>',
     '<div class="stat-card"><span>累计点击</span><b>' + totals.clk + '</b></div>',
     '</div>',
+    // ===== 内容数据统计（每次打开统计页时按当前数据实时计算，新增旅人/秘纹/配队/更新日志会自动计入）=====
+    (function () {
+      const chars = DATA.characters || [], pats = DATA.patterns || [];
+      const ups = (DATA.updates && Array.isArray(DATA.updates.entries)) ? DATA.updates.entries : (Array.isArray(DATA.updates) ? DATA.updates : []);
+      const localTeams = (typeof loadTeams === 'function') ? (loadTeams() || []) : [];
+      const recTeams = DATA.presetTeams || [];
+      const five = chars.filter(c => Number(c.rarity) === 5).length;
+      const four = chars.filter(c => Number(c.rarity) === 4).length;
+      const p5 = pats.filter(p => Number(p.rarity) === 5).length;
+      const p4 = pats.filter(p => Number(p.rarity) === 4).length;
+      const p3 = pats.filter(p => Number(p.rarity) === 3).length;
+      const lastUpd = ups.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+      const cards = [
+        ['旅人', chars.length, '5★ ' + five + ' · 4★ ' + four],
+        ['秘纹', pats.length, '5★ ' + p5 + ' · 4★ ' + p4 + ' · 3★ ' + p3],
+        ['配队方案', recTeams.length + localTeams.length, '推荐 ' + recTeams.length + (localTeams.length ? ' · 我的 ' + localTeams.length : '')],
+        ['更新日志', ups.length, lastUpd && lastUpd.date ? ('最近 ' + String(lastUpd.date).slice(0, 10)) : '—']
+      ];
+      return '<div class="stat-box"><h3>内容数据统计 <span class="hint" style="font-weight:400">（按当前数据实时计算，新增内容会自动显示）</span></h3>' +
+        '<div class="stats-cards" style="margin-bottom:0">' +
+        cards.map(c => '<div class="stat-card"><span>' + c[0] + '</span><b>' + c[1] + '</b><small style="display:block;color:var(--muted,#888);font-size:12px;margin-top:4px">' + c[2] + '</small></div>').join('') +
+        '</div></div>';
+    })(),
     '<div class="stat-box"><div class="stat-box-head"><h3>访问热力图</h3><div class="range-switch">' + rangeBtns + '</div></div>',
     renderHeatmap(series, rangeDef.weeks), '</div>',
     '<div class="stats-cols">',
