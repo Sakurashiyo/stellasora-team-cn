@@ -9,7 +9,7 @@ import { ElIcon, Section, Status, cx } from '../components/ui'
 import { CharGrid } from './Characters'
 
 export function Home() {
-  const { data, error } = useData(['characters', 'patterns', 'preset-teams', 'potential-cfg', 'updates', 'char-meta'])
+  const { data, error } = useData(['characters', 'patterns', 'preset-teams', 'potential-cfg'], ['updates', 'char-meta'])
   const [params, setParams] = useSearchParams()
   const daily = useMemo(() => dailyPick(data?.characters.characters ?? [], 7), [data])
   if (!data) return <Status error={error} />

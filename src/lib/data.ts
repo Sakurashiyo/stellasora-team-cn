@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { languageReady } from './i18n'
 import type { DataFiles } from './types'
 
 type Key = keyof DataFiles
-// 这些文件缺失时页面照常显示
-const OPTIONAL: Key[] = ['char-meta', 'char-builds', 'emblems', 'char-emblems', 'updates', 'dps-data']
+type OptionalKey = 'char-meta' | 'char-builds' | 'emblems' | 'char-emblems' | 'updates'
 const cache = new Map<Key, Promise<unknown>>()
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
 
 function load(key: Key) {
   let p = cache.get(key)
@@ -14,8 +18,13 @@ function load(key: Key) {
         if (!r.ok) throw new Error(`${key}.json: HTTP ${r.status}`)
         return r.json()
       })
+      .then(data => {
+        if (!isRecord(data) || (key === 'dps-data' && (!isRecord(data.chars) || !isRecord(data.patterns)))) {
+          throw new Error(`${key}.json: invalid data`)
+        }
+        return data
+      })
       .catch(err => {
-        if (OPTIONAL.includes(key)) return {}
         cache.delete(key)
         throw err
       })
@@ -24,17 +33,31 @@ function load(key: Key) {
   return p
 }
 
-/** 按页面声明需要的数据文件；全部到齐前返回 null */
-export function useData<K extends Key>(keys: readonly K[]) {
-  const [state, setState] = useState<{ data: Pick<DataFiles, K> | null; error: string }>({ data: null, error: '' })
-  const sig = keys.join()
+// 同一份加点数据在旅人页可选，在 DPS 计算中必需。降级结果不能进入共享缓存。
+function loadOptional(key: OptionalKey) {
+  return load(key).catch(error => {
+    console.warn('可选数据加载失败，暂不展示相关内容', { key, error })
+    return {}
+  })
+}
+
+export function useData<K extends Key, O extends OptionalKey = never>(required: readonly K[], optional: readonly O[] = []) {
+  const [state, setState] = useState<{ data: Pick<DataFiles, K | O> | null; error: string }>({ data: null, error: '' })
+  const [attempt, setAttempt] = useState(0)
+  const sig = `${required.join()}|${optional.join()}`
   useEffect(() => {
     let alive = true
-    Promise.all(keys.map(load)).then(
-      vals => alive && setState({ data: Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Pick<DataFiles, K>, error: '' }),
-      err => alive && setState({ data: null, error: String(err.message || err) }),
+    const keys = [...required, ...optional]
+    const requests = [...required.map(load), ...optional.map(loadOptional)]
+    Promise.all([languageReady, Promise.all(requests)]).then(
+      ([, vals]) => alive && setState({ data: Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Pick<DataFiles, K | O>, error: '' }),
+      err => alive && setState({ data: null, error: String(err instanceof Error ? err.message : err) }),
     )
     return () => { alive = false }
-  }, [sig])
-  return state
+  }, [sig, attempt])
+  function retry() {
+    setState({ data: null, error: '' })
+    setAttempt(n => n + 1)
+  }
+  return { ...state, retry }
 }

@@ -28,13 +28,16 @@ const statRe = new RegExp(Object.keys(statNames).sort((a, b) => b.length - a.len
 let names: Record<string, string> = {}
 let texts: Record<string, string> = {}
 
-export async function loadLanguage() {
+async function loadLanguage() {
   if (lang === 'zh-CN') return
   try {
     const r = await fetch(`/assets/i18n/${lang}.json`, { cache: 'no-cache' })
     if (r.ok) ({ names = {}, texts = {} } = await r.json())
   } catch { /* 缺对照表时游戏名词保留中文 */ }
 }
+
+// 固定界面词条已随脚本加载，游戏名词和描述与当前页数据并行请求。
+export const languageReady = loadLanguage()
 
 /** 界面词条 / 游戏名词；不认识就原样返回 */
 export function t(source: string | undefined | null): string {

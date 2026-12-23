@@ -10,10 +10,10 @@ const num = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDi
 const field = 'h-8 w-full min-w-0 rounded-sm border border-line bg-panel px-2 text-[13px] focus:border-ink focus:outline-none'
 
 export function DpsPanel({ team }: { team: Team }) {
-  const { data, error } = useData(['characters', 'patterns', 'character-skills', 'character-stats', 'potential-levels', 'disc-skills', 'char-builds', 'emblems', 'char-emblems', 'dps-data'])
+  const { data, error, retry } = useData(['characters', 'patterns', 'character-skills', 'character-stats', 'potential-levels', 'disc-skills', 'char-builds', 'emblems', 'char-emblems', 'dps-data'])
   return (
     <Section title={t('DPS 估算（理论推测）')} extra={t('按固定输出轴估算 · 不代表实战 · 仅保存在本机')}>
-      {data ? <Calculator data={data} patterns={data.patterns.patterns} team={team} /> : <Status error={error} />}
+      {data ? <Calculator data={data} patterns={data.patterns.patterns} team={team} /> : <Status error={error} onRetry={retry} />}
     </Section>
   )
 }

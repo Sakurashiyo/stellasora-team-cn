@@ -42,7 +42,7 @@ export function CharGrid({ chars, meta }: { chars: Character[]; meta: DataFiles[
 }
 
 export function Characters() {
-  const { data, error } = useData(['characters', 'char-meta'])
+  const { data, error } = useData(['characters'], ['char-meta'])
   const [params, setParams] = useSearchParams()
   if (!data) return <Status error={error} />
   const get = (k: string) => params.get(k) ?? ''

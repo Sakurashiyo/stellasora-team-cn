@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, redirect, RouterProvider } from 'react-router'
 import { Layout } from './components/Layout'
 import { startAnalytics } from './lib/analytics'
-import { loadLanguage, t } from './lib/i18n'
+import { t } from './lib/i18n'
 import { Character } from './pages/Character'
 import { Characters } from './pages/Characters'
 import { Home } from './pages/Home'
@@ -41,7 +41,5 @@ const router = createBrowserRouter([
 ])
 
 startAnalytics()
-loadLanguage().then(() => {
-  document.title = t('星塔旅人配队一览')
-  createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)
-})
+document.title = t('星塔旅人配队一览')
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />)

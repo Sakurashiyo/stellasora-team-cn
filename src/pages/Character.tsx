@@ -16,7 +16,10 @@ const at = <T,>(list: T[] | undefined, lv: number) => list?.[Math.max(0, Math.mi
 
 export function Character() {
   const id = useSearchParams()[0].get('id')
-  const { data, error } = useData(['characters', 'char-meta', 'character-skills', 'character-stats', 'potential-levels', 'char-builds', 'emblems', 'char-emblems', 'dict'])
+  const { data, error } = useData(
+    ['characters', 'character-skills', 'character-stats', 'potential-levels', 'dict'],
+    ['char-meta', 'char-builds', 'emblems', 'char-emblems'],
+  )
   if (!data) return <Status error={error} />
   const char = data.characters.characters.find(c => c.id === id)
   if (!char) return <NotFound />

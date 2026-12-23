@@ -114,10 +114,11 @@ export function Slider({ label, value, max, onChange }: { label: string; value: 
   )
 }
 
-export function Status({ error }: { error?: string }) {
+export function Status({ error, onRetry }: { error?: string; onRetry?: () => void }) {
   return (
     <div className="py-24 text-center text-dim">
       {error ? <><p className="font-semibold text-ink">{t('数据加载失败')}</p><p className="mt-1 text-xs">{error}</p></> : `${t('加载中')}…`}
+      {error && onRetry && <button type="button" className="mt-3 rounded bg-brand px-4 py-2 text-white" onClick={onRetry}>{t('重试')}</button>}
     </div>
   )
 }
