@@ -4687,7 +4687,158 @@
       "isRecommended": false,
       "updatedAt": 1797966627940,
       "sourceUrl": "https://www.bilibili.com/opus/1284620854972383271?spm_id_from=333.1365.0.0"
+    },
+    {
+      "id": "t_mxzj0psyh2ia",
+      "name": "小禾圣夜技伤夏花下位",
+      "date": "2026/12/23",
+      "presetCode": "AAAApgAAAIUAAAB7zbAjAAYwACRsBqGGwAwA",
+      "description": "相较于小禾埃利诺技伤会差30%的伤害，无埃利诺可选",
+      "tags": {
+        "element": "风",
+        "style": "技伤流",
+        "power": "环境优解，对策使用",
+        "scene": [
+          "单体环境",
+          "群体环境"
+        ]
+      },
+      "chars": [
+        "snowish-nazuna",
+        "xiahua",
+        "xingzi"
+      ],
+      "mainPatterns": [
+        "p115",
+        "p015",
+        "p007"
+      ],
+      "mainBackup": [
+        "p014",
+        "p059",
+        "p112",
+        null,
+        null
+      ],
+      "subPatterns": [
+        "p071",
+        "p026",
+        "p043"
+      ],
+      "subBackup": [
+        "p047",
+        "p116",
+        "p013",
+        "p045",
+        "p035"
+      ],
+      "pots": [
+        {
+          "铃声交响": 1,
+          "循铃使者": 1,
+          "飞往天空的心愿": 6,
+          "小鬼当家": 6,
+          "雪愿拍档": 6,
+          "铃音满满": 1,
+          "雪风中的鼓舞": 6,
+          "雪夜庆典": 6
+        },
+        {
+          "花海·叠浪": 1,
+          "花海·汹涌": 1,
+          "花海·爆裂": 1,
+          "风魔种子": 1,
+          "花海·侵蚀": 6,
+          "全能领导": 6,
+          "龙卷涡流": 6
+        },
+        {
+          "坚风壁垒": 1,
+          "禁行逆风": 1,
+          "风门障壁": 6,
+          "流速紊乱": 6,
+          "风蚀坏劫": 6,
+          "森林公主的赐福": 6
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1797994024315
+    },
+    {
+      "id": "t_mxzj8bk8gcio",
+      "name": "小禾圣夜技伤新手向",
+      "date": "2026/12/23",
+      "presetCode": "AAAApgAAAHgAAAB7zbAjAAasCABgAKGGwAwA",
+      "description": "秘纹只考虑新手会有的，这个新手可以用，整体强度还是太弱",
+      "tags": {
+        "element": "风",
+        "style": "技伤流",
+        "power": "中规中矩，常规配队",
+        "scene": [
+          "单体环境",
+          "群体环境",
+          "新手向"
+        ]
+      },
+      "chars": [
+        "snowish-nazuna",
+        "kanasi",
+        "xingzi"
+      ],
+      "mainPatterns": [
+        "p115",
+        "p014",
+        "p045"
+      ],
+      "mainBackup": [
+        "p116",
+        null,
+        null,
+        null,
+        null
+      ],
+      "subPatterns": [
+        "p071",
+        "p047",
+        "p013"
+      ],
+      "subBackup": [
+        "p004",
+        null,
+        null,
+        null,
+        null
+      ],
+      "pots": [
+        {
+          "铃声交响": 1,
+          "循铃使者": 1,
+          "飞往天空的心愿": 6,
+          "小鬼当家": 6,
+          "雪愿拍档": 6,
+          "铃音满满": 1,
+          "雪风中的鼓舞": 6,
+          "雪夜庆典": 6
+        },
+        {
+          "授予高效的钻研": 1,
+          "授予加速的概念": 1,
+          "构造解析": 6,
+          "结论剖析": 1,
+          "风眼扩张": 6
+        },
+        {
+          "坚风壁垒": 1,
+          "禁行逆风": 1,
+          "风门障壁": 6,
+          "流速紊乱": 6,
+          "风蚀坏劫": 6,
+          "森林公主的赐福": 6
+        }
+      ],
+      "isRecommended": false,
+      "updatedAt": 1797994297274
     }
   ],
-  "updatedAt": "2026-12-22T19:10:27.946Z"
+  "updatedAt": "2026-12-23T02:51:37.282Z"
 }

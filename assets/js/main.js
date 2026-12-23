@@ -100,8 +100,19 @@ function vtFadeInParts(card) {
     } catch (e) {}
   }
 }
+// 清掉离开动画留下的类：点击卡片时加的 .vt-leave 等会隐藏文字，浏览器后退用 bfcache 恢复旧 DOM 时这些类还在，
+// 不清掉就会出现「跳转回来字消失了」
+function vtClearLeaveState() {
+  try {
+    document.querySelectorAll('.vt-leave').forEach(function (el) { el.classList.remove('vt-leave'); });
+    document.querySelectorAll('.vt-leave-text').forEach(function (el) { el.classList.remove('vt-leave-text'); });
+    document.querySelectorAll('.vt-leave-img').forEach(function (el) { el.classList.remove('vt-leave-img'); });
+    document.documentElement.classList.remove('vt-going-back');
+  } catch (e) {}
+}
 // 详情页 → 列表页：从详情图片的位置飞回卡片里的图片
 function vtEnterList(pending) {
+  vtClearLeaveState();
   const kind = pending.kind;
   const card = vtFindCard(kind, pending.id);
   const img = card ? vtCardImage(card) : null;
@@ -287,6 +298,7 @@ function vtEnter(page) {
 }
 // 浏览器后退回来（含 bfcache 恢复）：把卡片图片从详情页的位置飞回来
 function vtBackEnter() {
+  vtClearLeaveState();
   const page = document.body.dataset.page || '';
   const kind = vtListKind(page);
   if (!kind) {
@@ -299,6 +311,7 @@ function vtBackEnter() {
   vtEnterList(pending);
 }
 if (window && typeof window.addEventListener === 'function') window.addEventListener('pageshow', function (ev) {
+  vtClearLeaveState();   // bfcache 恢复时先恢复文字显示（含前进/后退两种情况）
   try { if (ev && ev.persisted) vtBackEnter(); } catch (e) {}
 });
 // 绑定（脚本在 body 末尾，DOM 已就绪）
@@ -3521,8 +3534,8 @@ function beijingToday() {
   }
 }
 
-// 单张配图上限 512KB
-const UPD_MAX_BYTES = 512 * 1024;
+// 单张配图上限 1MB
+const UPD_MAX_BYTES = 1024 * 1024;
 
 function fileToB64(file) {
   return new Promise((resolve, reject) => {
@@ -3541,7 +3554,7 @@ function fileToB64(file) {
 async function uploadUpdateImage(file) {
   if (!file) throw new Error('没有选择图片');
   if (file.size > UPD_MAX_BYTES) {
-    throw new Error('图片超过 512 KB（当前 ' + (file.size / 1024).toFixed(0) + ' KB），请先压缩到 512 KB 以内再上传');
+    throw new Error('图片超过 1 MB（当前 ' + (file.size / 1024).toFixed(0) + ' KB），请先压缩到 1 MB 以内再上传');
   }
   if (!/^image\//.test(file.type || '')) throw new Error('不是图片文件');
   const b64 = await fileToB64(file);
@@ -3595,7 +3608,7 @@ async function openUpdateEditor(id) {
       '<div class="upd-imgbar">',
       '<button type="button" class="btn-secondary" id="updPick">＋ 上传图片</button>',
       '<input type="file" id="updFile" accept="image/png,image/jpeg,image/webp" multiple hidden>',
-      '<span class="upd-hint">选电脑里的图片，单张不超过 512 KB；上传后可写图注，点「插入正文」可放到任何位置</span>',
+      '<span class="upd-hint">选电脑里的图片，单张不超过 1 MB；上传后可写图注，点「插入正文」可放到任何位置</span>',
       '</div></div>',
     '</div>',
     '</div>',
@@ -3672,7 +3685,7 @@ async function openUpdateEditor(id) {
     const oldLabel = pickBtn.textContent;
     for (const f of files) {
       if (f.size > UPD_MAX_BYTES) {
-        alert('上传失败：' + f.name + ' 有 ' + (f.size / 1024).toFixed(0) + ' KB\n单张图片请控制在 512 KB 以内（可以先用「压缩更新图片.bat」压一下）');
+        alert('上传失败：' + f.name + ' 有 ' + (f.size / 1024).toFixed(0) + ' KB\n单张图片请控制在 1 MB 以内（可以先用「压缩更新图片.bat」压一下）');
         continue;
       }
       pickBtn.textContent = '上传中…';
