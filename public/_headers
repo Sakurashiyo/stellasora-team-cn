@@ -1,0 +1,27 @@
+# Cloudflare Pages 缓存与安全策略（React 版；根目录的 _headers 仍给旧站用）
+
+# 打包后的脚本和样式文件名带哈希，可以永久缓存
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 数据：可以缓存，但每次使用前校验，改了配队刷新即见
+/assets/data/*
+  Cache-Control: no-cache
+
+/assets/i18n/*
+  Cache-Control: no-cache
+
+# 更新日志配图随时会新增，避免坏图被长缓存
+/assets/img/updates/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/img/hd/*
+  Cache-Control: public, max-age=604800, immutable
+/assets/img/ui/*
+  Cache-Control: public, max-age=604800, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

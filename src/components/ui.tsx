@@ -1,0 +1,124 @@
+import { useState, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { t } from '../lib/i18n'
+import { elementLabel } from '../lib/game'
+
+export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
+
+export function ElIcon({ el, size = 16 }: { el?: string; size?: number }) {
+  return <img src={`/assets/img/ui/el-${el || 'none'}.png`} width={size} height={size} alt={elementLabel(el)} title={elementLabel(el)} className="inline-block shrink-0" />
+}
+
+export function Stars({ n, className = 'text-[10px] sm:text-[13px]' }: { n: number; className?: string }) {
+  return (
+    <span className={cx('inline-flex shrink-0 align-middle', className)} role="img" aria-label={`${n}★`}>
+      {Array.from({ length: n }, (_, i) => <i key={i} className="star" />)}
+    </span>
+  )
+}
+
+/** 站内跳进来的就原路返回（保留筛选和滚动位置），直接打开的链接回到列表页 */
+export function BackLink({ to, label }: { to: string; label: string }) {
+  const navigate = useNavigate()
+  const inApp = useLocation().key !== 'default'
+  return (
+    <Link to={to} onClick={e => { if (inApp && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); navigate(-1) } }}
+      className="inline-flex h-9 items-center gap-2 rounded-sm border border-ink/40 bg-panel px-4 text-[13px] font-semibold shadow-[0_3px_0_rgb(31_53_96/0.25)] hover:border-brand hover:text-brand active:translate-y-px">
+      <span aria-hidden className="text-base leading-none">←</span>{t(inApp ? '返回' : label)}
+    </Link>
+  )
+}
+
+export function Section({ title, extra, children }: { title: string; extra?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="mt-8">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 border-b border-brand/45 pb-1.5">
+        <h2 className="border-l-4 border-brand pl-2 leading-tight text-[15px] font-semibold">{title}</h2>
+        {extra && <div className="text-xs text-dim">{extra}</div>}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+export function PageHead({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-baseline gap-3">
+        <h1 className="text-xl font-bold">{title}</h1>
+        {note && <span className="text-xs text-dim tabular-nums">{note}</span>}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+export interface Option { value: string; label: ReactNode; title?: string }
+
+/** 一行筛选：分段按钮 */
+export function FilterRow({ label, options, value, onChange }: { label: string; options: Option[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <div className="flex items-center gap-2 border-b border-line px-3 py-1.5 last:border-b-0 sm:items-start">
+      <span className="w-14 shrink-0 py-1 text-[11px] whitespace-nowrap text-dim sm:w-16 sm:text-xs">{label}</span>
+      <div className="flex min-w-0 flex-1 [scrollbar-width:none] gap-1 overflow-x-auto sm:flex-wrap">
+        {[{ value: '', label: t('全部') }, ...options].map(o => (
+          <button
+            key={o.value}
+            type="button"
+            title={o.title}
+            aria-pressed={value === o.value}
+            onClick={() => onChange(value === o.value ? '' : o.value)}
+            className={cx('flex h-7 min-w-7 shrink-0 items-center whitespace-nowrap sm:h-6 sm:min-w-6 justify-center gap-1 rounded-sm px-2 text-xs', value === o.value ? 'bg-brand font-semibold text-white' : 'hover:bg-sunk')}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+export const FilterBox = ({ children }: { children: ReactNode }) => <div className="mb-4 rounded border border-line bg-panel">{children}</div>
+
+export function CopyButton({ text, label = '复制预设码', className }: { text: string; label?: string; className?: string }) {
+  const [state, setState] = useState<'' | 'ok' | 'fail'>('')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setState('ok')
+    } catch {
+      // 非安全上下文（http）下没有 clipboard API
+      const ta = document.createElement('textarea')
+      ta.value = text
+      document.body.appendChild(ta)
+      ta.select()
+      const ok = document.execCommand('copy')
+      ta.remove()
+      setState(ok ? 'ok' : 'fail')
+    }
+    setTimeout(() => setState(''), 1600)
+  }
+  return (
+    <button type="button" disabled={!text} onClick={copy} className={cx('h-7 shrink-0 rounded-sm border border-line bg-panel px-2.5 text-xs whitespace-nowrap hover:border-ink disabled:cursor-default disabled:text-dim disabled:hover:border-line', className)}>
+      {!text ? t('暂无预设码') : state === 'ok' ? `✓ ${t('已复制')}` : state === 'fail' ? '✕' : t(label)}
+    </button>
+  )
+}
+
+export function Slider({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (v: number) => void }) {
+  return (
+    <label className="flex items-center gap-3 py-1.5 text-xs">
+      <span className="w-20 shrink-0 text-dim">{label}</span>
+      <input type="range" min={1} max={max} value={value} onChange={e => onChange(Number(e.target.value))} className="max-w-xs flex-1" />
+      <b className="w-14 tabular-nums">{value}<span className="font-normal text-dim"> / {max}</span></b>
+    </label>
+  )
+}
+
+export function Status({ error }: { error?: string }) {
+  return (
+    <div className="py-24 text-center text-dim">
+      {error ? <><p className="font-semibold text-ink">{t('数据加载失败')}</p><p className="mt-1 text-xs">{error}</p></> : `${t('加载中')}…`}
+    </div>
+  )
+}
+export const Empty = ({ children }: { children: ReactNode }) => <p className="py-10 text-center text-dim">{children}</p>

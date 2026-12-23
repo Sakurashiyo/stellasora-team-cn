@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'MiSans'; src: url('/assets/fonts/MiSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'MiSansLatin'; src: url('/assets/fonts/MiSansLatin-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'NotoSansJPSite'; src: url('/assets/fonts/NotoSansJP-subset.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* 淡蓝主调，取自游戏的天空与菜单：淡蓝底、青蓝强调、深蓝文字；属性和稀有度另用彩色 */
+:root {
+  --bg: #e8f4fd; --panel: #ffffff; --sunk: #ddeef9; --line: #c2dbee;
+  --ink: #1f3560; --dim: #566d92; --accent: #087f93; --brand: #0a94a8;
+}
+.dark {
+  --bg: #0e1724; --panel: #152235; --sunk: #1e3049; --line: #2a415f;
+  --ink: #e3eefa; --dim: #8fa7c4; --accent: #4fd0e0; --brand: #13899b;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-sunk: var(--sunk);
+  --color-line: var(--line); --color-ink: var(--ink); --color-dim: var(--dim); --color-accent: var(--accent); --color-brand: var(--brand);
+  --font-sans: 'MiSansLatin', 'MiSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+:root:lang(ja) { --font-sans: 'NotoSansJPSite', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; }
+
+@layer base {
+  body { @apply bg-bg text-ink text-sm antialiased; font-family: var(--font-sans); }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  input[type='range'] { accent-color: var(--brand); }
+}
+
+/* ===== 潜能卡底图（按游戏卡面描的矢量图，180×230） ===== */
+@layer components {
+  /* 方形图标取卡面上半部分；完整卡片铺满 */
+  .pot-art { container-type: inline-size; background-size: 100% auto; background-position: top; }
+  .pot-full { background-size: 100% 100%; }
+  .pot-core { background-image: url('./assets/pot/core.svg'); }
+  .pot-rare { background-image: url('./assets/pot/rare.svg'); }
+  .pot-common { background-image: url('./assets/pot/common.svg'); }
+}
+
+@layer components {
+  /* 稀有度星星：相邻两颗略微重叠 */
+  .star { width: 1.25em; height: 1.25em; background: url('./assets/star4.svg') center / contain no-repeat; }
+  .star + .star { margin-left: -0.22em; }
+}
