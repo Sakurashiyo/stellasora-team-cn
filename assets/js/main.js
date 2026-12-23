@@ -90,7 +90,7 @@ function vtFly(img, from, dur) {
 }
 function vtFadeInParts(card) {
   if (!card) return;
-  const parts = card.querySelectorAll('.char-card-body, .pattern-card-body, .team-card-head, .ut-pats, .ut-pot-total, .ut-tags, .ut-code, .ut-actions');
+  const parts = card.querySelectorAll('.char-card-body, .pattern-card-body');
   for (let i = 0; i < parts.length; i++) {
     try {
       parts[i].animate([
@@ -110,15 +110,17 @@ function vtClearLeaveState() {
     document.documentElement.classList.remove('vt-going-back');
   } catch (e) {}
 }
-// 详情页 → 列表页：从详情图片的位置飞回卡片里的图片
+// 详情页 → 列表页：配队卡片直接显示，其它卡片从详情图片的位置飞回
 function vtEnterList(pending) {
   vtClearLeaveState();
   const kind = pending.kind;
-  const card = vtFindCard(kind, pending.id);
-  const img = card ? vtCardImage(card) : null;
-  if (img) {
-    vtFly(img, pending, 430);
-    vtFadeInParts(card);
+  if (kind !== 'team') {
+    const card = vtFindCard(kind, pending.id);
+    const img = card ? vtCardImage(card) : null;
+    if (img) {
+      vtFly(img, pending, 430);
+      vtFadeInParts(card);
+    }
   }
   vtRestoreScroll();
 }
@@ -211,12 +213,13 @@ function initVtLeave() {
       if (!img || !id) return;
       const r = img.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      ev.preventDefault();
       vtStore(VT_KEY, { dir: 'back', kind: page, id: id, x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      document.documentElement.classList.add('vt-going-back');
+      if (page === 'team') return;
+      ev.preventDefault();
       const info = vtDetailInfo(page);
       if (info) info.classList.add('vt-leave-text');
       img.classList.add('vt-leave-img');
-      document.documentElement.classList.add('vt-going-back');
       setTimeout(function () { window.location.href = href; }, 160);
       return;
     }
@@ -225,15 +228,18 @@ function initVtLeave() {
     if (m) {
       const card = a.closest('.char-card, .pattern-card, .team-card');
       if (!card) return;
+      vtSaveListState();
       const img = vtCardImage(card);
       if (!img) return;
       const r = img.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      ev.preventDefault();
-      vtSaveListState();
       vtStore(VT_KEY, { dir: 'forward', kind: m[1], id: decodeURIComponent(m[2]), x: r.left, y: r.top, w: r.width, h: r.height, href: href, t: Date.now() });
+      // 配队卡片保持完整，直接走链接导航；详情页仍可用记录的位置播放头像过渡。
+      if (m[1] === 'team') return;
+      ev.preventDefault();
       card.classList.add('vt-leave');
       setTimeout(function () { window.location.href = href; }, 170);
+      return;
     }
     // ---- 模块切换（首页 / 旅人 / 秘纹 / 配队 / 更新 / 统计）：旧页面向下淡出，新页面上滑淡入 ----
     if (!(a.closest && a.closest('.char-card, .pattern-card, .team-card'))) {
@@ -274,7 +280,7 @@ function vtEnter(page) {
       if (page === listPage) { vtEnterList(pending); return; }
       return;
     }
-    if (pending.kind === page) {
+    if (pending.kind === page && pending.id === getUrlParam('id')) {
       const target = vtDetailTarget(page);
       if (!target) return;
       const to = target.getBoundingClientRect();
@@ -724,7 +730,7 @@ function charBuildHtml(char) {
     const v = (b && b.skills) || {};
     const rows = BUILD_SKILLS.map(s => {
       const n = clampBuild(v[s.key]);
-      return '<div class="build-row"><span class="build-k">' + s.label + '</span>' +
+      return '<div class="build-skill"><span class="build-k">' + s.label + '</span>' +
         '<span class="build-bar"><i style="width:' + (n * 10) + '%"></i></span>' +
         '<b class="build-v">' + n + '</b></div>';
     }).join('');
@@ -1555,9 +1561,12 @@ function renderCharacter() {
 
         '<div class="potential-head"><span class="potential-name">' + escapeHtml(p.name) + '</span><span class="potential-type ' + (p.type === '核心潜能' ? 'type-core' : p.type === '彩潜能' ? 'type-rare' : 'type-common') + '">' + escapeHtml(p.type || '') + '</span>' +
 
-        (pmax > 1 ? '<span class="pot-lv"><button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="-1">◀</button><b class="plv-v" data-pot="' + escapeHtml(String(p.potId)) + '">1</b><span class="plv-max">/' + pmax + '</span><button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="1">▶</button></span>' : '') +
-
         '</div>' +
+        (pmax > 1 ? '<div class="pot-lv">' +
+          '<button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="-1" aria-label="降低等级">−</button>' +
+          '<input type="range" class="plv-range" data-pot="' + escapeHtml(String(p.potId)) + '" min="1" max="' + pmax + '" value="1" aria-label="潜能等级">' +
+          '<button type="button" class="plv-btn" data-pot="' + escapeHtml(String(p.potId)) + '" data-step="1" aria-label="提高等级">+</button>' +
+          '<span class="plv-num"><b class="plv-v" data-pot="' + escapeHtml(String(p.potId)) + '">1</b><span class="plv-max">/' + pmax + '</span></span></div>' : '') +
 
         '<div class="potential-desc" data-pot="' + escapeHtml(String(p.potId)) + '" data-desc="' + escapeHtml(p.desc || '') + '">' + potLevelHtml(char, p, 1) + '</div>' +
 
@@ -1715,6 +1724,8 @@ function renderCharacter() {
       lv = Math.max(1, Math.min(lv, cap));
       const v = scope.querySelector('.plv-v[data-pot="' + potId + '"]');
       if (v) v.textContent = lv;
+      const range = scope.querySelector('.plv-range[data-pot="' + potId + '"]');
+      if (range) range.value = lv;
       const dl = scope.querySelector('.potential-desc[data-pot="' + potId + '"]');
       if (dl) dl.innerHTML = potHighlightDesc(dl.getAttribute('data-desc'), pl.params, lv);
     };
@@ -1728,7 +1739,16 @@ function renderCharacter() {
         b.classList.toggle('on', (m === 'init' && allInit) || (m === 'max' && allMax));
       });
     };
-    // 左右箭头
+    // 拖动滑条直接到任意等级
+    scope.querySelectorAll('.plv-range').forEach(range => {
+      if (range.getAttribute('data-bound')) return;
+      range.setAttribute('data-bound', '1');
+      range.addEventListener('input', () => {
+        setLv(range.getAttribute('data-pot'), Number(range.value));
+        syncQuick();
+      });
+    });
+    // 加减按钮
     scope.querySelectorAll('.plv-btn').forEach(btn => {
       if (btn.getAttribute('data-bound')) return;
       btn.setAttribute('data-bound', '1');
@@ -2148,20 +2168,6 @@ function renderTeams() {
     } catch (e) { return ''; }
   }
   const normCode = s => String(s || '').replace(/\s+/g, '');
-  // 游戏预设码 = 旅人+潜能部分（前 27 字节 = 3 个旅人 id + 潜能选择位）+ 后续秘纹段（0xb7 + 6 个 4 字节秘纹 id + 0）。
-  // 复制时只保留「旅人」那一部分（前 27 字节），把后面的秘纹段去掉；原本就不超过 27 字节的码原样返回。
-  function charOnlyPresetCode(code) {
-    try {
-      const s = String(code || '').replace(/\s+/g, '');
-      let b64 = s.replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
-      while (b64.length % 4 !== 0) b64 += '=';
-      const raw = atob(b64);
-      if (raw.length <= 27) return s;
-      let out = '';
-      for (let i = 0; i < 27; i++) out += raw.charAt(i);
-      return btoa(out);
-    } catch (e) { return code; }
-  }
   // 先确认它真是一串能解开的预设码，避免把英文队名误当成码
   function looksLikeCode(q) {
     if (!CODE_RE.test(q)) return false;
@@ -2240,7 +2246,7 @@ function renderTeams() {
       if (!t) return;
       const code = presetCodeOf(t);
       if (!code) { b.textContent = '暂无预设码'; setTimeout(() => { b.textContent = '复制预设码'; }, 1600); return; }
-      copyToClipboard(charOnlyPresetCode(code), b);
+      copyToClipboard(presetCharOnly(code), b);
     }));
     if (!(typeof isAdmin === 'function' && isAdmin())) return;
     grid.querySelectorAll('.team-del').forEach(b => b.addEventListener('click', ev => {
@@ -2646,7 +2652,7 @@ function renderTeam() {
           alert('还生成不了：' + (r.missing.length ? r.missing.join('；') : '请先选好 3 名旅人'));
           return;
         }
-        const outCode = charOnlyPresetCode(r.code);
+        const outCode = presetCharOnly(r.code);
         presetEl.value = outCode;
         save({ presetCode: outCode });
         if (presetEl.select) { try { presetEl.select(); } catch (e) {} }
@@ -2786,7 +2792,7 @@ function renderTeam() {
       if (copyBtn) copyBtn.addEventListener('click', () => {
         const v = document.getElementById('presetInput').value;
         if (!v) { alert('未设置预设码'); return; }
-        copyToClipboard(charOnlyPresetCode(v));
+        copyToClipboard(presetCharOnly(v));
       });
     }
 
