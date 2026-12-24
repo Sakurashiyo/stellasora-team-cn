@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router'
 import { useData } from '../lib/data'
 import { t } from '../lib/i18n'
-import { ROLES, elementKeyOf, normPots, normPower, presetOf, scenesOf, teamDate } from '../lib/game'
+import { ROLES, elementKeyOf, normPots, normPower, presetOf, scenesOf, teamDate, powerLabel } from '../lib/game'
 import type { Pattern } from '../lib/types'
 import { DiscCard } from '../components/pattern/DiscCard'
 import { PotCard } from '../components/character/Potential'
@@ -36,7 +36,7 @@ export function Team() {
   const code = presetOf(team, chars, data['potential-cfg'])
   const facts = [
     ['流派', tags.style && t(tags.style)],
-    ['强度', normPower(tags.power) && t(normPower(tags.power))],
+    ['强度', normPower(tags.power) && t(powerLabel(normPower(tags.power)))],
     ['适用场合', scenesOf(team).map(s => t(s)).join(' / ')],
     ['更新日期', teamDate(team)],
   ].filter(x => x[1])
@@ -49,11 +49,9 @@ export function Team() {
         {facts.map(([k, v]) => <div key={k} className="flex gap-1.5"><dt className="text-dim">{t(k!)}</dt><dd className="font-medium">{v}</dd></div>)}
       </dl>
 
-      <div className="mt-3 flex w-fit max-w-full items-center gap-3 rounded-lg border border-line bg-panel py-2 pr-2 pl-3">
-        <div className="min-w-0">
-          <div className="text-xs font-medium text-dim">{t('预设码')}</div>
-          <code className="block max-w-[52ch] cursor-text font-mono text-[13px] leading-5 break-all select-all">{code || t('未设置预设码')}</code>
-        </div>
+      <div className="mt-3 flex w-fit max-w-full flex-wrap items-center gap-2 rounded-lg border border-line bg-panel p-1.5">
+        <span className="flex min-h-9 items-center rounded-md bg-sunk px-3 text-xs font-semibold text-dim">{t('预设码')}</span>
+        <code className="min-w-0 flex-1 basis-40 cursor-text px-1 font-mono text-[13px] leading-5 break-all select-all">{code || t('未设置预设码')}</code>
         <CopyButton text={code} label="复制" />
       </div>
 

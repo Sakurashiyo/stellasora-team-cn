@@ -1,3 +1,4 @@
+import stationMark from '../../station-logo.svg'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { t } from '../../lib/i18n'
@@ -13,15 +14,15 @@ export function Layout() {
   useEffect(() => trackView(pathname), [pathname])
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b-2 border-brand bg-panel">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-3 sm:gap-x-6 sm:px-4">
-          <Link to="/" className="flex h-11 min-w-0 flex-1 items-center gap-2 font-bold whitespace-nowrap sm:flex-none">
-            <img src="/assets/img/logo.ico" alt="" width={20} height={20} />
+      <header className="station-head sticky top-0 z-20 border-b-2 border-brand bg-panel">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 py-2 px-3 sm:gap-x-6 sm:px-4">
+          <Link to="/" className="flex h-11 min-w-0 flex-1 items-center gap-2 text-base font-bold whitespace-nowrap sm:flex-none">
+            <img src={stationMark} className="shrink-0" alt="" width={32} height={32} />
             <span className="truncate">{t('星塔旅人配队一览')}</span>
           </Link>
           <nav className="order-last flex w-full overflow-x-auto [scrollbar-width:none] sm:order-none sm:w-auto sm:flex-1">
             {NAV.map(([to, label]) => (
-              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex h-11 shrink-0 grow items-center justify-center border-b-2 px-1.5 whitespace-nowrap sm:grow-0 sm:px-3', isActive ? 'border-brand font-semibold text-brand' : 'border-transparent text-dim hover:text-ink')}>
+              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex h-9 shrink-0 grow items-center justify-center border-b-2 px-1.5 whitespace-nowrap sm:grow-0 sm:px-3', isActive ? 'border-brand font-semibold text-brand' : 'border-transparent text-dim hover:text-ink')}>
                 {t(label)}
               </NavLink>
             ))}
@@ -32,7 +33,7 @@ export function Layout() {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
+      <main className="station-main mx-auto w-full max-w-6xl flex-1 px-4 py-5">
         <Outlet />
       </main>
       <footer className="border-t border-line py-5 text-center text-xs text-dim">

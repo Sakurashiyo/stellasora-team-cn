@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react'
 import { Link } from 'react-router'
 import { t } from '../../lib/i18n'
-import { elementKeyOf, normPower, potTotal, scenesOf } from '../../lib/game'
+import { elementKeyOf, normPower, potTotal, scenesOf, powerLabel } from '../../lib/game'
 import type { Character, Pattern, Team } from '../../lib/types'
 import { CopyButton, ElIcon, cx } from '../ui'
 
@@ -46,9 +46,9 @@ const TeamCard = memo(function TeamCard({ team, code, byId }: TeamEntry & {
     </div>
   )
   return (
-    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-panel">
+    <li className="station-team flex flex-col overflow-hidden rounded-xl border border-line bg-panel">
       <Link to={to} className="group block flex-1">
-        <div className="flex items-center gap-1.5 border-b border-line bg-sunk/60 px-3 py-2">
+        <div className="flex items-center gap-1.5 border-b border-line bg-sunk/50 px-3 py-3">
           {el && <ElIcon el={el} size={20} />}
           <span className="min-w-0 flex-1 truncate text-[15px] font-bold group-hover:text-accent">{team.name || t('队伍')}</span>
           <span className="shrink-0 text-xs text-dim">{t('潜能总等级')} <b className="text-sm text-accent tabular-nums">{potTotal(team)}</b></span>
@@ -67,7 +67,7 @@ const TeamCard = memo(function TeamCard({ team, code, byId }: TeamEntry & {
             {discs(t('辅位秘纹'), team.subPatterns, 'border-[#4a9eff]/60', 'bg-[#4a9eff]/15 text-[#1d66b8] dark:text-[#93c5ff]')}
           </div>
           <div className="flex min-h-5 flex-wrap gap-1">
-            {power && <span className={cx(tagCls, '!bg-[#ffc13d]/20 font-semibold !text-[#8a6400] dark:!text-[#ffd166]')}>{t(power)}</span>}
+            {power && <span className={cx(tagCls, '!bg-[#ffc13d]/20 font-semibold !text-[#8a6400] dark:!text-[#ffd166]')}>{t(powerLabel(power))}</span>}
             {tags.style && <span className={tagCls}>{t(tags.style)}</span>}
             {scenes.map(x => <span key={x} className={tagCls}>{t(x)}</span>)}
           </div>

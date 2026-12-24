@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "admin:password": "node scripts/admin-password.mjs",
     "test": "node ../tools/check-data.js && node ../tools/check-dps.js && node --test tests/dps.test.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"

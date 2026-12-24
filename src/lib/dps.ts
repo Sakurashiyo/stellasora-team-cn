@@ -20,12 +20,14 @@ export interface DpsState {
     assumeTeamStatuses: boolean
     assumeSelfStates: boolean
   }
-  chars: Record<string, { level: number; skills: Record<SkillKey, number>; emblemCfg: number }>
+  chars: Record<string, { level: number; skills: Record<SkillKey, number>; emblemCfg: number; cycle?: { ms: number; casts: number } }>
   pots: Record<string, number>[]
   main: string[]
   sub: string[]
 }
 export interface DpsRow {
+  basicDps: number
+
   char: Character
   atk: number
   critRate: number

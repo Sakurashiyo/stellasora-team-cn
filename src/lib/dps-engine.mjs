@@ -11,6 +11,8 @@
  * 默认：90 级、命座 0、9 纹章、3 主位 + 3 辅位秘纹 80 级、破韧关闭、
  *       纪录 31 级（+3136 攻 / +29270 生命）、尘沙（源初）基础生命 99,662。
  */
+import { animationCycles } from './dps-animation-cycles.mjs';
+
 export function createEngine(DATA) {
   var SK = ['normal', 'main', 'support', 'ult'];
   var ROT = { normal: 3, main: 8, support: 15, ult: 30 };
@@ -111,6 +113,7 @@ export function createEngine(DATA) {
     Object.keys(def.chars).forEach(function (cid) {
       var d = def.chars[cid], s = (saved.chars || {})[cid] || {};
       out.chars[cid] = {
+        ...validCycle(s.cycle) && { cycle: s.cycle },
         level: Number(s.level) || d.level,
         skills: Object.assign({}, d.skills, s.skills || {}),
         emblemCfg: (s.emblemCfg !== undefined ? Number(s.emblemCfg) : d.emblemCfg),
@@ -474,7 +477,33 @@ export function createEngine(DATA) {
     return out;
   }
 
-  function compute(team, st) {
+  // JP Monster 1240001 → 6100402 → 20050011. Keep this separate from boss presets.
+  const dummy = { def: 500, res: 250 };
+  const weaknessDiscs = { p009: 'earth', p035: 'wind', p046: 'fire', p063: 'light', p082: 'dark', p089: 'water' };
+  function validCycle(c) {
+    return Number.isInteger(c?.ms) && c.ms > 0 && c.ms <= 600000 &&
+      Number.isInteger(c.casts) && c.casts > 0 && c.casts <= 1000;
+  }
+  function attackCycle(id, custom, training) {
+    if (validCycle(custom)) return { ...custom, source: 'custom' };
+    const cycle = DATA.hitSchedule?.chars?.[id]?.normalCycle;
+    if (validCycle(cycle)) return { ms: cycle.ms, casts: cycle.casts, source: 'measured' };
+    if (training && Object.hasOwn(animationCycles, id)) return { ...animationCycles[id], source: 'animation' };
+    return { ms: ROT.normal * 1000, casts: 1, source: 'estimate' };
+  }
+  function weaknessBonus(pid, level) {
+    const value = DATA.discSkills?.[pid]?.h1?.params?.[0]?.[level - 1];
+    return (parseFloat(value) || 0) / 100;
+  }
+
+  function normalHit(raw, critMultiplier) {
+    return { normal: Math.floor(raw), crit: Math.floor(raw * critMultiplier) };
+  }
+
+  function compute(team, st, training = false) {
+    if (training) st = { ...st, ...dummy, brk: false, scenario: {
+      ...st.scenario, enemyTier: 'normal', enemyHpPct: 100, enemyShield: false
+    } };
     var total = 0; var rows = [];
     var PAT_LEVEL = 80;
     var patAtk = 0, patHpFlat = 0, patAtkPct = 0, patHpPct = 0, patBuffs = [];
@@ -617,8 +646,18 @@ export function createEngine(DATA) {
     function effectiveHitSchedule(hsChar, m) {
       if (!hsChar || !hsChar.skillHits) return null;
       var mods = hsChar.modifiers || [];
-      if (!mods.length) return hsChar.skillHits;
       var states = {}, touched = {};
+      // A shared area-effect variant can outlive the skill that creates it.
+      if (training) for (const e of hsChar.entries || []) {
+        if (e.confidence !== 'raw-variant-max' || e.periodicBase || !e.countedInDps) continue;
+        const timing = /descDuration=([\d.]+), descInterval=([\d.]+)/.exec(e.evidence);
+        if (!timing) continue;
+        const hits = Math.ceil(Number(timing[1]) / Number(timing[2]));
+        if (hits > 0 && hits < e.hitsPerCast) {
+          states[e.slot + '|' + e.paramKey] = { slot: e.slot, paramKey: e.paramKey, hits, basis: [] };
+          touched[e.slot] = true;
+        }
+      }
       mods.forEach(function (mod) {
         var lv = Number(m.potsEff[mod.potName]) || 0; if (lv <= 0) return;
         var entry = null;
@@ -840,7 +879,14 @@ export function createEngine(DATA) {
       var idx = Math.min(stage, (info.main.maxLevel || 6)) - 1;
       if (idx >= 0) applyNoteEffectList(info.main.effects || [], idx, 'main:' + pid);
     });
-    secActive.forEach(function (sa) { applyNoteEffectList(sa.effects || [], sa.lvl - 1, 'harmony:' + sa.pid + ':' + sa.hk); });
+    secActive.forEach(function (sa) {
+      const kind = 'harmony:' + sa.pid + ':' + sa.hk;
+      applyNoteEffectList(sa.effects || [], sa.lvl - 1, kind);
+      const element = weaknessDiscs[sa.pid];
+      if (training && element && sa.hk === 'h1' && !sa.effects.some(e => e.stat === 'elementDmg')) {
+        applyNoteEffectList([{ stat: 'elementDmg', element, values: [weaknessBonus(sa.pid, sa.lvl)] }], 0, kind);
+      }
+    });
 
     // 5) 潜能机制额外倍率（pot-extra：每秒额外倍率）
     members.forEach(function (m) {
@@ -922,11 +968,14 @@ export function createEngine(DATA) {
       var hsChar = DATA.hitSchedule && DATA.hitSchedule.chars && DATA.hitSchedule.chars[char.id];
       var sh = effectiveHitSchedule(hsChar, m) || (DATA.dpsData && DATA.dpsData.chars && DATA.dpsData.chars[char.id] && DATA.dpsData.chars[char.id].skillHits) || null;
       var idxOf = function (lv, len) { return Math.max(0, Math.min((Number(lv) || 1) - 1, len - 1)); };
+      const cycle = attackCycle(char.id, cs.cycle, training);
+      const normalRate = cycle.casts * 1000 / cycle.ms * (1 + Math.max(0, acc.atkSpeed || 0));
+      let basicRate = 0;
       var slotList = (m.pos === 'main') ? [['normalAtk', ROT.normal, skLv.normal], ['skill', cdM, skLv.main], ['ultimate', ULT_CD, skLv.ult]] : [['supportSkill', cdS, skLv.support], ['ultimate', ULT_CD, skLv.ult]];
       if (sh) {
         slotList.forEach(function (sl) {
           var obj = sh[sl[0]]; if (!obj) return;
-          var rate = (sl[0] === 'normalAtk') ? (1 / (ROT.normal || 3)) * (1 + Math.max(0, acc.atkSpeed || 0)) : 1 / (sl[1] || 1);
+          var rate = (sl[0] === 'normalAtk') ? normalRate : 1 / (sl[1] || 1);
           Object.keys(obj).forEach(function (tp) {
             if (!(tp in perTypeRate)) return;
             var arr = obj[tp] || [];
@@ -934,11 +983,13 @@ export function createEngine(DATA) {
             var hitLv = (char.id === 'tiliya' && sl[0] === 'ultimate' && tp === 'skill') ? skLv.support : sl[2];
             var mult = arr[idxOf(hitLv, arr.length)] || 0;
             perTypeRate[tp] += mult * rate;
+            if (sl[0] === 'normalAtk' && tp === 'normal') basicRate += mult * rate;
           });
         });
       } else {
         var mN = skillMult(char, 'normalAtk', skLv.normal), mM = skillMult(char, 'skill', skLv.main), mS = skillMult(char, 'supportSkill', skLv.support), mU = skillMult(char, 'ultimate', skLv.ult);
-        perTypeRate.normal = (m.pos === 'main') ? mN / ROT.normal * (1 + Math.max(0, acc.atkSpeed || 0)) : 0;
+        perTypeRate.normal = (m.pos === 'main') ? mN * normalRate : 0;
+        basicRate = perTypeRate.normal;
         perTypeRate.skill = (m.pos === 'main' ? mM / cdM : mS / cdS);
         perTypeRate.ult = mU / ULT_CD;
       }
@@ -979,6 +1030,7 @@ export function createEngine(DATA) {
       });
 
       var parts = { normal: 0, skill: 0, ult: 0, mark: 0, minion: 0 };
+
       var commonEnemy = erAmend * defFac * breakFactor;
       TP.forEach(function (tp) {
         var slotDmgF = 1 + (typeBonus[tp] || 0) + (acc.allDmg || 0);
@@ -998,16 +1050,18 @@ export function createEngine(DATA) {
           slotDmgTaken: slotTakenF, elementDmgTaken: mods.elementDmgTaken, VUL: vulTrait, PEN: acc.pen,
           critDmg: mods.critDmg, slotCritDmg: slotCritDmg, critRate: cr, critExpectation: critExp
         };
-        parts[tp] = scalingStat * perTypeRate[tp] * slotDmgF * elemDmgF * skillIntF * mods.dmgMultiplier * critExp * commonEnemy * slotTakenF * mods.elementDmgTaken;
+        const factor = scalingStat * slotDmgF * elemDmgF * skillIntF * mods.dmgMultiplier * commonEnemy * slotTakenF * mods.elementDmgTaken;
+        parts[tp] = factor * perTypeRate[tp] * critExp;
       });
       var dps = parts.normal + parts.skill + parts.ult + parts.mark + parts.minion;
-      var calibration = COMMUNITY_TEAM_CALIBRATION[team.name] || 1;
+      var calibration = training ? 1 : COMMUNITY_TEAM_CALIBRATION[team.name] || 1;
       if (calibration !== 1) {
         TP.forEach(function (tp) { parts[tp] *= calibration; });
         dps *= calibration;
       }
       total += dps;
       rows.push({
+        basicDps: perTypeRate.normal > 0 ? parts.normal * basicRate / perTypeRate.normal : 0,
         char: char, atk: scalingStat, panelAtk: atkFinal, hp: hpFinal, isHpScale: hpChar,
         critRate: Math.max(0, Math.min(1, bs.critRate + acc.critRate)),
         critDmg: bs.critDmg + acc.critDmg,
@@ -1017,12 +1071,12 @@ export function createEngine(DATA) {
       });
     });
 
-    var RAMP = 30, START = 0.25;
+    var RAMP = training ? 0 : 30, START = 0.25;
     var rampFirst = total * (START * RAMP + (1 - START) * RAMP / 2);
     var dmg60 = rampFirst + total * Math.max(0, 60 - RAMP);
     var dmg180 = rampFirst + total * Math.max(0, 180 - RAMP);
     return { dps: total, dmg60: dmg60, dmg180: dmg180, rows: rows, defFactor: defenseFactor(def, 0), debuffs: debuffs, notes: appliedNotes, scenario: { enemyTier: enemyTierKey, enemyRank: enemyRank, enemyHpPct: enemyHpPct, teamHpPct: teamHpPct, teamShield: scIn.teamShield === undefined ? 'auto' : scIn.teamShield, assumeTeamStatuses: scIn.assumeTeamStatuses !== false, assumeSelfStates: scIn.assumeSelfStates !== false, statusCount: Object.keys(statusSet).length } };
   }
 
-  return { defaultsFor, mergedState, compute, defenseFactor, resistanceFactor }
+  return { defaultsFor, mergedState, compute, defenseFactor, resistanceFactor, normalHit, attackCycle }
 }

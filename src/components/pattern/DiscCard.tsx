@@ -15,8 +15,10 @@ const FRAME: Record<number, string> = {
 export function DiscCard({ p, max = 15 }: { p: Pattern; max?: number }) {
   return (
     <Link to={`/pattern?id=${p.id}`} className="group relative block [container-type:inline-size]">
-      {p.element && p.element !== 'none' && (
-        <span className="absolute -top-[4%] -left-[4%] z-10 drop-shadow-[0_2px_2px_rgb(0_0_0/0.35)] [&>img]:size-[26cqw]"><ElIcon el={p.element} size={36} /></span>
+      {p.element && (
+        <span className="absolute -top-[4%] -left-[4%] z-10 drop-shadow-[0_2px_2px_rgb(0_0_0/0.35)] [&>img]:size-[26cqw]">
+          <ElIcon el={p.element} size={36} />
+        </span>
       )}
       <div className={cx('rounded-lg p-[3px] shadow-sm transition-[filter] group-hover:brightness-110', FRAME[p.rarity] ?? FRAME[3])}>
         <div className="relative aspect-square overflow-hidden rounded-[5px] bg-sunk">

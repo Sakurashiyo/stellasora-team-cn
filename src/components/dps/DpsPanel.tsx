@@ -10,7 +10,7 @@ export const damageLabels: Record<DamageType, string> = { normal: '普攻', skil
 const num = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 2 })
 export const amount = (v: number) => num.format(Math.round(v))
 
-export function DpsTotals({ result, calibration }: { result: Pick<DpsSummary, 'dps' | 'dmg60' | 'dmg180'>; calibration: number }) {
+export function DpsTotals({ result, calibration, training }: { result: Pick<DpsSummary, 'dps' | 'dmg60' | 'dmg180'>; calibration: number; training?: boolean }) {
   return (
     <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1.4fr_1fr_1fr]">
@@ -21,7 +21,8 @@ export function DpsTotals({ result, calibration }: { result: Pick<DpsSummary, 'd
           </div>
         ))}
       </div>
-      <p className="my-2 text-xs text-dim">{t('倍率推算 DPS')} {amount(result.dps / calibration)} × {t('社区校准')} {calibration.toFixed(2)}</p>
+      {training ? <p className="my-2 text-xs text-dim">{t('稳态估算，不含社区校准和起步折减。')}</p> :
+        <p className="my-2 text-xs text-dim">{t('倍率推算 DPS')} {amount(result.dps / calibration)} × {t('社区校准')} {calibration.toFixed(2)}</p>}
     </>
   )
 }
@@ -35,14 +36,22 @@ function Preview({ team }: { team: Team }) {
 
 export function DpsPanel({ team }: { team: Team }) {
   const [open, setOpen] = useState(false)
+  const [training, setTraining] = useState(false)
   return (
     <Section title={t('DPS 估算（理论推测）')} extra={t(open ? '调整仅保存在本机' : '默认配队参数')}>
-      {open ? <Suspense fallback={<Status />}><FullCalculator team={team} /></Suspense> : <Preview team={team} />}
+      <div className="mb-3 flex flex-wrap gap-2 text-sm">
+        {['配队估算', '训练木桩'].map((name, i) => (
+          <button key={name} type="button" aria-pressed={training === Boolean(i)}
+            className="rounded border border-line px-3 py-1.5 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+            onClick={() => { setTraining(i === 1); setOpen(true) }}>{t(name)}</button>
+        ))}
+      </div>
+      {open ? <Suspense fallback={<Status />}><FullCalculator team={team} training={training} /></Suspense> : <Preview team={team} />}
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {!open && <button type="button" className="rounded bg-brand px-3 py-2 font-semibold text-white" onClick={() => setOpen(true)}>{t('调整参数与查看伤害明细')}</button>}
         <Link className="text-accent underline" to="/dps-report">{t('DPS 总览')}</Link>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-dim">{t('社区校准是对部分队伍的近似修正，仅供比较，实际伤害以游戏为准。')}</p>
+      {!training && <p className="mt-2 text-xs leading-relaxed text-dim">{t('社区校准是对部分队伍的近似修正，仅供比较，实际伤害以游戏为准。')}</p>}
     </Section>
   )
 }

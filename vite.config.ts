@@ -32,6 +32,16 @@ function sharedAssets(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = decodeURIComponent((req.url || '').split('?')[0])
+        // 仅开发服务器读取独立配置，打包继续使用共享数据。
+        if (url === '/assets/data/auth.json') {
+          const local = path.join(import.meta.dirname, '.admin-auth.local')
+          if (fs.existsSync(local)) {
+            res.setHeader('Cache-Control', 'no-store')
+            res.setHeader('Content-Type', 'application/json')
+            res.end(fs.readFileSync(local))
+            return
+          }
+        }
         const match = /^\/assets\/i18n\/(en|ja)\.(names|texts)\.json$/.exec(url)
         if (match) {
           const part = translations(match[1]).find(item => '/' + item.fileName === url)!

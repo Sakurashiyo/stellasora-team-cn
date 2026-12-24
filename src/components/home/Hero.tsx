@@ -1,30 +1,61 @@
+import trekkerIcon from '../../assets/home/trekker.webp'
+import discIcon from '../../assets/home/disc.webp'
+import teamIcon from '../../assets/home/team.webp'
+import newsIcon from '../../assets/home/news.webp'
 import { Link } from 'react-router'
 import { t } from '../../lib/i18n'
-import type { Character } from '../../lib/types'
-import { cx } from '../ui'
+import type { Character, Pattern } from '../../lib/types'
+import './portal.css'
 
-const btn = 'flex h-9 items-center rounded-sm border px-4 text-[13px] font-semibold whitespace-nowrap'
+interface HeroProps {
+  chars: Character[]
+  patterns: Pattern[]
+  teamCount: number
+  updates: { title: string; date: string }[]
+}
 
-/** 首页横幅：左边标题和入口，右边是最新几位旅人的斜切立绘 */
-export function Hero({ chars }: { chars: Character[] }) {
-  const newest = chars.filter(c => c.portrait).sort((a, b) => b.sid - a.sid).slice(0, 5)
+export function Hero({ chars, patterns, teamCount, updates }: HeroProps) {
+  const newest = chars.filter(c => c.portrait).sort((a, b) => b.sid - a.sid).slice(0, 4)
+  const links = [
+    { to: '/characters', title: '旅人图鉴', caption: 'TREKKERS', image: trekkerIcon },
+    { to: '/patterns', title: '秘纹图鉴', caption: 'DISCS', image: discIcon },
+    { to: '/teams', title: '配队方案', caption: 'TEAMS', image: teamIcon },
+    { to: '/updates', title: '更新日志', caption: 'UPDATES', image: newsIcon },
+  ]
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-panel md:h-56 md:flex-row">
-      <div className="flex flex-1 flex-col justify-center px-5 py-5 md:px-8">
-        <div className="text-xs text-dim">{t('星塔旅人 · 配队与图鉴')}</div>
-        <h1 className="mt-1.5 text-2xl font-bold md:text-[28px]">{t('星塔旅人配队一览')}</h1>
-        <p className="mt-1 text-[13px] text-dim">{t('快速找到配队方案 · 一键导入预设码')}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link to="/teams" className={cx(btn, 'border-brand bg-brand text-white shadow-[0_3px_0_rgb(31_53_96/0.3)] hover:brightness-110')}>{t('浏览配队方案')}</Link>
-          <Link to="/characters" className={cx(btn, 'border-line bg-panel hover:border-brand')}>{t('旅人图鉴')}</Link>
-          <Link to="/updates" className={cx(btn, 'border-line bg-panel hover:border-brand')}>{t('更新日志')}</Link>
+    <div className="portal">
+      <section className="portal-art">
+        <h1>{t('星塔旅人配队一览')}</h1>
+        <div className="portal-gallery">
+          {newest.map(c => (
+            <Link key={c.id} to={'/character?id=' + c.id} title={t(c.name)}>
+              <img src={'/' + c.portrait} alt={t(c.name)} />
+            </Link>
+          ))}
         </div>
-      </div>
-      <div className="flex h-32 shrink-0 gap-[3px] md:h-auto md:w-[46%]">
-        {newest.map((c, i) => (
-          <Link key={c.id} to={`/character?id=${c.id}`} title={t(c.name)}
-            className={cx('group relative min-w-0 flex-1 overflow-hidden bg-sunk [clip-path:polygon(22px_0,100%_0,calc(100%-22px)_100%,0_100%)]', i > 0 && '-ml-[19px]', i === newest.length - 1 && '![clip-path:polygon(22px_0,100%_0,100%_100%,0_100%)]')}>
-            <img src={'/' + c.portrait} alt={t(c.name)} className="size-full scale-110 object-cover transition-[filter] group-hover:brightness-110" />
+        <div className="portal-stats">
+          <Link to="/characters">{t('旅人')} <b>{chars.length}</b></Link>
+          <Link to="/patterns">{t('秘纹')} <b>{patterns.length}</b></Link>
+          <Link to="/teams">{t('配队')} <b>{teamCount}</b></Link>
+        </div>
+      </section>
+      <section className="portal-news">
+        <div className="news-heading">
+          <h2>{t('更新日志')}</h2>
+          <Link to="/updates">{t('查看全部')}<span aria-hidden="true" className="portal-arrow" /></Link>
+        </div>
+        <div className="news-ribbon" aria-hidden="true">NEWS</div>
+        {updates.map(({ title, date }, i) => (
+          <Link className="news-line" key={i} to="/updates">
+            <span title={title}>{title}</span><time>{date}</time>
+          </Link>
+        ))}
+      </section>
+      <div className="wiki-links">
+        {links.map(({ to, title, caption, image }) => (
+          <Link key={to} to={to}>
+            <img src={image} alt="" />
+            <span>{t(title)}<small aria-hidden="true">{caption}</small></span>
           </Link>
         ))}
       </div>

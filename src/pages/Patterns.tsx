@@ -27,7 +27,7 @@ export function Patterns() {
       <FilterBox>
         <FilterRow label={t('音符')} value={get('note')} onChange={set('note')} options={Object.entries(NOTES).map(([v, l]) => ({ value: v, title: t(l), label: <img src={`/assets/img/ui/note-${v}.png`} alt={t(l)} className="size-4" /> }))} />
         <FilterRow label={t('品质')} value={get('star')} onChange={set('star')} options={[5, 4, 3].map(n => ({ value: String(n), label: <Stars n={n} /> }))} />
-        <FilterRow label={t('属性')} value={get('el')} onChange={set('el')} options={[...ELEMENT_KEYS.map(k => ({ value: k, label: <><ElIcon el={k} size={14} />{t(ELEMENTS[k].name)}</> })), { value: 'none', label: t('无') }]} />
+        <FilterRow label={t('属性')} value={get('el')} onChange={set('el')} options={[...ELEMENT_KEYS.map(k => ({ value: k, label: <><ElIcon el={k} size={14} />{t(ELEMENTS[k].name)}</> })), { value: 'none', label: <><ElIcon el="none" size={14} />{t('无')}</> }]} />
         <FilterRow label={t('功能')} value={get('func')} onChange={set('func')} options={funcs.map(v => ({ value: v, label: t(v) }))} />
       </FilterBox>
       {list.length ? (

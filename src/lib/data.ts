@@ -5,6 +5,8 @@ import { DAMAGE_TYPES, type DataFiles } from './types'
 type Key = keyof DataFiles
 type OptionalKey = 'char-meta' | 'char-builds' | 'emblems' | 'char-emblems' | 'updates'
 const cache = new Map<Key, Promise<unknown>>()
+const resolved = new Map<Key, unknown>()
+const readyTranslations = new Set<'names' | 'texts'>()
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -36,6 +38,7 @@ function load(key: Key) {
         if (!validData(key, data)) {
           throw new Error(`${key}.json: invalid data`)
         }
+        resolved.set(key, data)
         return data
       })
       .catch(err => {
@@ -56,7 +59,12 @@ function loadOptional(key: OptionalKey) {
 }
 
 export function useData<K extends Key, O extends OptionalKey = never>(required: readonly K[], optional: readonly O[] = [], translations: 'names' | 'texts' = 'names') {
-  const [state, setState] = useState<{ data: Pick<DataFiles, K | O> | null; error: string }>({ data: null, error: '' })
+  type Data = Pick<DataFiles, K | O>
+  const [state, setState] = useState<{ data: Data | null; error: string }>(() => {
+    const keys = [...required, ...optional]
+    const ready = readyTranslations.has(translations) && keys.every(key => resolved.has(key))
+    return { data: ready ? Object.fromEntries(keys.map(key => [key, resolved.get(key)])) as Data : null, error: '' }
+  })
   const [attempt, setAttempt] = useState(0)
   const sig = `${required.join()}|${optional.join()}`
   useEffect(() => {
@@ -64,7 +72,11 @@ export function useData<K extends Key, O extends OptionalKey = never>(required: 
     const keys = [...required, ...optional]
     const requests = [...required.map(load), ...optional.map(loadOptional)]
     Promise.all([languageReady(translations === 'texts'), Promise.all(requests)]).then(
-      ([, vals]) => alive && setState({ data: Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Pick<DataFiles, K | O>, error: '' }),
+      ([, vals]) => {
+        readyTranslations.add('names')
+        readyTranslations.add(translations)
+        if (alive) setState({ data: Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Data, error: '' })
+      },
       err => alive && setState({ data: null, error: String(err instanceof Error ? err.message : err) }),
     )
     return () => { alive = false }

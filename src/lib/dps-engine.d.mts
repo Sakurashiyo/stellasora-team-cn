@@ -19,6 +19,7 @@ export function createEngine(data: {
   hitSchedule: DataFiles['hit-schedule']
 }): {
   defaultsFor(team: Team): DpsState
+  attackCycle(id: string, custom: DpsState['chars'][string]['cycle'], training: boolean): { ms: number; casts: number; source: 'custom' | 'animation' | 'measured' | 'estimate' }
   mergedState(team: Team, saved?: DpsState): DpsState
-  compute(team: Team, state: DpsState): DpsResult
+  compute(team: Team, state: DpsState, training?: boolean): DpsResult
 }

@@ -1,3 +1,10 @@
+import fireIcon from '../../assets/elements/fire.webp'
+import earthIcon from '../../assets/elements/earth.webp'
+import lightIcon from '../../assets/elements/light.webp'
+import darkIcon from '../../assets/elements/dark.webp'
+import waterIcon from '../../assets/elements/water.webp'
+import windIcon from '../../assets/elements/wind.webp'
+import noneIcon from '../../assets/elements/none.webp'
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { t } from '../../lib/i18n'
@@ -5,8 +12,18 @@ import { elementLabel } from '../../lib/game'
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
 
+const elementIcons: Record<string, string> = {
+  fire: fireIcon,
+  earth: earthIcon,
+  light: lightIcon,
+  dark: darkIcon,
+  water: waterIcon,
+  wind: windIcon,
+  none: noneIcon,
+}
+
 export function ElIcon({ el, size = 16 }: { el?: string; size?: number }) {
-  return <img src={`/assets/img/ui/el-${el || 'none'}.png`} width={size} height={size} alt={elementLabel(el)} title={elementLabel(el)} className="inline-block shrink-0" />
+  return <img src={elementIcons[el || 'none']} width={size} height={size} alt={elementLabel(el)} title={elementLabel(el)} className="inline-block shrink-0" />
 }
 
 export function Stars({ n, className = 'text-[10px] sm:text-[13px]' }: { n: number; className?: string }) {
@@ -43,7 +60,7 @@ export function Section({ title, extra, children }: { title: string; extra?: Rea
 
 export function PageHead({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <div className="station-title mb-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-baseline gap-3">
         <h1 className="text-xl font-bold">{title}</h1>
         {note && <span className="text-xs text-dim tabular-nums">{note}</span>}
@@ -77,7 +94,7 @@ export function FilterRow({ label, options, value, onChange }: { label: string; 
     </div>
   )
 }
-export const FilterBox = ({ children }: { children: ReactNode }) => <div className="mb-4 rounded border border-line bg-panel">{children}</div>
+export const FilterBox = ({ children }: { children: ReactNode }) => <div className="station-filters mb-5 rounded-xl border border-line bg-panel">{children}</div>
 
 export function CopyButton({ text, label = '复制预设码' }: { text: string; label?: string }) {
   const [state, setState] = useState<'' | 'ok' | 'fail'>('')
@@ -99,7 +116,7 @@ export function CopyButton({ text, label = '复制预设码' }: { text: string; 
   }
   return (
     <button type="button" disabled={!text} onClick={copy} aria-live="polite"
-      className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-brand/35 bg-brand/10 px-2 text-[13px] font-medium text-accent enabled:hover:border-brand/55 enabled:hover:bg-brand/15 enabled:active:bg-brand/20 disabled:cursor-default disabled:border-line disabled:bg-sunk disabled:text-dim">
+      className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-brand/35 bg-brand/10 px-3.5 text-[13px] font-medium text-accent enabled:hover:border-brand/55 enabled:hover:bg-brand/15 enabled:active:bg-brand/20 disabled:cursor-default disabled:border-line disabled:bg-sunk disabled:text-dim">
       {text && !state && (
         <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="8" y="8" width="13" height="13" rx="2" />

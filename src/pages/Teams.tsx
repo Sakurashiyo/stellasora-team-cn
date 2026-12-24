@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router'
 import { DpsReport } from '../components/dps/DpsReport'
 import { useData } from '../lib/data'
 import { f, t } from '../lib/i18n'
-import { ELEMENTS, ELEMENT_KEYS, POWERS, SCENES, STYLES, elementKeyOf, normPower, presetOf, scenesOf, sortTeams } from '../lib/game'
+import { ELEMENTS, ELEMENT_KEYS, POWERS, SCENES, STYLES, elementKeyOf, normPower, presetOf, scenesOf, sortTeams, powerLabel } from '../lib/game'
 import { TeamGrid } from '../components/team/TeamCard'
 import { TeamSearch } from '../components/team/TeamSearch'
 import { Empty, ElIcon, FilterBox, FilterRow, PageHead, Status } from '../components/ui'
@@ -72,7 +72,7 @@ export function Teams({ report = false }: { report?: boolean }) {
       <FilterBox>
         <FilterRow label={t('元素')} value={get('el')} onChange={set('el')} options={ELEMENT_KEYS.map(k => ({ value: k, label: <><ElIcon el={k} size={14} />{t(ELEMENTS[k].name)}</> }))} />
         <FilterRow label={t('流派')} value={get('style')} onChange={set('style')} options={STYLES.map(v => ({ value: v, label: t(v) }))} />
-        <FilterRow label={t('强度')} value={get('power')} onChange={set('power')} options={POWERS.map(v => ({ value: v, label: t(v) }))} />
+        <FilterRow label={t('强度')} value={get('power')} onChange={set('power')} options={POWERS.map(v => ({ value: v, label: t(powerLabel(v)) }))} />
         <FilterRow label={t('适用场合')} value={get('scene')} onChange={set('scene')} options={SCENES.map(v => ({ value: v, label: t(v) }))} />
       </FilterBox>
       {!matches.length ? <Empty>{t('没有符合条件的结果')}</Empty> : report

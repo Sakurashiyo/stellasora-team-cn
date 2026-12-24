@@ -20,6 +20,20 @@ export const noteKey = (name: string) => NOTE_BY_EN[/^Melody of ([A-Za-z]+)$/.ex
 
 export const STYLES = ['普攻流', '技伤流', '绝招流', '印记流', '仆从流', '混伤流']
 export const POWERS = ['力大砖飞，跨属执法', '环境优解，对策使用', '中规中矩，常规配队', '未来可期，静静等待', '数值过低，时代淘汰', '娱乐配队，仅供参考']
+
+const powerLabels: Record<string, string> = {
+  '力大砖飞，跨属执法': '跨属强队',
+  '环境优解，对策使用': '环境优选',
+  '中规中矩，常规配队': '常用',
+  '未来可期，静静等待': '潜力',
+  '数值过低，时代淘汰': '偏弱',
+  '娱乐配队，仅供参考': '娱乐',
+}
+
+export function powerLabel(power: string) {
+  return powerLabels[power] ?? power
+}
+
 export const SCENES = ['单体环境', '群体环境', '新手向']
 const LEGACY_POWER: Record<string, number> = { T0: 0, 'T0.5': 0, T1: 1, 'T1.5': 1, T2: 2, 'T2.5': 2, T3: 4 }
 export function normPower(v?: string) {
@@ -101,6 +115,49 @@ export function packPreset(team: Team, chars: Character[], cfg: PotentialCfg) {
     s += String.fromCharCode(b)
   }
   return btoa(s)
+}
+
+/** 与 packPreset 使用相同的位序，游戏附带的后续数据不参与编队。 */
+export function unpackPreset(input: string, chars: Character[], cfg: PotentialCfg) {
+  const code = input.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/')
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(code)) return null
+  let raw: string
+  try { raw = atob(code) } catch (error) {
+    if (error instanceof DOMException && error.name === 'InvalidCharacterError') return null
+    throw error
+  }
+  if (raw.length < 12) return null
+  let offset = 0
+  function read(width: number) {
+    let value = 0
+    for (let i = 0; i < width; i++, offset++) {
+      value = value * 2 + ((raw.charCodeAt(offset >> 3) >> (7 - offset % 8)) & 1)
+    }
+    return value
+  }
+  const ids = [read(32), read(32), read(32)]
+  if (new Set(ids).size !== 3) return null
+  const members: Character[] = []
+  const pots: Record<string, number>[] = []
+  for (const [i, sid] of ids.entries()) {
+    const member = chars.find(c => c.sid === sid)
+    const spec = cfg.chars[sid]
+    if (!member || !spec) return null
+    const core = i ? spec.assistCore : spec.mainCore
+    const normal = i ? spec.assistNormal : spec.mainNormal
+    const levels: Record<string, number> = {}
+    for (const id of [...core, ...normal, ...spec.common]) {
+      const level = read(core.includes(id) ? 1 : 3)
+      if (offset > raw.length * 8 || level > 6) return null
+      if (!level) continue
+      const pot = member.potentials.find(p => p.potId === id)
+      if (!pot) return null
+      levels[pot.name] = level
+    }
+    members.push(member)
+    pots.push(levels)
+  }
+  return { chars: members.map(c => c.id), pots, element: ELEMENTS[members[0].element].name }
 }
 
 /** 只保留旅人 + 潜能部分（前 27 字节） */
